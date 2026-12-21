@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedhelp · RFOFOS 2026 · HIAS</title>
+  <style>
+    /* =====================================================================
+       VARIÁVEIS E TOKENS DE DESIGN (:root)
+       Paleta clínica limpa, sem frameworks externos.
+       ===================================================================== */
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       HEADER STICKY COMPACTO (no fluxo normal — nunca sobrepõe o conteúdo)
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Busca global no topo */
+    .global-search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 420px;
+    }
+
+    .global-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+
+    /* Linha de controles do paciente */
+    .patient-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .vital-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vital-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .vital-input {
+      width: 68px;
+      padding: 5px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .vital-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+    }
+
+    .btn-step {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      min-height: 30px;
+    }
+
+    .btn-step:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    .btn-step:active {
+      transform: scale(0.96);
+    }
+
+    .bsa-pill {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-hover);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       CONTAINER PRINCIPAL
+       ===================================================================== */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-back:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    /* =====================================================================
+       GRID DE CLASSES MEDICAMENTOSAS (PÁGINA INICIAL)
+       ===================================================================== */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .class-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent, var(--primary));
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      width: 100%;
+    }
+
+    .class-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+      border-top-color: var(--accent, var(--primary));
+    }
+
+    .class-card:active {
+      transform: translateY(0);
+    }
+
+    .class-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .class-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: var(--accent-soft, var(--primary-soft));
+      color: var(--accent, var(--primary));
+      flex-shrink: 0;
+    }
+
+    .class-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft, var(--primary-soft));
+      color: var(--accent, var(--primary));
+      white-space: nowrap;
+    }
+
+    .class-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .class-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .class-card-footer {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent, var(--primary));
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+    }
+
+    /* =====================================================================
+       CARDS DE MEDICAÇÕES (DENTRO DA CLASSE OU BUSCA)
+       ===================================================================== */
+    .class-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .class-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .class-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .internal-search-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .internal-search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .meds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .med-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .med-card-header {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .med-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .med-class-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .route-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .route-ev { background: #e0f2fe; color: #0369a1; }
+    .route-vo { background: #dcfce7; color: #166534; }
+    .route-im { background: #ffe4e6; color: #9f1239; }
+    .route-inal { background: #cffafe; color: #155e75; }
+
+    .med-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .med-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .med-select:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .dose-result-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dose-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dose-volume {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0369a1;
+      letter-spacing: -0.01em;
+    }
+
+    .dose-freq {
+      font-size: 12px;
+      font-weight: 800;
+      color: #0c4a6e;
+      background: #e0f2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dose-mg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .cap-alert {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--warning);
+      background: var(--warning-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .med-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .med-meta strong {
+      color: var(--text);
+    }
+
+    .btn-copy {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-hover);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-copy.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* =====================================================================
+       FÓRMULAS ESPECIAIS
+       ===================================================================== */
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .formula-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid #1d4ed8;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .formula-card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .formula-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .formula-output {
+      margin-top: auto;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .formula-output-main {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e40af;
+    }
+
+    .formula-output-sub {
+      font-size: 12.5px;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       GUIA RÁPIDO EV (TABELA RESPONSIVA)
+       ===================================================================== */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 12.5px;
+    }
+
+    .guide-table thead th {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .guide-table tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .guide-table tbody tr:hover {
+      background: var(--surface-alt);
+    }
+
+    .guide-table tbody td:first-child {
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       RODAPÉ E TOAST
+       ===================================================================== */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Ajustes responsivos finos */
+    @media (max-width: 640px) {
+      .bsa-pill {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .meds-grid,
+      .formulas-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .global-search-wrap {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR STICKY (DENTRO DO FLUXO NORMAL) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row-1">
+        <button type="button" class="brand" id="btnHomeLogo" title="Voltar para Classes">
+          <div class="brand-icon">P</div>
+          <div>
+            <h1 class="brand-title">Pedhelp</h1>
+            <div class="brand-subtitle">RFOFOS 2026 · HIAS</div>
+          </div>
+        </button>
+
+        <div class="global-search-wrap">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m0 0a7.5 7.5 0 10-10.6-10.6 7.5 7.5 0 0010.6 10.6z"/>
+          </svg>
+          <input id="globalSearchInput" class="search-input" type="search" placeholder="Busca rápida global de medicações..." />
+        </div>
+      </div>
+
+      <div class="patient-bar" aria-label="Dados do paciente">
+        <div class="vital-field">
+          <label class="vital-label" for="weightInput">Peso (kg)</label>
+          <button type="button" class="btn-step" id="btnWeightMinus" title="Diminuir 0,5 kg">-0.5</button>
+          <input id="weightInput" class="vital-input" type="number" step="0.1" min="0.5" max="150" value="12.0" />
+          <button type="button" class="btn-step" id="btnWeightPlus" title="Aumentar 0,5 kg">+0.5</button>
+        </div>
+
+        <div class="vital-field">
+          <label class="vital-label" for="ageInput">Idade (anos)</label>
+          <input id="ageInput" class="vital-input" type="number" step="0.5" min="0" max="18" value="2" />
+        </div>
+
+        <div class="vital-field">
+          <label class="vital-label" for="heightInput">Altura (cm)</label>
+          <input id="heightInput" class="vital-input" type="number" step="1" min="30" max="200" value="87" />
+        </div>
+
+        <div class="bsa-pill" title="Fórmula de Mosteller: √((Altura cm × Peso kg) / 3600)">
+          <span>SC (Mosteller):</span>
+          <span id="bsaDisplay">0,54 m²</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- 1. TELA INICIAL: QUADROS POR CLASSE -->
+    <section id="viewClasses" class="view active">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Classes Medicamentosas</h2>
+          <p class="section-subtitle">
+            Cálculos automáticos em tempo real para <strong id="summaryWeightLabel">12,0 kg</strong>. Selecione uma classe ou ferramenta rápida:
+          </p>
+        </div>
+      </div>
+      <div id="classesGrid" class="classes-grid"></div>
+    </section>
+
+    <!-- 2. TELA DA CLASSE / BUSCA GLOBAL -->
+    <section id="viewMeds" class="view">
+      <div class="class-toolbar">
+        <button type="button" class="btn-back" id="btnBackFromMeds">← Voltar para Classes</button>
+
+        <div class="class-title-group">
+          <span id="activeClassDot" class="class-dot"></span>
+          <h2 id="activeClassTitle" class="section-title" style="font-size: 20px;">Medicações</h2>
+        </div>
+
+        <div class="internal-search-wrap">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m0 0a7.5 7.5 0 10-10.6-10.6 7.5 7.5 0 0010.6 10.6z"/>
+          </svg>
+          <input id="internalSearchInput" class="search-input" type="search" placeholder="Filtrar nesta classe..." />
+        </div>
+      </div>
+
+      <div id="medsGrid" class="meds-grid"></div>
+    </section>
+
+    <!-- 3. TELA FÓRMULAS ESPECIAIS -->
+    <section id="viewFormulas" class="view">
+      <div class="class-toolbar">
+        <button type="button" class="btn-back" id="btnBackFromFormulas">← Voltar para Classes</button>
+        <div class="class-title-group">
+          <span class="class-dot" style="background:#1d4ed8;"></span>
+          <h2 class="section-title" style="font-size: 20px;">Fórmulas Especiais</h2>
+        </div>
+      </div>
+
+      <div class="formulas-grid">
+        <!-- 1. Holliday-Segar -->
+        <div class="formula-card">
+          <h3>1. Holliday-Segar (Cota Hídrica)</h3>
+          <p class="formula-desc">Cálculo automático de necessidade hídrica basal usando o peso atual do paciente.</p>
+          <div class="formula-output">
+            <div class="formula-output-main" id="hsDay">1100 mL/dia</div>
+            <div class="formula-output-sub" id="hsHour">45,8 mL/h (manutenção)</div>
+          </div>
+        </div>
+
+        <!-- 2. VIG -->
+        <div class="formula-card">
+          <h3>2. VIG (Velocidade de Infusão de Glicose)</h3>
+          <p class="formula-desc">Calcula gramas de glicose/dia e a concentração final de glicose na solução.</p>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="vigTarget">VIG alvo (mg/kg/min)</label>
+              <input id="vigTarget" class="form-input" type="number" step="0.5" min="1" max="20" value="5" />
+            </div>
+            <div>
+              <label class="field-label" for="vigVolume">Volume total (mL/dia)</label>
+              <input id="vigVolume" class="form-input" type="number" step="10" min="10" value="1100" />
+            </div>
+          </div>
+          <div class="formula-output">
+            <div class="formula-output-main" id="vigGrams">86,4 g/dia</div>
+            <div class="formula-output-sub" id="vigConc">Concentração final: 7,9%</div>
+          </div>
+        </div>
+
+        <!-- 3. Reposição de Ferro EV (Ganzoni) -->
+        <div class="formula-card">
+          <h3>3. Ferro EV (Fórmula de Ganzoni)</h3>
+          <p class="formula-desc">(Hb alvo − Hb atual) × peso × 2,4 + reserva de ferro.</p>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="gzHbTarget">Hb alvo (g/dL)</label>
+              <input id="gzHbTarget" class="form-input" type="number" step="0.1" value="12" />
+            </div>
+            <div>
+              <label class="field-label" for="gzHbCurrent">Hb atual (g/dL)</label>
+              <input id="gzHbCurrent" class="form-input" type="number" step="0.1" value="8" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="gzReserve">Reserva de ferro (mg)</label>
+            <input id="gzReserve" class="form-input" type="number" step="10" value="500" />
+          </div>
+          <div class="formula-output">
+            <div class="formula-output-main" id="gzTotal">615,2 mg</div>
+            <div class="formula-output-sub" id="gzDetail">Déficit: 115,2 mg + Reserva: 500 mg</div>
+          </div>
+        </div>
+
+        <!-- 4. Infusão Contínua / BIC -->
+        <div class="formula-card">
+          <h3>4. Infusão Contínua / BIC</h3>
+          <p class="formula-desc">Converte dose (mg/kg/dia ou mcg/kg/min) em vazão de bomba (mL/h) e volume em 24h.</p>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="bicDose">Dose</label>
+              <input id="bicDose" class="form-input" type="number" step="0.1" value="10" />
+            </div>
+            <div>
+              <label class="field-label" for="bicUnit">Unidade</label>
+              <select id="bicUnit" class="form-input">
+                <option value="mg_kg_dia">mg/kg/dia</option>
+                <option value="mcg_kg_min">mcg/kg/min</option>
+                <option value="mcg_kg_h">mcg/kg/h</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="field-label" for="bicConc">Conc. solução (mg/mL)</label>
+              <input id="bicConc" class="form-input" type="number" step="0.1" value="1" />
+            </div>
+            <div>
+              <label class="field-label" for="bicHours">Tempo (h)</label>
+              <input id="bicHours" class="form-input" type="number" step="1" min="1" value="24" />
+            </div>
+          </div>
+          <div class="formula-output">
+            <div class="formula-output-main" id="bicRate">5,0 mL/h</div>
+            <div class="formula-output-sub" id="bicTotal24">Total em 24h: 120,0 mL</div>
+          </div>
+        </div>
+
+        <!-- 5. Gotejamento -->
+        <div class="formula-card">
+          <h3>5. Gotejamento</h3>
+          <p class="formula-desc">Conversão rápida de vazão (mL/h) para macrogotas/min e microgotas/min.</p>
+          <div>
+            <label class="field-label" for="dripMlh">Vazão desejada (mL/h)</label>
+            <input id="dripMlh" class="form-input" type="number" step="1" min="0" value="60" />
+          </div>
+          <div class="formula-output">
+            <div class="formula-output-main" id="dripMacro">20 macrogotas/min</div>
+            <div class="formula-output-sub" id="dripMicro">60 microgotas/min</div>
+          </div>
+        </div>
+
+        <!-- 6. Correção de Hipoglicemia (SG 10%) -->
+        <div class="formula-card">
+          <h3>6. Hipoglicemia (Ataque SG 10%)</h3>
+          <p class="formula-desc">Reposição aguda com SG 10% (2 a 5 mL/kg EV em bolus lento).</p>
+          <div class="formula-output">
+            <div class="formula-output-main" id="hypoVol">24,0 a 60,0 mL</div>
+            <div class="formula-output-sub" id="hypoSub">SG 10% EV (2–5 mL/kg) · Reavaliar HGT em 15–30 min</div>
+          </div>
+        </div>
+
+        <!-- 7. Hemoderivados -->
+        <div class="formula-card">
+          <h3>7. Hemoderivados</h3>
+          <p class="formula-desc">Volumes habituais de transfusão calculados pelo peso atual.</p>
+          <div class="formula-output">
+            <div class="formula-output-main" id="hemoCh">CH: 120 a 180 mL</div>
+            <div class="formula-output-sub" id="hemoOthers">Plaquetas: 60–120 mL (1,2 U) · PFC: 120–180 mL</div>
+          </div>
+        </div>
+
+        <!-- 8. Material de IOT -->
+        <div class="formula-card">
+          <h3>8. Material de IOT (Tubo Orotraqueal)</h3>
+          <p class="formula-desc">Estimativa pela idade: com cuff (idade/4 + 3,5) e sem cuff (idade/4 + 4).</p>
+          <div class="formula-output">
+            <div class="formula-output-main" id="iotTube">TOT 4,0 (c/ cuff) · 4,5 (s/ cuff)</div>
+            <div class="formula-output-sub" id="iotDepth">Fixação aproximada: 12,0 cm (3 × nº do tubo c/ cuff)</div>
+          </div>
+        </div>
+
+        <!-- 9. Jejum Pré-Operatório -->
+        <div class="formula-card">
+          <h3>9. Jejum Pré-Operatório (Regra 2-4-6-8h)</h3>
+          <p class="formula-desc">Tempos mínimos de jejum antes de anestesia/sedação eletiva.</p>
+          <div class="formula-output">
+            <div class="formula-output-main">2h · 4h · 6h · 8h</div>
+            <div class="formula-output-sub">Líquidos claros: 2h | Leite materno: 4h | Fórmula/leite não humano: 6h | Sólidos/refeição pesada: 8h</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TELA GUIA RÁPIDO EV -->
+    <section id="viewGuide" class="view">
+      <div class="class-toolbar">
+        <button type="button" class="btn-back" id="btnBackFromGuide">← Voltar para Classes</button>
+        <div class="class-title-group">
+          <span class="class-dot" style="background:#6d28d9;"></span>
+          <h2 class="section-title" style="font-size: 20px;">Guia Rápido EV</h2>
+        </div>
+        <div class="internal-search-wrap">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m0 0a7.5 7.5 0 10-10.6-10.6 7.5 7.5 0 0010.6 10.6z"/>
+          </svg>
+          <input id="guideSearchInput" class="search-input" type="search" placeholder="Filtrar antimicrobiano..." />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Antimicrobiano</th>
+                <th>Apresentação</th>
+                <th>Diluição</th>
+                <th>Conc. Máx</th>
+                <th>Tempo Infusão</th>
+                <th>Dose Habitual</th>
+                <th>Dose Máx</th>
+                <th>Intervalo</th>
+              </tr>
+            </thead>
+            <tbody id="guideTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Pedhelp · Baseado em RFOFOS 2026 (HIAS - Turma 49). Validar sempre clinicamente à beira do leito.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Prescrição copiada!</div>
+
+  <script>
+    /* =====================================================================
+       1. DEFINIÇÃO DAS CLASSES (QUADROS DA PÁGINA INICIAL)
+       ===================================================================== */
+    const CLASS_CARDS = [
+      { id: 'antibioticos', title: 'Antibióticos', desc: 'Penicilinas, Cefalosporinas, Carbapenêmicos, Antifúngicos, Glicopeptídeos e mais.', icon: '🦠', accent: '#0284c7', soft: '#e0f2fe', target: 'meds' },
+      { id: 'antivirais', title: 'Antivirais', desc: 'Aciclovir EV/VO, Ganciclovir e Oseltamivir.', icon: '🧬', accent: '#4f46e5', soft: '#e0e7ff', target: 'meds' },
+      { id: 'antiparasitarios', title: 'Antiparasitários', desc: 'Albendazol, Metronidazol, Mebendazol, Nitazoxanida, Secnidazol e Permetrina.', icon: '🔬', accent: '#0d9488', soft: '#ccfbf1', target: 'meds' },
+      { id: 'analgesicos', title: 'Analgésicos e Antitérmicos', desc: 'Dipirona, Paracetamol, Ibuprofeno, Cetoprofeno, Cetorolaco, Morfina e Tramadol.', icon: '🌡️', accent: '#ea580c', soft: '#ffedd5', target: 'meds' },
+      { id: 'tgi', title: 'Drogas de ação no TGI', desc: 'Ondansetrona, Omeprazol, Domperidona, Bromoprida, Simeticona, Lactulose, PEG e mais.', icon: '🤮', accent: '#d97706', soft: '#fef3c7', target: 'meds' },
+      { id: 'corticoides', title: 'Anti-histamínicos, Corticoides e Adrenalina', desc: 'Dexametasona, Hidrocortisona, Prednisolona, Metilprednisolona, Adrenalina e Anti-histamínicos.', icon: '💉', accent: '#e11d48', soft: '#ffe4e6', target: 'meds' },
+      { id: 'respiratorio', title: 'Respiratório / Asma / BVA', desc: 'Salbutamol, Brometo de Ipratrópio, Beclometasona, Sulfato de Magnésio e mais.', icon: '🌬️', accent: '#0891b2', soft: '#cffafe', target: 'meds' },
+      { id: 'anticonvulsivantes', title: 'Anticonvulsivantes e Crise Convulsiva', desc: 'Diazepam, Fenitoína, Fenobarbital, Midazolam, Levetiracetam e mais.', icon: '🧠', accent: '#7c3aed', soft: '#ede9fe', target: 'meds' },
+      { id: 'antihipertensivos', title: 'Anti-hipertensivos', desc: 'Nifedipino, Captopril, Hidralazina, Anlodipino, Enalapril e Furosemida.', icon: '❤️', accent: '#059669', soft: '#d1fae5', target: 'meds' },
+      { id: 'vitaminas', title: 'Reposição de Vitaminas e Ferro', desc: 'Vitamina D, Vitamina K, Sulfato Ferroso e Ácido Fólico.', icon: '💊', accent: '#ca8a04', soft: '#fef9c3', target: 'meds' },
+      { id: 'sri', title: 'Sequência Rápida de Intubação (SRI)', desc: 'Fentanil, Quetamina, Midazolam, Rocurônio, Atropina, Etomidato e mais.', icon: '🫁', accent: '#475569', soft: '#e2e8f0', target: 'meds' },
+      { id: 'formulas', title: 'Fórmulas Especiais', desc: 'Holliday-Segar, VIG, Ganzoni, BIC, Gotejamento, Hipoglicemia, Hemoderivados, IOT e Jejum.', icon: '🧮', accent: '#1d4ed8', soft: '#dbeafe', target: 'formulas' },
+      { id: 'guide', title: 'Guia Rápido EV', desc: 'Tabela de diluição, conc. máxima e tempo de infusão.', icon: '📋', accent: '#6d28d9', soft: '#ede9fe', target: 'guide' }
+    ];
+
+    /* =====================================================================
+       2. BANCO DE MEDICAÇÕES — RFOFOS 2026 (HIAS Turma 49)
+       basis: 'day' (mg/kg/dia dividido por freq) | 'dose' (mg/kg/dose)
+              'fixed_dose' (dose fixa independente do peso) | 'jato_per_3kg'
+       ===================================================================== */
+    const MEDS_DB = [
+      // --- ANTIBIÓTICOS ---
+      {
+        id: 'abx-aciclovir', name: 'Aciclovir', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 250mg (25mg/mL)', route: 'EV', basis: 'day', min: 30, max: 60, unit: 'mg', freq: 3, interval: '8/8h', conc: 25, form: 'mL', maxDaily: 2400, dilution: 'Conc. máx 7 mg/mL; infundir em 1h', notes: 'Ajustar se ClCr < 50 mL/min. Manter boa hidratação.' },
+          { label: 'CP 200mg', route: 'VO', basis: 'dose', min: 20, max: 20, unit: 'mg', freq: 4, interval: '6/6h', conc: 200, form: 'cp', maxDose: 800, dilution: 'Administrar VO com água', notes: 'Varicela/HSV mucocutâneo: máx 800 mg/dose.' },
+          { label: 'CP 400mg', route: 'VO', basis: 'dose', min: 20, max: 20, unit: 'mg', freq: 4, interval: '6/6h', conc: 400, form: 'cp', maxDose: 800, dilution: 'Administrar VO com água', notes: 'Varicela/HSV mucocutâneo: máx 800 mg/dose.' }
+        ]
+      },
+      {
+        id: 'abx-amicacina', name: 'Amicacina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 50mg/mL (100mg/2mL)', route: 'EV', basis: 'day', min: 15, max: 22.5, unit: 'mg', freq: 1, interval: '24/24h', conc: 50, form: 'mL', maxDaily: 1500, dilution: 'Diluir em SF/SG; conc. máx 5-10 mg/mL; 30-60 min', notes: 'Ajustar por função renal e monitorar nível sérico.' },
+          { label: 'Amp 250mg/mL (500mg/2mL)', route: 'EV', basis: 'day', min: 15, max: 22.5, unit: 'mg', freq: 1, interval: '24/24h', conc: 250, form: 'mL', maxDaily: 1500, dilution: 'Diluir em SF/SG; conc. máx 5-10 mg/mL; 30-60 min', notes: 'Nefrotóxica e ototóxica.' }
+        ]
+      },
+      {
+        id: 'abx-amoxicilina', name: 'Amoxicilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 2, interval: '12/12h', conc: 50, form: 'mL', maxDaily: 3000, dilution: 'Agitar antes de usar', notes: 'OMA/Pneumonia: 80-90 mg/kg/dia.' },
+          { label: 'Susp 400mg/5mL (80mg/mL)', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 2, interval: '12/12h', conc: 80, form: 'mL', maxDaily: 3000, dilution: 'Agitar antes de usar', notes: 'Boa opção para 12/12h com menor volume.' },
+          { label: 'CP 500mg', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 3, interval: '8/8h', conc: 500, form: 'cp', maxDaily: 3000, dilution: 'VO inteiro', notes: 'Ajustar se ClCr < 30 mL/min.' },
+          { label: 'CP 875mg', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 2, interval: '12/12h', conc: 875, form: 'cp', maxDaily: 3000, dilution: 'VO inteiro', notes: 'Uso habitual em adolescentes.' }
+        ]
+      },
+      {
+        id: 'abx-amoxiclav', name: 'Amoxicilina + Clavulanato', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250+62,5mg/5mL (50mg/mL amoxi)', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 3, interval: '8/8h', conc: 50, form: 'mL', maxDaily: 3000, dilution: 'Dar junto às refeições', notes: 'Cálculo baseado na Amoxicilina.' },
+          { label: 'Susp 400+57mg/5mL (80mg/mL amoxi)', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 2, interval: '12/12h', conc: 80, form: 'mL', maxDaily: 3000, dilution: 'Dar junto às refeições', notes: 'Menor incidência de diarreia.' },
+          { label: 'CP 500+125mg', route: 'VO', basis: 'day', min: 50, max: 90, unit: 'mg', freq: 3, interval: '8/8h', conc: 500, form: 'cp', maxDaily: 3000, dilution: 'VO inteiro', notes: 'Ajustar se ClCr < 30 mL/min.' }
+        ]
+      },
+      {
+        id: 'abx-ampicilina', name: 'Ampicilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 30 mg/mL (SF); 15-30 min', notes: 'Meningite: até 300-400 mg/kg/dia.' },
+          { label: 'FA 1000mg (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 30 mg/mL (SF); 15-30 min', notes: 'Ajustar intervalo se ClCr < 50.' }
+        ]
+      },
+      {
+        id: 'abx-azitromicina', name: 'Azitromicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 200mg/5mL (40mg/mL)', route: 'VO', basis: 'day', min: 10, max: 10, unit: 'mg', freq: 1, interval: '24/24h', conc: 40, form: 'mL', maxDaily: 500, dilution: 'VO 1x/dia por 3 a 5 dias', notes: 'Máx 500 mg/dia.' },
+          { label: 'FA 500mg (2mg/mL diluído)', route: 'EV', basis: 'day', min: 10, max: 10, unit: 'mg', freq: 1, interval: '24/24h', conc: 2, form: 'mL', maxDaily: 500, dilution: 'Conc. máx 2 mg/mL; infundir em 1h', notes: 'Atenção ao intervalo QT.' }
+        ]
+      },
+      {
+        id: 'abx-cefalexina', name: 'Cefalexina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 25, max: 50, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDaily: 4000, dilution: 'VO 6/6h', notes: 'Infecções de pele/partes moles até 100 mg/kg/dia.' }
+        ]
+      },
+      {
+        id: 'abx-cefalotina', name: 'Cefalotina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 80, max: 160, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 100 mg/mL; infundir em 30 min', notes: 'Ajustar se ClCr < 50 mL/min.' }
+        ]
+      },
+      {
+        id: 'abx-cefepime', name: 'Cefepime', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 150, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 40 mg/mL; infundir em 30 min', notes: 'Neutropenia febril/meningite: 50 mg/kg 8/8h.' },
+          { label: 'FA 2g (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 150, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 40 mg/mL; infundir em 30 min', notes: 'Ajustar se ClCr < 60 mL/min.' }
+        ]
+      },
+      {
+        id: 'abx-ceftriaxona', name: 'Ceftriaxona', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 50, max: 100, unit: 'mg', freq: 1, interval: '24/24h', conc: 100, form: 'mL', maxDaily: 4000, dilution: 'Conc. máx 40 mg/mL; 30 min', notes: 'Meningite: 100 mg/kg/dia dividido 12/12h (máx 4g/d).' }
+        ]
+      },
+      {
+        id: 'abx-cefuroxima', name: 'Cefuroxima', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 750mg (93,75mg/mL)', route: 'EV', basis: 'day', min: 75, max: 150, unit: 'mg', freq: 3, interval: '8/8h', conc: 93.75, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 30 mg/mL; 15-30 min', notes: 'Ajustar intervalo se ClCr < 20.' }
+        ]
+      },
+      {
+        id: 'abx-clindamicina', name: 'Clindamicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 150mg/mL', route: 'EV', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 3, interval: '8/8h', conc: 150, form: 'mL', maxDaily: 2700, dilution: 'Conc. máx 18 mg/mL; 30-60 min', notes: 'Risco de colite pseudomembranosa.' }
+        ]
+      },
+      {
+        id: 'abx-gentamicina', name: 'Gentamicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 20mg/mL', route: 'EV', basis: 'day', min: 5, max: 7.5, unit: 'mg', freq: 1, interval: '24/24h', conc: 20, form: 'mL', maxDaily: 360, dilution: 'Conc. máx 10 mg/mL; 30 min', notes: 'Ajustar intervalo se disfunção renal.' },
+          { label: 'Amp 40mg/mL', route: 'EV', basis: 'day', min: 5, max: 7.5, unit: 'mg', freq: 1, interval: '24/24h', conc: 40, form: 'mL', maxDaily: 360, dilution: 'Conc. máx 10 mg/mL; 30 min', notes: 'Nefrotóxica e ototóxica.' }
+        ]
+      },
+      {
+        id: 'abx-meropenem', name: 'Meropenem', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (50mg/mL)', route: 'EV', basis: 'day', min: 60, max: 120, unit: 'mg', freq: 3, interval: '8/8h', conc: 50, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 50 mg/mL; 15-30 min', notes: 'Meningite: 40 mg/kg/dose 8/8h.' }
+        ]
+      },
+      {
+        id: 'abx-metronidazol', name: 'Metronidazol', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 5mg/mL (500mg/100mL)', route: 'EV', basis: 'day', min: 22.5, max: 30, unit: 'mg', freq: 3, interval: '8/8h', conc: 5, form: 'mL', maxDaily: 1500, dilution: 'Pronto para uso (5 mg/mL); 30-60 min', notes: 'Cobertura anaeróbia.' }
+        ]
+      },
+      {
+        id: 'abx-oxacilina', name: 'Oxacilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 40 mg/mL; 30 min', notes: 'Meningite/endocardite: 200 mg/kg/dia (4/4h).' }
+        ]
+      },
+      {
+        id: 'abx-piptazo', name: 'Piperacilina + Tazobactam', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 4g+500mg (200mg/mL piperacilina)', route: 'EV', basis: 'day', min: 240, max: 300, unit: 'mg', freq: 3, interval: '8/8h', conc: 200, form: 'mL', maxDaily: 16000, dilution: 'Conc. máx 20 mg/mL; 30 min (ou infusão estendida)', notes: 'Cálculo baseado na Piperacilina.' }
+        ]
+      },
+      {
+        id: 'abx-smxtmp', name: 'Sulfametoxazol + Trimetoprima', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 400+80mg/10mL (8mg/mL TMP)', route: 'VO', basis: 'day', min: 8, max: 12, unit: 'mg', freq: 2, interval: '12/12h', conc: 8, form: 'mL', maxDaily: 320, dilution: 'VO com água', notes: 'Cálculo baseado em Trimetoprima (TMP).' }
+        ]
+      },
+      {
+        id: 'abx-vancomicina', name: 'Vancomicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg (50mg/mL reconst.)', route: 'EV', basis: 'day', min: 40, max: 60, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDaily: 4000, dilution: 'Conc. máx 10 mg/mL; infundir em 1h', notes: 'Risco de síndrome do homem vermelho. Monitorar vancocinemia.' }
+        ]
+      },
+      // --- ANTIBIÓTICOS / ANTIFÚNGICOS ADICIONADOS DO 1º QUARTO DO RFOFOS 2026 ---
+      {
+        id: 'abx-ampisulb', name: 'Ampicilina + Sulbactam', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1,5g (1g+0,5g) ou 3g (250mg/mL)', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 250, form: 'mL', maxDaily: 8000, dilution: 'Conc. máx 30 mg/mL (SF/SG); 30 min - 1h', notes: 'Máx 2g/dose ou 8g/dia. Ajustar se ClCr < 30.' }
+        ]
+      },
+      {
+        id: 'abx-anfotericina-conv', name: 'Anfotericina B Convencional', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 50mg (5mg/mL reconst.)', route: 'EV', basis: 'day', min: 1, max: 1.5, unit: 'mg', freq: 1, interval: '24/24h', conc: 5, form: 'mL', dilution: 'Conc. máx 0,1 mg/mL (SG 5%); infundir em 4-6h', notes: 'Monitorar função renal, K+ e Mg2+. Risco de reação infusional.' }
+        ]
+      },
+      {
+        id: 'abx-anfotericina-lip', name: 'Anfotericina B Lipossomal', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 50mg (4mg/mL reconst.)', route: 'EV', basis: 'day', min: 3, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', dilution: 'Conc. máx 0,5-2 mg/mL (SG 5%); infundir em 2-6h', notes: 'Menos nefrotóxica que a convencional. Máx 10 mg/kg/dia.' }
+        ]
+      },
+      {
+        id: 'abx-cefaclor', name: 'Cefaclor', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 3, interval: '8/8h', conc: 50, form: 'mL', maxDaily: 1000, dilution: 'VO 8/8h ou 12/12h', notes: 'Regra prática: peso × 0,3 mL/dose 8/8h.' },
+          { label: 'CP 500mg', route: 'VO', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 3, interval: '8/8h', conc: 500, form: 'cp', maxDaily: 1000, dilution: 'VO', notes: 'Se ClCr < 10: metade da dose.' }
+        ]
+      },
+      {
+        id: 'abx-cefadroxila', name: 'Cefadroxila', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 20, max: 50, unit: 'mg', freq: 2, interval: '12/12h', conc: 50, form: 'mL', maxDaily: 2000, dilution: 'VO 12/12h', notes: 'Ajustar se ClCr ≤ 40 mL/min.' },
+          { label: 'Susp 500mg/5mL (100mg/mL)', route: 'VO', basis: 'day', min: 20, max: 50, unit: 'mg', freq: 2, interval: '12/12h', conc: 100, form: 'mL', maxDaily: 2000, dilution: 'VO 12/12h', notes: 'Máx 2g/dia em pediatria.' }
+        ]
+      },
+      {
+        id: 'abx-cefazolina', name: 'Cefazolina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 50, max: 100, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 138 mg/mL (SF/SG); 30-60 min', notes: 'PAC: até 150 mg/kg/dia 8/8h. Máx 2g/dose.' }
+        ]
+      },
+      {
+        id: 'abx-cefotaxima', name: 'Cefotaxima', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 50, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 147 mg/mL; infundir em 30 min', notes: 'Boa opção neonatal no lugar de ceftriaxona.' }
+        ]
+      },
+      {
+        id: 'abx-cefoxitina', name: 'Cefoxitina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'day', min: 50, max: 180, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 40 mg/mL; infundir em 1h', notes: 'Cobertura anaeróbia.' }
+        ]
+      },
+      {
+        id: 'abx-ceftazidima', name: 'Ceftazidima', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (100mg/mL)', route: 'EV', basis: 'dose', min: 30, max: 50, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDose: 2000, dilution: 'Conc. máx 40 mg/mL (SF/SG/RL); 15-30 min', notes: 'Máx 6g/dia em pediatria. Ajustar se ClCr ≤ 50.' }
+        ]
+      },
+      {
+        id: 'abx-ciprofloxacino', name: 'Ciprofloxacino', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 2mg/mL', route: 'EV', basis: 'dose', min: 10, max: 30, unit: 'mg', freq: 2, interval: '12/12h', conc: 2, form: 'mL', maxDose: 750, dilution: 'Pronto para uso (2 mg/mL); mín 60 min', notes: 'Máx 1,2g/dia EV. Ajustar se ClCr < 30.' },
+          { label: 'CP 500mg', route: 'VO', basis: 'dose', min: 15, max: 15, unit: 'mg', freq: 2, interval: '12/12h', conc: 500, form: 'cp', maxDose: 500, dilution: 'VO', notes: 'Máx 1,5g/dia VO.' }
+        ]
+      },
+      {
+        id: 'abx-cipro-dexa', name: 'Ciprofloxacino + Dexametasona (Colírio)', classId: 'antibioticos',
+        presentations: [
+          { label: 'Colírio 3,5mg+1mg/mL (Ocular)', route: 'Tópico', basis: 'fixed_dose', fixedMg: 2, unit: 'gotas', freq: 12, interval: '2/2h (2d) → 4/4h (5d)', conc: 1, form: 'gotas', dilution: '1-2 gotas no olho afetado', notes: 'Nos primeiros 2 dias: 2/2h; próximos 5 dias: 4/4h.' },
+          { label: 'Colírio 3,5mg+1mg/mL (NBZ)', route: 'Inalatório', basis: 'fixed_dose', fixedMg: 10, unit: 'gotas', freq: 2, interval: '12/12h', conc: 1, form: 'gotas', dilution: '10 gotas + 1 mL SF 0,9% para nebulização', notes: 'Uso em NBZ conforme RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'abx-claritromicina', name: 'Claritromicina (>12 anos)', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg (50mg/mL reconst.)', route: 'EV', basis: 'fixed_dose', fixedMg: 500, unit: 'mg', freq: 2, interval: '12/12h', conc: 50, form: 'mL', dilution: 'Conc. máx 2 mg/mL (SF/SG); infundir em 1h', notes: 'Dose >12 anos: 500 mg/dose 12/12h (máx 1g/dia).' }
+        ]
+      },
+      {
+        id: 'abx-fluconazol', name: 'Fluconazol', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 2mg/mL', route: 'EV', basis: 'dose', min: 6, max: 12, unit: 'mg', freq: 1, interval: '24/24h', conc: 2, form: 'mL', maxDose: 400, dilution: 'Pronto para uso (2 mg/mL); 1-2h', notes: 'Candidíase mucosa: 3 mg/kg/dia. Sistêmica: 6-12 mg/kg/dia.' },
+          { label: 'CP 100mg', route: 'VO', basis: 'dose', min: 6, max: 12, unit: 'mg', freq: 1, interval: '24/24h', conc: 100, form: 'cp', maxDose: 600, dilution: 'VO', notes: 'Ajustar 50% se ClCr ≤ 50.' }
+        ]
+      },
+      {
+        id: 'abx-imipenem', name: 'Imipenem + Cilastatina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg+500mg (5mg/mL)', route: 'EV', basis: 'day', min: 60, max: 100, unit: 'mg', freq: 4, interval: '6/6h', conc: 5, form: 'mL', maxDaily: 4000, dilution: 'Conc. máx 5-7 mg/mL; infundir em 1h', notes: 'Máx 4g/dia.' }
+        ]
+      },
+      {
+        id: 'abx-levofloxacino', name: 'Levofloxacino', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 5mg/mL', route: 'EV', basis: 'day', min: 10, max: 20, unit: 'mg', freq: 1, interval: '24/24h', conc: 5, form: 'mL', maxDaily: 750, dilution: 'Pronto para uso (5 mg/mL); 1-2h', notes: 'Máx 750 mg/dia.' }
+        ]
+      },
+      {
+        id: 'abx-linezolida', name: 'Linezolida', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 2mg/mL (<12 anos)', route: 'EV', basis: 'dose', min: 10, max: 10, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDose: 600, dilution: 'Pronto para uso (2 mg/mL); 30-120 min', notes: '≥12 anos: 600 mg/dose 12/12h.' }
+        ]
+      },
+      {
+        id: 'abx-micafungina', name: 'Micafungina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 50mg (10mg/mL reconst.)', route: 'EV', basis: 'dose', min: 2, max: 3, unit: 'mg', freq: 1, interval: '24/24h', conc: 10, form: 'mL', maxDose: 150, dilution: 'Conc. máx 1,5 mg/mL (SF/SG); infundir em 1h', notes: 'Candidemia: 2 mg/kg/d; Esofágica: 3 mg/kg/d; Profilaxia: 1 mg/kg/d.' }
+        ]
+      },
+      {
+        id: 'abx-pen-benzatina', name: 'Penicilina G Benzatina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 600.000 UI (IM)', route: 'IM', basis: 'fixed_dose', fixedMg: 600000, unit: 'UI', freq: 1, interval: 'Dose única IM', conc: 600000, form: 'frasco', dilution: 'IM profundo (glúteo maior)', notes: '≤27 kg: 300.000-600.000 UI DU; >27 kg: 1.200.000 UI DU.' },
+          { label: 'FA 1.200.000 UI (IM)', route: 'IM', basis: 'fixed_dose', fixedMg: 1200000, unit: 'UI', freq: 1, interval: 'Dose única IM', conc: 1200000, form: 'frasco', dilution: 'IM profundo (glúteo maior)', notes: 'Sífilis congênita: 50.000 UI/kg DU IM.' }
+        ]
+      },
+      {
+        id: 'abx-pen-cristalina', name: 'Penicilina G Cristalina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 5.000.000 UI (500.000 UI/mL)', route: 'EV', basis: 'day', min: 100000, max: 400000, unit: 'UI', freq: 4, interval: '6/6h ou 4/4h', conc: 500000, form: 'mL', maxDaily: 24000000, dilution: 'Conc. máx 60.000 UI/mL (SF/SG); 30-60 min', notes: 'Não SNC: 100-300 mil UI/kg/d; SNC: 300-400 mil UI/kg/d.' }
+        ]
+      },
+      {
+        id: 'abx-pen-procaina', name: 'Penicilina Procaína (Neonatal)', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 400.000 UI (200.000 UI/mL)', route: 'IM', basis: 'dose', min: 50000, max: 50000, unit: 'UI', freq: 1, interval: '24/24h (10 dias)', conc: 200000, form: 'mL', dilution: '1 FA + 2 mL AD; IM profundo', notes: 'Sífilis congênita: 50.000 UI/kg/dose IM 24/24h por 10 dias.' }
+        ]
+      },
+      {
+        id: 'abx-pen-v', name: 'Penicilina V (Pen-Ve-Oral)', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 400.000 UI/5mL (80.000 UI/mL)', route: 'VO', basis: 'day', min: 40000, max: 40000, unit: 'UI', freq: 2, interval: '12/12h', conc: 80000, form: 'mL', dilution: 'VO 12/12h', notes: '<12 anos: 25.000-90.000 UI/kg/d. >12 anos: 500.000 UI 6/6h-8/8h.' }
+        ]
+      },
+      {
+        id: 'abx-polimixina', name: 'Polimixina B', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500.000 UI (50.000 UI/mL)', route: 'EV', basis: 'day', min: 15000, max: 30000, unit: 'UI', freq: 2, interval: '12/12h', conc: 50000, form: 'mL', maxDaily: 2000000, dilution: 'Conc. máx 1.663 UI/mL (SG 5%); 60-120 min', notes: '10.000 UI = 1 mg. Nefrotóxica e neurotóxica.' }
+        ]
+      },
+      {
+        id: 'abx-teicoplanina', name: 'Teicoplanina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 400mg (133,3mg/mL)', route: 'EV', basis: 'dose', min: 6, max: 10, unit: 'mg', freq: 1, interval: '24/24h (manut.)', conc: 133.3, form: 'mL', dilution: 'Conc. máx 10 mg/mL (SF/SG/RL); 30 min', notes: 'Ataque (>2m): 10 mg/kg/dose 12/12h por 3 doses.' }
+        ]
+      },
+      {
+        id: 'abx-tigeciclina', name: 'Tigeciclina (>18 anos)', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 50mg (10mg/mL reconst.)', route: 'EV', basis: 'fixed_dose', fixedMg: 50, unit: 'mg', freq: 2, interval: '12/12h', conc: 10, form: 'mL', dilution: 'Conc. máx 1 mg/mL; infundir em 1h', notes: 'Referência RFOFOS: >18 anos 50 mg/dose 12/12h (máx 100 mg/dia).' }
+        ]
+      },
+
+      // --- ANTIVIRAIS ---
+      {
+        id: 'av-aciclovir', name: 'Aciclovir', classId: 'antivirais',
+        presentations: [
+          { label: 'FA 250mg (25mg/mL)', route: 'EV', basis: 'day', min: 30, max: 60, unit: 'mg', freq: 3, interval: '8/8h', conc: 25, form: 'mL', maxDaily: 2400, dilution: 'Conc. máx 7 mg/mL; 1h', notes: 'Encefalite herpética: 60 mg/kg/dia.' },
+          { label: 'CP 200mg', route: 'VO', basis: 'dose', min: 20, max: 20, unit: 'mg', freq: 4, interval: '6/6h', conc: 200, form: 'cp', maxDose: 800, dilution: 'VO', notes: 'Varicela/HSV.' },
+          { label: 'CP 400mg', route: 'VO', basis: 'dose', min: 20, max: 20, unit: 'mg', freq: 4, interval: '6/6h', conc: 400, form: 'cp', maxDose: 800, dilution: 'VO', notes: 'Varicela/HSV.' }
+        ]
+      },
+      {
+        id: 'av-ganciclovir', name: 'Ganciclovir', classId: 'antivirais',
+        presentations: [
+          { label: 'Solução 1mg/mL', route: 'EV', basis: 'dose', min: 5, max: 5, unit: 'mg', freq: 2, interval: '12/12h', conc: 1, form: 'mL', maxDose: 500, dilution: 'Conc. máx 10 mg/mL; infundir em 1h', notes: 'Indução CMV: 5 mg/kg/dose 12/12h. Monitorar hemograma.' }
+        ]
+      },
+      {
+        id: 'av-oseltamivir', name: 'Oseltamivir', classId: 'antivirais',
+        presentations: [
+          { label: 'Solução 15mg/mL (<1 ano)', route: 'VO', basis: 'dose', min: 3, max: 3.5, unit: 'mg', freq: 2, interval: '12/12h (5 dias)', conc: 15, form: 'mL', maxDose: 75, dilution: 'Diluir cáps.: 30mg em 2mL, 45mg em 3mL ou 75mg em 5mL de água', notes: '0-8m: 3 mg/kg 12/12h; 9-11m: 3,5 mg/kg 12/12h. RN prematuro/37-38s: 1 mg/kg 12/12h; 38-40s: 1,5 mg/kg 12/12h.' },
+          { label: 'Cápsula 30mg (≤15 kg)', route: 'VO', basis: 'fixed_dose', fixedMg: 30, unit: 'mg', freq: 2, interval: '12/12h (5 dias)', conc: 30, form: 'cp', dilution: 'VO ou diluído em 2mL de água', notes: 'Crianças ≥1 ano: ≤15kg 30mg 12/12h; >15-23kg 45mg; >23-40kg 60mg; >40kg 75mg. Profilaxia: mesma dose 1x/dia por 10 dias.' },
+          { label: 'Cápsula 45mg (>15-23 kg)', route: 'VO', basis: 'fixed_dose', fixedMg: 45, unit: 'mg', freq: 2, interval: '12/12h (5 dias)', conc: 45, form: 'cp', dilution: 'VO ou diluído em 3mL de água', notes: 'Iniciar nas primeiras 48h de sintomas. Profilaxia: 1x/dia por 10 dias.' },
+          { label: 'Cápsula 75mg (>40 kg / Adulto)', route: 'VO', basis: 'fixed_dose', fixedMg: 75, unit: 'mg', freq: 2, interval: '12/12h (5 dias)', conc: 75, form: 'cp', dilution: 'VO ou diluído em 5mL de água', notes: '>23-40kg: 60mg 12/12h. Profilaxia: 1x/dia por 10 dias.' }
+        ]
+      },
+
+      // --- ANTIPARASITÁRIOS ---
+      {
+        id: 'ap-albendazol', name: 'Albendazol', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Susp 400mg/10mL (40mg/mL)', route: 'VO', basis: 'fixed_dose', fixedMg: 400, unit: 'mg', freq: 1, interval: 'Dose única/dia', conc: 40, form: 'mL', dilution: 'Dar com alimentos', notes: '1-2 anos: 200 mg DU; ≥2 anos: 400 mg DU.' }
+        ]
+      },
+      {
+        id: 'ap-metronidazol', name: 'Metronidazol VO', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Susp 40mg/mL', route: 'VO', basis: 'day', min: 15, max: 35, unit: 'mg', freq: 3, interval: '8/8h', conc: 40, form: 'mL', maxDaily: 1500, dilution: 'VO após refeições', notes: 'Giardíase: 15 mg/kg/d (5d). Amebíase: 35-50 mg/kg/d.' }
+        ]
+      },
+      // --- ANTIPARASITÁRIOS ADICIONADOS DO 1º QUARTO DO RFOFOS 2026 ---
+      {
+        id: 'ap-mebendazol', name: 'Mebendazol (>2 anos)', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Susp 100mg/5mL (20mg/mL)', route: 'VO', basis: 'fixed_dose', fixedMg: 100, unit: 'mg', freq: 1, interval: '24/24h (3-7 dias)', conc: 20, form: 'mL', dilution: 'VO 1x/dia', notes: '5 mL (100 mg) 1x/dia. Contraindicado em < 1 ano.' }
+        ]
+      },
+      {
+        id: 'ap-nitazoxanida', name: 'Nitazoxanida (Annita)', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Susp 20mg/mL (≥1 ano)', route: 'VO', basis: 'dose', min: 7.5, max: 7.5, unit: 'mg', freq: 2, interval: '12/12h (3 dias)', conc: 20, form: 'mL', maxDose: 300, dilution: 'Dar com alimentos', notes: 'Regra prática: peso × 0,375 mL 12/12h (máx 15 mL/dose).' },
+          { label: 'CP 500mg (≥12 anos)', route: 'VO', basis: 'fixed_dose', fixedMg: 500, unit: 'mg', freq: 2, interval: '12/12h (3 dias)', conc: 500, form: 'cp', dilution: 'Dar com alimentos', notes: '1 cp 12/12h por 3 dias.' }
+        ]
+      },
+      {
+        id: 'ap-secnidazol', name: 'Secnidazol', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Susp 30mg/mL', route: 'VO', basis: 'dose', min: 30, max: 30, unit: 'mg', freq: 1, interval: 'Dose única', conc: 30, form: 'mL', maxDose: 2000, dilution: 'VO após refeição', notes: '1 mL/kg DU (amebíase intestinal/giardíase). Hepática: 5-7 dias.' }
+        ]
+      },
+      {
+        id: 'ap-permetrina', name: 'Permetrina (Loção 5% e 1%)', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Loção 5% (Escabiose)', route: 'Tópico', basis: 'fixed_dose', fixedMg: 1, unit: 'aplic.', freq: 1, interval: 'Noite (8-14h)', conc: 1, form: 'aplic.', dilution: 'Aplicar em todo o corpo e lavar pela manhã', notes: 'Repetir após 7 e 14 dias. Não aprovada para < 2 meses.' },
+          { label: 'Loção 1% (Pediculose)', route: 'Tópico', basis: 'fixed_dose', fixedMg: 1, unit: 'aplic.', freq: 1, interval: 'Agir 10 min', conc: 1, form: 'aplic.', dilution: 'Cabelos limpos e úmidos + pente fino', notes: 'Enxaguar com água morna. Repetir em 14 dias se necessário.' }
+        ]
+      },
+      {
+        id: 'ap-ivermectina', name: 'Ivermectina', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'CP 6mg (200 mcg/kg DU)', route: 'VO', basis: 'dose', min: 0.2, max: 0.2, unit: 'mg', freq: 1, interval: 'Dose única', conc: 6, form: 'cp', maxDose: 15, dilution: 'VO com água', notes: 'Escabiose: repetir 1x após 1-2 semanas. < 15 kg: uso off-label.' }
+        ]
+      },
+      {
+        id: 'an-dipirona', name: 'Dipirona', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 500mg/mL (25mg/gota)', route: 'VO', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 25, form: 'gotas', maxDose: 1000, dilution: '0,8-1 gota/kg/dose (máx 40 gotas/dose)', notes: 'A partir de 3 meses. Máx 4g/dia. SBP: 10-16 mg/kg/dose.' },
+          { label: 'Solução oral 50mg/mL (Novalgina)', route: 'VO', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDose: 1000, dilution: '0,3-0,5 mL/kg/dose', notes: 'A partir de 3 meses. Máx 4g/dia.' },
+          { label: 'Ampola 500mg/mL (EV/IM)', route: 'EV', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 500, form: 'mL', maxDose: 1000, dilution: 'AD, SF 0,9% ou SG (conc. máx 50 mg/mL)', notes: 'Regra prática: 0,03-0,05 mL/kg/dose (máx 2 mL/dose).' }
+        ]
+      },
+      {
+        id: 'an-paracetamol', name: 'Paracetamol', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 200mg/mL (10mg/gota)', route: 'VO', basis: 'dose', min: 10, max: 15, unit: 'mg', freq: 4, interval: '6/6h', conc: 10, form: 'gotas', maxDose: 750, dilution: '1 gota/kg/dose (máx 35-50 gotas)', notes: 'Máx 75 mg/kg/dia ou 4g/dia. Cuidado em hepatopatia.' }
+        ]
+      },
+      {
+        id: 'an-ibuprofeno', name: 'Ibuprofeno', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 50mg/mL (2,5mg/gota)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '8/8h', conc: 2.5, form: 'gotas', maxDose: 400, dilution: 'Dar com alimentos', notes: 'Evitar em dengue, desidratação e < 6 meses.' },
+          { label: 'Gotas 100mg/mL (5mg/gota)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '8/8h', conc: 5, form: 'gotas', maxDose: 400, dilution: '1 a 2 gotas/kg/dose', notes: 'Máx 40 gotas/dose.' }
+        ]
+      },
+      // --- ANALGÉSICOS ADICIONADOS DO 1º QUARTO DO RFOFOS 2026 ---
+      {
+        id: 'an-cetoprofeno', name: 'Cetoprofeno', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 20mg/mL (1mg/gota)', route: 'VO', basis: 'dose', min: 1, max: 1, unit: 'mg', freq: 3, interval: '8/8h ou 6/6h', conc: 1, form: 'gotas', maxDose: 50, dilution: '1-6a: 1 gota/kg; 7-11a: 25 gotas; >11a: 50 gotas', notes: 'Máx 300 mg/dia.' },
+          { label: 'FA 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 1, unit: 'mg', freq: 3, interval: '8/8h ou 6/6h', conc: 50, form: 'mL', maxDose: 100, dilution: 'Diluir em 50-100 mL SF 0,9%; infundir em 30 min', notes: 'Máx 2 mL/dose.' }
+        ]
+      },
+      {
+        id: 'an-cetorolaco', name: 'Cetorolaco (≥2 anos)', classId: 'analgesicos',
+        presentations: [
+          { label: 'FA 30mg/mL', route: 'EV', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 3, interval: '8/8h ou 6/6h', conc: 30, form: 'mL', maxDose: 30, dilution: 'Bolus sem diluição (mín 15s) ou SF 0,9%', notes: 'Máx 60 mg/dia (<50 kg) ou 120 mg/dia (>50 kg).' },
+          { label: 'CP Sublingual 10mg (Toragesic)', route: 'VO', basis: 'dose', min: 1, max: 1, unit: 'mg', freq: 4, interval: '6/6h', conc: 10, form: 'cp', maxDose: 10, dilution: 'Via sublingual', notes: 'Máx 10 mg/dose.' }
+        ]
+      },
+      {
+        id: 'an-morfina', name: 'Morfina', classId: 'analgesicos',
+        presentations: [
+          { label: 'Solução diluída 1mg/mL', route: 'EV', basis: 'dose', min: 0.05, max: 0.1, unit: 'mg', freq: 6, interval: '4/4h a 2/2h', conc: 1, form: 'mL', maxDose: 5, dilution: '1 mL (10mg/mL) + 9 mL AD = 1 mg/mL', notes: '<6m: 0,025-0,05 mg/kg. Não suspender abruptamente.' }
+        ]
+      },
+      {
+        id: 'an-tramadol', name: 'Tramadol', classId: 'analgesicos',
+        presentations: [
+          { label: 'Ampola 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 4, interval: '6/6h a 4/4h', conc: 50, form: 'mL', maxDose: 100, dilution: 'Diluir em 50-100 mL SF 0,9%; infundir em 30 min', notes: 'Causa náuseas — associar antiemético. Máx 400 mg/dia.' },
+          { label: 'Gotas 100mg/mL (2,5mg/gota)', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 4, interval: '6/6h a 4/4h', conc: 2.5, form: 'gotas', maxDose: 100, dilution: 'VO', notes: 'Máx 100 mg/dose.' }
+        ]
+      },
+      {
+        id: 'tgi-ondansetrona', name: 'Ondansetrona', classId: 'tgi',
+        presentations: [
+          { label: 'Ampola 2mg/mL (EV)', route: 'EV', basis: 'dose', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDose: 8, dilution: 'Diluir em SF 0,9% ou SG 5%; infundir lento (2-5 min ou 15 min)', notes: 'Antiemético de escolha em pediatria.' },
+          { label: 'Comprimido ODT 4mg (VO)', route: 'VO', basis: 'dose', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h', conc: 4, form: 'cp', maxDose: 8, dilution: 'Sublingual / desintegração oral', notes: 'Boa opção ambulatorial em vômitos.' }
+        ]
+      },
+      {
+        id: 'tgi-omeprazol', name: 'Omeprazol', classId: 'tgi',
+        presentations: [
+          { label: 'FA 40mg (4mg/mL)', route: 'EV', basis: 'day', min: 1, max: 1, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', maxDaily: 40, dilution: 'EV lento em 5 min', notes: 'Proteção gástrica / DRGE / HDA.' }
+        ]
+      },
+      {
+        id: 'tgi-domperidona', name: 'Domperidona', classId: 'tgi',
+        presentations: [
+          { label: 'Susp 1mg/mL', route: 'VO', basis: 'dose', min: 0.25, max: 0.25, unit: 'mg', freq: 3, interval: '8/8h', conc: 1, form: 'mL', maxDose: 10, dilution: '15-30 min antes das refeições', notes: 'Atenção ao prolongamento QT.' }
+        ]
+      },
+      {
+        id: 'tgi-bromoprida', name: 'Bromoprida', classId: 'tgi',
+        presentations: [
+          { label: 'Gotas 4mg/mL (0,2mg/gota)', route: 'VO', basis: 'dose', min: 0.15, max: 0.2, unit: 'mg', freq: 3, interval: '8/8h', conc: 0.2, form: 'gotas', maxDose: 10, dilution: '1 gota/kg/dose (máx 40 gotas)', notes: 'Risco de efeito extrapiramidal (evitar em < 1 ano).' },
+          { label: 'Ampola 5mg/mL (10mg/2mL)', route: 'EV', basis: 'dose', min: 0.15, max: 0.2, unit: 'mg', freq: 3, interval: '8/8h', conc: 5, form: 'mL', maxDose: 10, dilution: 'Diluir em SF 0,9%; EV lento', notes: 'Uso com cautela em lactentes.' }
+        ]
+      },
+      {
+        id: 'tgi-simeticona', name: 'Simeticona (Dimeticona)', classId: 'tgi',
+        presentations: [
+          { label: 'Gotas 75mg/mL (2,5mg/gota)', route: 'VO', basis: 'fixed_dose', fixedMg: 15, unit: 'mg', freq: 3, interval: '8/8h', conc: 2.5, form: 'gotas', dilution: 'VO após mamadas/refeições', notes: 'Lactentes: 4–6 gotas; crianças: 6–12 gotas; adultos: 16 gotas.' }
+        ]
+      },
+      {
+        id: 'tgi-escopolamina', name: 'Escopolamina (Buscopan)', classId: 'tgi',
+        presentations: [
+          { label: 'Gotas 10mg/mL (0,5mg/gota)', route: 'VO', basis: 'dose', min: 0.3, max: 0.6, unit: 'mg', freq: 3, interval: '8/8h', conc: 0.5, form: 'gotas', maxDose: 20, dilution: 'VO', notes: 'Antiespasmódico. Evitar em obstrução intestinal.' },
+          { label: 'Ampola 20mg/mL', route: 'EV', basis: 'dose', min: 0.3, max: 0.6, unit: 'mg', freq: 3, interval: '8/8h', conc: 20, form: 'mL', maxDose: 20, dilution: 'Diluir em SF 0,9%; EV lento', notes: 'Máx 1,5 mg/kg/dia.' }
+        ]
+      },
+      {
+        id: 'tgi-esomeprazol', name: 'Esomeprazol / Pantoprazol', classId: 'tgi',
+        presentations: [
+          { label: 'FA 40mg (EV)', route: 'EV', basis: 'day', min: 1, max: 1, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', maxDaily: 40, dilution: 'Diluir em SF 0,9%; infundir em 10–30 min', notes: 'Alternativa ao omeprazol EV.' }
+        ]
+      },
+      {
+        id: 'tgi-lactulose', name: 'Lactulose', classId: 'tgi',
+        presentations: [
+          { label: 'Xarope 667mg/mL', route: 'VO', basis: 'day', min: 667, max: 1334, unit: 'mg', freq: 2, interval: '12/12h', conc: 667, form: 'mL', maxDaily: 40000, dilution: '1–2 mL/kg/dia VO', notes: 'Ajustar conforme consistência das fezes.' }
+        ]
+      },
+      {
+        id: 'tgi-peg', name: 'PEG 3350 (Polietilenoglicol)', classId: 'tgi',
+        presentations: [
+          { label: 'Pó para solução oral (g/kg/dia)', route: 'VO', basis: 'day', min: 0.4, max: 0.8, unit: 'g', freq: 1, interval: '24/24h', conc: 1, form: 'g', maxDaily: 17, dilution: 'Diluir em água/suco (10 mL para cada 1 g)', notes: 'Constipação crônica (manutenção): 0,4–0,8 g/kg/dia. Desimpactação: 1–1,5 g/kg/dia.' }
+        ]
+      },
+      {
+        id: 'tgi-racecadotrila', name: 'Racecadotrila (Tiorfan)', classId: 'tgi',
+        presentations: [
+          { label: 'Sachê 10mg ou 30mg', route: 'VO', basis: 'dose', min: 1.5, max: 1.5, unit: 'mg', freq: 3, interval: '8/8h', conc: 10, form: 'sachê', maxDose: 100, dilution: 'Misturar em água ou alimento', notes: 'Diarreia aguda (>3 meses). Usar por até 7 dias.' }
+        ]
+      },
+      {
+        id: 'tgi-zinco', name: 'Zinco (Sulfato de Zinco)', classId: 'tgi',
+        presentations: [
+          { label: 'Solução 4mg/mL (≥6 meses)', route: 'VO', basis: 'fixed_dose', fixedMg: 20, unit: 'mg', freq: 1, interval: '24/24h (10–14 dias)', conc: 4, form: 'mL', dilution: 'VO 1x/dia', notes: '<6 meses: 10 mg/dia (2,5 mL); ≥6 meses: 20 mg/dia (5 mL).' }
+        ]
+      },
+
+      // --- ANTI-HISTAMÍNICOS, CORTICOIDES E ADRENALINA ---
+      {
+        id: 'co-dexametasona', name: 'Dexametasona', classId: 'corticoides',
+        presentations: [
+          { label: 'Ampola 4mg/mL', route: 'EV', basis: 'dose', min: 0.15, max: 0.6, unit: 'mg', freq: 1, interval: 'DU ou 6/6h', conc: 4, form: 'mL', maxDose: 10, dilution: 'EV lento', notes: 'Crupe: 0,6 mg/kg DU (máx 10 mg). Meningite: 0,15 mg/kg 6/6h.' },
+          { label: 'Elixir 0,5mg/5mL (0,1mg/mL)', route: 'VO', basis: 'dose', min: 0.15, max: 0.6, unit: 'mg', freq: 1, interval: '24/24h', conc: 0.1, form: 'mL', maxDose: 10, dilution: 'VO', notes: 'Crupe leve a moderado.' }
+        ]
+      },
+      {
+        id: 'co-hidrocortisona', name: 'Hidrocortisona', classId: 'corticoides',
+        presentations: [
+          { label: 'FA 100mg (50mg/mL)', route: 'EV', basis: 'dose', min: 4, max: 10, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDose: 100, dilution: 'EV lento', notes: 'Crise asmática grave / choque refratário.' },
+          { label: 'FA 500mg (100mg/mL)', route: 'EV', basis: 'dose', min: 4, max: 10, unit: 'mg', freq: 4, interval: '6/6h', conc: 100, form: 'mL', maxDose: 100, dilution: 'EV lento', notes: 'Máx 100-200 mg/dose.' }
+        ]
+      },
+      {
+        id: 'co-metilprednisolona', name: 'Metilprednisolona (e Pulsoterapia)', classId: 'corticoides',
+        presentations: [
+          { label: 'Manutenção / Crise (FA 40–125mg)', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 2, interval: '12/12h ou 24/24h', conc: 40, form: 'mL', maxDose: 60, dilution: 'Diluir em SF/SG; EV em 15–30 min', notes: 'Crise asmática grave: ataque 2 mg/kg seguido de 0,5–1 mg/kg 6/6h.' },
+          { label: 'Pulsoterapia (30 mg/kg/dia)', route: 'EV', basis: 'dose', min: 30, max: 30, unit: 'mg', freq: 1, interval: '24/24h (3–5 dias)', conc: 62.5, form: 'mL', maxDose: 1000, dilution: 'Diluir em SF/SG; infundir em 1–3h', notes: 'Máx 1 g/dia. Monitorar PA, glicemia e eletrólitos.' }
+        ]
+      },
+      {
+        id: 'co-prednisolona', name: 'Prednisolona', classId: 'corticoides',
+        presentations: [
+          { label: 'Sol. oral 3mg/mL', route: 'VO', basis: 'day', min: 1, max: 2, unit: 'mg', freq: 1, interval: '24/24h', conc: 3, form: 'mL', maxDaily: 60, dilution: 'VO pela manhã', notes: 'Regra prática: Peso/3 mL (1 mg/kg/dia).' }
+        ]
+      },
+      {
+        id: 'co-prednisona', name: 'Prednisona', classId: 'corticoides',
+        presentations: [
+          { label: 'CP 5mg ou 20mg', route: 'VO', basis: 'day', min: 1, max: 2, unit: 'mg', freq: 1, interval: '24/24h', conc: 5, form: 'cp', maxDaily: 60, dilution: 'VO pela manhã', notes: 'Equipotente à prednisolona.' }
+        ]
+      },
+      {
+        id: 'co-adrenalina', name: 'Adrenalina (Anafilaxia / Crupe)', classId: 'corticoides',
+        presentations: [
+          { label: 'Ampola 1mg/mL (1:1000) IM', route: 'IM', basis: 'dose', min: 0.01, max: 0.01, unit: 'mg', freq: 1, interval: 'DU IM', conc: 1, form: 'mL', maxDose: 0.3, dilution: 'SEM diluir — vasto lateral da coxa', notes: '0,01 mL/kg IM (máx 0,3 mL). Repetir em 5-15 min se necessário.' },
+          { label: 'Nebulização (Estridor / Crupe)', route: 'Inalatório', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 1, interval: 'NBZ DU', conc: 1, form: 'mL', maxDose: 5, dilution: '0,5 mL/kg (máx 5 mL = 5 ampolas) sem diluir em NBZ', notes: 'Observar paciente por pelo menos 2h após NBZ.' }
+        ]
+      },
+      {
+        id: 'co-hidroxizina', name: 'Hidroxizina', classId: 'corticoides',
+        presentations: [
+          { label: 'Sol. oral 2mg/mL', route: 'VO', basis: 'day', min: 2, max: 2, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDaily: 100, dilution: 'VO', notes: 'Urticária / prurido. Pode causar sonolência.' }
+        ]
+      },
+      {
+        id: 'co-dexclorfeniramina', name: 'Dexclorfeniramina (Polaramine)', classId: 'corticoides',
+        presentations: [
+          { label: 'Xarope 2mg/5mL (0,4mg/mL)', route: 'VO', basis: 'day', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h ou 6/6h', conc: 0.4, form: 'mL', maxDaily: 6, dilution: 'VO', notes: 'Anti-histamínico de 1ª geração (pode causar sonolência).' }
+        ]
+      },
+      {
+        id: 'co-prometazina', name: 'Prometazina (Fenergan)', classId: 'corticoides',
+        presentations: [
+          { label: 'Ampola 25mg/mL', route: 'IM', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 4, interval: '6/6h', conc: 25, form: 'mL', maxDose: 25, dilution: 'IM profundo (evitar em < 2 anos)', notes: 'Risco de depressão respiratória em < 2 anos.' }
+        ]
+      },
+      {
+        id: 'co-cetirizina', name: 'Cetirizina', classId: 'corticoides',
+        presentations: [
+          { label: 'Gotas 10mg/mL (0,5mg/gota)', route: 'VO', basis: 'fixed_dose', fixedMg: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 0.5, form: 'gotas', dilution: 'VO', notes: '6m–2a: 2,5 mg 1x/d; 2–5a: 2,5–5 mg/d; ≥6a: 5–10 mg/d.' }
+        ]
+      },
+      {
+        id: 'co-loratadina', name: 'Loratadina', classId: 'corticoides',
+        presentations: [
+          { label: 'Xarope 1mg/mL', route: 'VO', basis: 'fixed_dose', fixedMg: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 1, form: 'mL', dilution: 'VO 1x/dia', notes: '2–5a (<30 kg): 5 mL (5 mg); ≥6a (>30 kg): 10 mL (10 mg).' }
+        ]
+      },
+      {
+        id: 'co-desloratadina', name: 'Desloratadina', classId: 'corticoides',
+        presentations: [
+          { label: 'Xarope 0,5mg/mL', route: 'VO', basis: 'fixed_dose', fixedMg: 1.25, unit: 'mg', freq: 1, interval: '24/24h', conc: 0.5, form: 'mL', dilution: 'VO 1x/dia', notes: '6–11m: 2 mL (1 mg); 1–5a: 2,5 mL (1,25 mg); 6–11a: 5 mL (2,5 mg).' }
+        ]
+      },
+      {
+        id: 'co-ivig', name: 'Imunoglobulina Humana EV (IVIG)', classId: 'corticoides',
+        presentations: [
+          { label: 'Kawasaki / PTI (2 g/kg)', route: 'EV', basis: 'dose', min: 2000, max: 2000, unit: 'mg', freq: 1, interval: 'Infusão 10–12h', conc: 50, form: 'mL', dilution: 'Solução 5% (50 mg/mL) ou 10% (100 mg/mL)', notes: 'Iniciar devagar (0,5 mL/kg/h) e escalonar conforme tolerância.' }
+        ]
+      },
+
+      // --- RESPIRATÓRIO / ASMA / BVA ---
+      {
+        id: 're-salbutamol', name: 'Salbutamol', classId: 'respiratorio',
+        presentations: [
+          { label: 'Spray 100mcg/jato (com espaçador)', route: 'Inalatório', basis: 'jato_per_3kg', unit: 'jatos', freq: 3, interval: '20/20 min (1ª h)', conc: 1, form: 'jatos', dilution: 'Sempre usar com espaçador', notes: 'Regra prática: 1 jato/3 kg (mín 4, máx 10 jatos).' }
+        ]
+      },
+      {
+        id: 're-ipratropio', name: 'Brometo de Ipratrópio', classId: 'respiratorio',
+        presentations: [
+          { label: 'Solução NBZ 0,25mg/mL', route: 'Inalatório', basis: 'fixed_dose', fixedMg: 0.25, unit: 'mg', freq: 3, interval: '20/20 min (1ª h)', conc: 0.25, form: 'mL', dilution: 'Associar ao beta-2 na crise moderada/grave', notes: '<20 kg: 20 gotas (1 mL); ≥20 kg: 40 gotas (2 mL).' }
+        ]
+      },
+      {
+        id: 're-beclometasona', name: 'Beclometasona', classId: 'respiratorio',
+        presentations: [
+          { label: 'Spray 50mcg/jato', route: 'Inalatório', basis: 'fixed_dose', fixedMg: 100, unit: 'mcg', freq: 2, interval: '12/12h', conc: 50, form: 'jatos', dilution: 'Lavar a boca/rosto após uso', notes: 'Dose baixa-média de manutenção na asma.' }
+        ]
+      },
+      {
+        id: 're-mgso4', name: 'Sulfato de Magnésio EV', classId: 'respiratorio',
+        presentations: [
+          { label: 'Ampola 50% (500mg/mL) — Asma Grave', route: 'EV', basis: 'dose', min: 25, max: 75, unit: 'mg', freq: 1, interval: 'DU EV (20–30 min)', conc: 500, form: 'mL', maxDose: 2000, dilution: 'Diluir em 50–100 mL SF 0,9%; infundir em 20–30 min', notes: 'Máx 2 g/dose. Monitorar PA, FC e reflexos.' }
+        ]
+      },
+      {
+        id: 're-budesonida', name: 'Budesonida (NBZ)', classId: 'respiratorio',
+        presentations: [
+          { label: 'Flaconete 0,5mg/mL (2mL)', route: 'Inalatório', basis: 'fixed_dose', fixedMg: 2, unit: 'mg', freq: 1, interval: 'DU ou 12/12h', conc: 0.5, form: 'mL', dilution: 'Nebulizar puro ou com SF 0,9%', notes: 'Crupe: 2 mg em DU NBZ.' }
+        ]
+      },
+      {
+        id: 're-salina3', name: 'Salina Hipertônica 3% (BVA)', classId: 'respiratorio',
+        presentations: [
+          { label: 'Solução 3% para NBZ', route: 'Inalatório', basis: 'fixed_dose', fixedMg: 4, unit: 'mL', freq: 3, interval: '8/8h ou 4/4h', conc: 1, form: 'mL', dilution: '4 mL em nebulização', notes: 'Uso em bronquiolite viral aguda (BVA) hospitalizada.' }
+        ]
+      },
+      {
+        id: 're-atropina-sl', name: 'Atropina Colírio 1% (Sialorreia)', classId: 'respiratorio',
+        presentations: [
+          { label: 'Colírio 1% (sublingual)', route: 'VO', basis: 'fixed_dose', fixedMg: 1, unit: 'gotas', freq: 3, interval: '8/8h ou 6/6h', conc: 1, form: 'gotas', dilution: '1–2 gotas via sublingual', notes: 'Controle de sialorreia.' }
+        ]
+      },
+
+      // --- ANTICONVULSIVANTES ---
+      {
+        id: 'ac-diazepam', name: 'Diazepam', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 5mg/mL', route: 'EV', basis: 'dose', min: 0.2, max: 0.3, unit: 'mg', freq: 1, interval: 'DU EV', conc: 5, form: 'mL', maxDose: 10, dilution: 'Sem diluir; EV lento', notes: 'Monitorar FR e SpO2 (risco de apneia).' }
+        ]
+      },
+      {
+        id: 'ac-fenitoina', name: 'Fenitoína (Ataque)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 50mg/mL', route: 'EV', basis: 'dose', min: 15, max: 20, unit: 'mg', freq: 1, interval: 'Ataque EV', conc: 50, form: 'mL', maxDose: 1000, dilution: 'Diluir SOMENTE em SF 0,9%; máx 1 mg/kg/min', notes: 'Monitorar ECG e PA durante infusão.' },
+          { label: 'Manutenção EV/VO (5–8 mg/kg/dia)', route: 'EV', basis: 'day', min: 5, max: 8, unit: 'mg', freq: 2, interval: '12/12h', conc: 50, form: 'mL', maxDaily: 300, dilution: 'EV lento em SF 0,9%', notes: 'Ajustar conforme nível sérico.' }
+        ]
+      },
+      {
+        id: 'ac-fenobarbital', name: 'Fenobarbital (Ataque)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 100mg/mL', route: 'EV', basis: 'dose', min: 15, max: 20, unit: 'mg', freq: 1, interval: 'Ataque EV', conc: 100, form: 'mL', maxDose: 1000, dilution: 'Infundir em 15-20 min', notes: '1ª escolha em neonatos.' },
+          { label: 'Manutenção EV/VO (3–5 mg/kg/dia)', route: 'VO', basis: 'day', min: 3, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 40, form: 'mL', maxDaily: 200, dilution: 'Gotas 40 mg/mL (1 mg/gota) ou EV', notes: 'Manutenção diária.' }
+        ]
+      },
+      {
+        id: 'ac-midazolam', name: 'Midazolam', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 5mg/mL', route: 'EV', basis: 'dose', min: 0.1, max: 0.2, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 5, form: 'mL', maxDose: 10, dilution: 'EV lento', notes: 'Também pode ser usado IM/IN se sem acesso.' }
+        ]
+      },
+      {
+        id: 'ac-levetiracetam', name: 'Levetiracetam (Keppra)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Solução Oral 100mg/mL', route: 'VO', basis: 'day', min: 20, max: 60, unit: 'mg', freq: 2, interval: '12/12h', conc: 100, form: 'mL', maxDaily: 3000, dilution: 'VO 12/12h', notes: 'Manutenção: 20–60 mg/kg/dia.' },
+          { label: 'Ataque EV (20–60 mg/kg)', route: 'EV', basis: 'dose', min: 20, max: 60, unit: 'mg', freq: 1, interval: 'DU EV (15 min)', conc: 100, form: 'mL', maxDose: 3000, dilution: 'Diluir em 100 mL SF 0,9%; infundir em 15 min', notes: 'Estado de mal epiléptico refratário.' }
+        ]
+      },
+      {
+        id: 'ac-biperideno', name: 'Biperideno (Distonia)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 5mg/mL', route: 'EV', basis: 'dose', min: 0.04, max: 0.1, unit: 'mg', freq: 1, interval: 'DU EV/IM', conc: 5, form: 'mL', maxDose: 5, dilution: 'EV lento ou IM', notes: 'Tratamento de reação extrapiramidal / distonia aguda.' }
+        ]
+      },
+      {
+        id: 'ac-difenidramina', name: 'Difenidramina (Distonia)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Ampola 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 1.25, unit: 'mg', freq: 4, interval: '6/6h ou DU', conc: 50, form: 'mL', maxDose: 50, dilution: 'EV lento', notes: 'Alternativa ao biperideno na distonia aguda.' }
+        ]
+      },
+      {
+        id: 'ac-alopurinol', name: 'Alopurinol (Lise Tumoral)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'CP 100mg ou 300mg', route: 'VO', basis: 'day', min: 10, max: 10, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'cp', maxDaily: 800, dilution: 'VO após refeições', notes: 'Profilaxia de Síndrome de Lise Tumoral.' }
+        ]
+      },
+      {
+        id: 'ac-albumina', name: 'Albumina Humana 20%', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Frasco 20% (0,2 g/mL)', route: 'EV', basis: 'dose', min: 0.5, max: 1, unit: 'g', freq: 1, interval: 'Infusão 2–4h', conc: 0.2, form: 'mL', maxDose: 50, dilution: 'Infusão lenta em 2–4h', notes: 'Hipoalbuminemia sintomática / síndrome nefrótica.' }
+        ]
+      },
+
+      // --- ANTI-HIPERTENSIVOS ---
+      {
+        id: 'ah-nifedipino', name: 'Nifedipino', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'CP 10mg', route: 'VO', basis: 'dose', min: 0.25, max: 0.5, unit: 'mg', freq: 4, interval: '6/6h', conc: 10, form: 'cp', maxDose: 10, dilution: 'VO', notes: 'Evitar via sublingual pelo risco de hipotensão súbita.' }
+        ]
+      },
+      {
+        id: 'ah-captopril', name: 'Captopril', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'CP 25mg', route: 'VO', basis: 'dose', min: 0.3, max: 0.5, unit: 'mg', freq: 3, interval: '8/8h', conc: 25, form: 'cp', maxDose: 25, dilution: 'VO', notes: 'Monitorar potássio e função renal.' }
+        ]
+      },
+      {
+        id: 'ah-hidralazina', name: 'Hidralazina', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'Ampola 20mg/mL', route: 'EV', basis: 'dose', min: 0.1, max: 0.2, unit: 'mg', freq: 4, interval: '6/6h', conc: 20, form: 'mL', maxDose: 20, dilution: 'Diluir em SF; EV lento', notes: 'Emergência hipertensiva. Pode causar taquicardia reflexa.' }
+        ]
+      },
+      {
+        id: 'ah-anlodipino', name: 'Anlodipino', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'CP 5mg', route: 'VO', basis: 'day', min: 0.05, max: 0.2, unit: 'mg', freq: 1, interval: '24/24h', conc: 5, form: 'cp', maxDaily: 10, dilution: 'VO 1x/dia', notes: 'Bloqueador de canal de cálcio. Máx 10 mg/dia.' }
+        ]
+      },
+      {
+        id: 'ah-enalapril', name: 'Enalapril', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'CP 5mg ou 10mg', route: 'VO', basis: 'day', min: 0.08, max: 0.5, unit: 'mg', freq: 1, interval: '24/24h ou 12/12h', conc: 5, form: 'cp', maxDaily: 40, dilution: 'VO', notes: 'Monitorar creatinina e potássio.' }
+        ]
+      },
+      {
+        id: 'ah-furosemida', name: 'Furosemida', classId: 'antihipertensivos',
+        presentations: [
+          { label: 'Ampola 10mg/mL (EV)', route: 'EV', basis: 'dose', min: 0.5, max: 1, unit: 'mg', freq: 2, interval: '12/12h ou 8/8h', conc: 10, form: 'mL', maxDose: 40, dilution: 'EV lento (máx 0,5 mg/kg/min)', notes: 'Diurético de alça. Monitorar K+ e função renal.' },
+          { label: 'CP 40mg (VO)', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 2, interval: '12/12h', conc: 40, form: 'cp', maxDose: 80, dilution: 'VO', notes: 'Dose habitual VO: 1–2 mg/kg/dose.' }
+        ]
+      },
+
+      // --- REPOSIÇÃO DE VITAMINAS E FERRO ---
+      {
+        id: 'vit-d', name: 'Vitamina D (Colecalciferol)', classId: 'vitaminas',
+        presentations: [
+          { label: 'Gotas 200 UI/gota (Profilaxia)', route: 'VO', basis: 'fixed_dose', fixedMg: 400, unit: 'UI', freq: 1, interval: '24/24h', conc: 200, form: 'gotas', dilution: 'VO 1x/dia', notes: '<1 ano: 400 UI/dia (2 gotas); ≥1 ano: 600 UI/dia (3 gotas).' }
+        ]
+      },
+      {
+        id: 'vit-k', name: 'Vitamina K (Fitomenadiona)', classId: 'vitaminas',
+        presentations: [
+          { label: 'Ampola 10mg/mL (Profilaxia RN)', route: 'IM', basis: 'fixed_dose', fixedMg: 1, unit: 'mg', freq: 1, interval: 'DU ao nascer', conc: 10, form: 'mL', dilution: 'IM no vasto lateral da coxa', notes: 'RN ≥1.500 g: 1 mg (0,1 mL) IM; RN <1.500 g: 0,5 mg IM.' }
+        ]
+      },
+      {
+        id: 'vit-ferro', name: 'Sulfato Ferroso (Ferro elementar)', classId: 'vitaminas',
+        presentations: [
+          { label: 'Gotas 25mg/mL (1,25mg/gota) — Tratamento', route: 'VO', basis: 'day', min: 3, max: 5, unit: 'mg', freq: 1, interval: '24/24h ou 12/12h', conc: 1.25, form: 'gotas', maxDaily: 60, dilution: 'Dar longe do leite, de preferência com suco cítrico', notes: 'Tratamento de anemia ferropriva: 3–5 mg/kg/dia de ferro elementar.' }
+        ]
+      },
+      {
+        id: 'vit-folico', name: 'Ácido Fólico', classId: 'vitaminas',
+        presentations: [
+          { label: 'Gotas 0,2mg/mL ou CP 5mg', route: 'VO', basis: 'fixed_dose', fixedMg: 1, unit: 'mg', freq: 1, interval: '24/24h', conc: 5, form: 'cp', dilution: 'VO 1x/dia', notes: 'Anemia falciforme / hemolítica: 1–5 mg/dia VO.' }
+        ]
+      },
+
+      // --- SRI (SEQUÊNCIA RÁPIDA DE INTUBAÇÃO) ---
+      {
+        id: 'sri-fentanil', name: 'Fentanil', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 50mcg/mL', route: 'EV', basis: 'dose', min: 1, max: 3, unit: 'mcg', freq: 1, interval: 'Bolus EV', conc: 50, form: 'mL', maxDose: 150, dilution: 'Infusão lenta (1-3 min)', notes: 'Risco de tórax rígido se infusão rápida.' }
+        ]
+      },
+      {
+        id: 'sri-quetamina', name: 'Quetamina', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 50, form: 'mL', maxDose: 150, dilution: 'EV lento (1 min)', notes: 'Ótima em broncoespasmo e instabilidade hemodinâmica.' }
+        ]
+      },
+      {
+        id: 'sri-midazolam', name: 'Midazolam', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 5mg/mL', route: 'EV', basis: 'dose', min: 0.1, max: 0.3, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 5, form: 'mL', maxDose: 10, dilution: 'EV lento', notes: 'Risco de hipotensão em choque.' }
+        ]
+      },
+      {
+        id: 'sri-rocuronio', name: 'Rocurônio', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 10mg/mL', route: 'EV', basis: 'dose', min: 1.2, max: 1.2, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 10, form: 'mL', maxDose: 100, dilution: 'Bolus rápido EV na SRI', notes: 'Bloqueador neuromuscular não despolarizante.' }
+        ]
+      },
+      {
+        id: 'sri-atropina', name: 'Atropina EV (Pré-medicação)', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 0,25mg/mL', route: 'EV', basis: 'dose', min: 0.02, max: 0.02, unit: 'mg', freq: 1, interval: 'DU EV', conc: 0.25, form: 'mL', maxDose: 0.5, dilution: 'EV rápido (mínimo 0,1 mg se protocolo antigo)', notes: 'Pré-medicação em <1 ano ou bradicardia.' }
+        ]
+      },
+      {
+        id: 'sri-lidocaina', name: 'Lidocaína EV (Pré-medicação HIC)', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 2% (20mg/mL)', route: 'EV', basis: 'dose', min: 1, max: 1.5, unit: 'mg', freq: 1, interval: 'DU EV', conc: 20, form: 'mL', maxDose: 100, dilution: 'EV lento 2–3 min antes da indução', notes: 'Atenuação de resposta em hipertensão intracraniana.' }
+        ]
+      },
+      {
+        id: 'sri-etomidato', name: 'Etomidato', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 2mg/mL', route: 'EV', basis: 'dose', min: 0.3, max: 0.3, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 2, form: 'mL', maxDose: 20, dilution: 'EV lento (30–60s)', notes: 'Estável hemodinamicamente; evitar em choque séptico (supressão adrenal).' }
+        ]
+      },
+      {
+        id: 'sri-propofol', name: 'Propofol', classId: 'sri',
+        presentations: [
+          { label: 'Ampola 10mg/mL (1%)', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 10, form: 'mL', maxDose: 200, dilution: 'EV lento', notes: 'Risco de hipotensão importante.' }
+        ]
+      },
+      {
+        id: 'sri-succinilcolina', name: 'Succinilcolina', classId: 'sri',
+        presentations: [
+          { label: 'FA 100mg (10mg/mL reconst.)', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 1, interval: 'Bolus EV', conc: 10, form: 'mL', maxDose: 150, dilution: 'Reconstituir 100mg em 10mL SF/AD', notes: 'Contraindicada em hipercalemia, queimaduras e miopatias.' }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. GUIA RÁPIDO EV (ANTIMICROBIANOS)
+       ===================================================================== */
+    const GUIDE_DB = [
+      { drug: 'Aciclovir', pres: 'FA 250mg', dil: 'SF 0,9% / SG 5%', maxConc: '7 mg/mL', time: '60 min', dose: '30-60 mg/kg/d', maxDose: '2400 mg/d', freq: '8/8h' },
+      { drug: 'Amicacina', pres: '50 ou 250 mg/mL', dil: 'SF 0,9% / SG 5%', maxConc: '5-10 mg/mL', time: '30-60 min', dose: '15-22,5 mg/kg/d', maxDose: '1,5 g/d', freq: '24/24h' },
+      { drug: 'Ampicilina', pres: 'FA 500mg / 1g', dil: 'SF 0,9%', maxConc: '30 mg/mL', time: '15-30 min', dose: '100-200 mg/kg/d', maxDose: '12 g/d', freq: '6/6h' },
+      { drug: 'Azitromicina', pres: 'FA 500mg', dil: 'SF 0,9% / SG 5%', maxConc: '2 mg/mL', time: '60 min', dose: '10 mg/kg/d', maxDose: '500 mg/d', freq: '24/24h' },
+      { drug: 'Cefalotina', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '100 mg/mL', time: '30 min', dose: '80-160 mg/kg/d', maxDose: '12 g/d', freq: '6/6h' },
+      { drug: 'Cefepime', pres: 'FA 1g / 2g', dil: 'SF 0,9% / SG 5%', maxConc: '40 mg/mL', time: '30 min', dose: '100-150 mg/kg/d', maxDose: '6 g/d', freq: '8/8h' },
+      { drug: 'Ceftriaxona', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '40 mg/mL', time: '30 min', dose: '50-100 mg/kg/d', maxDose: '4 g/d', freq: '24/24h ou 12/12h' },
+      { drug: 'Cefuroxima', pres: 'FA 750mg', dil: 'SF 0,9% / SG 5%', maxConc: '30 mg/mL', time: '15-30 min', dose: '75-150 mg/kg/d', maxDose: '6 g/d', freq: '8/8h' },
+      { drug: 'Clindamicina', pres: '150 mg/mL', dil: 'SF 0,9% / SG 5%', maxConc: '18 mg/mL', time: '30-60 min', dose: '20-40 mg/kg/d', maxDose: '2,7 g/d', freq: '8/8h' },
+      { drug: 'Gentamicina', pres: '20 ou 40 mg/mL', dil: 'SF 0,9% / SG 5%', maxConc: '10 mg/mL', time: '30 min', dose: '5-7,5 mg/kg/d', maxDose: '360 mg/d', freq: '24/24h' },
+      { drug: 'Meropenem', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '50 mg/mL', time: '15-30 min', dose: '60-120 mg/kg/d', maxDose: '6 g/d', freq: '8/8h' },
+      { drug: 'Metronidazol', pres: '5 mg/mL (bolsa)', dil: 'Pronto p/ uso', maxConc: '5 mg/mL', time: '30-60 min', dose: '22,5-30 mg/kg/d', maxDose: '1,5 g/d', freq: '8/8h' },
+      { drug: 'Oxacilina', pres: 'FA 500mg', dil: 'SF 0,9% / SG 5%', maxConc: '40 mg/mL', time: '30 min', dose: '100-200 mg/kg/d', maxDose: '12 g/d', freq: '6/6h ou 4/4h' },
+      { drug: 'Piperacilina + Tazo', pres: 'FA 4g + 500mg', dil: 'SF 0,9% / SG 5%', maxConc: '20 mg/mL', time: '30 min', dose: '240-300 mg/kg/d', maxDose: '16 g/d', freq: '8/8h' },
+      { drug: 'Vancomicina', pres: 'FA 500mg', dil: 'SF 0,9% / SG 5%', maxConc: '5 mg/mL', time: '60-120 min', dose: '40-60 mg/kg/d', maxDose: '4 g/d', freq: '6/6h' },
+      { drug: 'Ampicilina + Sulbactam', pres: 'FA 1,5g / 3g', dil: 'SF 0,9% / SG 5%', maxConc: '30 mg/mL', time: '30-60 min', dose: '100-200 mg/kg/d', maxDose: '8 g/d', freq: '6/6h' },
+      { drug: 'Anfotericina B Conv.', pres: 'FA 50mg', dil: 'SG 5%', maxConc: '0,1 mg/mL', time: '4-6h', dose: '1-1,5 mg/kg/d', maxDose: '1,5 mg/kg/d', freq: '24/24h' },
+      { drug: 'Anfotericina B Liposs.', pres: 'FA 50mg', dil: 'SG 5%', maxConc: '0,5-2 mg/mL', time: '2-6h', dose: '3-5 mg/kg/d', maxDose: '10 mg/kg/d', freq: '24/24h' },
+      { drug: 'Penicilina G Cristalina', pres: 'FA 5.000.000 UI', dil: 'SF 0,9% / SG 5%', maxConc: '60.000 UI/mL', time: '30-60 min', dose: '100-400 mil UI/kg/d', maxDose: '24 milhões UI/d', freq: '4/4h-6/6h' },
+      { drug: 'Cefazolina', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '138 mg/mL', time: '30-60 min', dose: '50-100 mg/kg/d', maxDose: '6-12 g/d', freq: '8/8h' },
+      { drug: 'Cefotaxima', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '147 mg/mL', time: '30 min', dose: '50-200 mg/kg/d', maxDose: '12 g/d', freq: '6/6h' },
+      { drug: 'Cefoxitina', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '40 mg/mL', time: '60 min', dose: '50-180 mg/kg/d', maxDose: '12 g/d', freq: '6/6h-8/8h' },
+      { drug: 'Ceftazidima', pres: 'FA 1g', dil: 'SF 0,9% / SG 5%', maxConc: '40 mg/mL', time: '30 min', dose: '90-150 mg/kg/d', maxDose: '6 g/d', freq: '8/8h' },
+      { drug: 'Ciprofloxacino', pres: 'Bolsa 2mg/mL', dil: 'Pronto p/ uso', maxConc: '2 mg/mL', time: '60 min', dose: '20-40 mg/kg/d', maxDose: '1,2 g/d', freq: '12/12h' },
+      { drug: 'Claritromicina (>12a)', pres: 'FA 500mg', dil: 'SF 0,9% / SG 5%', maxConc: '2 mg/mL', time: '60 min', dose: '500 mg/dose', maxDose: '1 g/d', freq: '12/12h' },
+      { drug: 'Fluconazol', pres: 'Bolsa 2mg/mL', dil: 'Pronto p/ uso', maxConc: '2 mg/mL', time: '60-120 min', dose: '3-12 mg/kg/d', maxDose: '800 mg/d', freq: '24/24h' },
+      { drug: 'Imipenem + Cilastatina', pres: 'FA 500+500mg', dil: 'SF 0,9% / SG 5%', maxConc: '5-7 mg/mL', time: '60 min', dose: '60-100 mg/kg/d', maxDose: '4 g/d', freq: '6/6h' },
+      { drug: 'Levofloxacino', pres: 'Bolsa 5mg/mL', dil: 'Pronto p/ uso', maxConc: '5 mg/mL', time: '60-120 min', dose: '10-20 mg/kg/d', maxDose: '750 mg/d', freq: '24/24h' },
+      { drug: 'Linezolida', pres: 'Bolsa 2mg/mL', dil: 'Pronto p/ uso', maxConc: '2 mg/mL', time: '30-120 min', dose: '30 mg/kg/d (<12a)', maxDose: '1,2 g/d', freq: '8/8h (<12a)' },
+      { drug: 'Micafungina', pres: 'FA 50mg / 100mg', dil: 'SF 0,9% / SG 5%', maxConc: '1,5 mg/mL', time: '60 min', dose: '1-3 mg/kg/d', maxDose: '150 mg/d', freq: '24/24h' },
+      { drug: 'Polimixina B', pres: 'FA 500.000 UI', dil: 'SG 5%', maxConc: '1.663 UI/mL', time: '60-120 min', dose: '15-30 mil UI/kg/d', maxDose: '2 milhões UI/d', freq: '12/12h' },
+      { drug: 'Teicoplanina', pres: 'FA 200mg / 400mg', dil: 'SF 0,9% / SG 5%', maxConc: '10 mg/mL', time: '30 min', dose: '6-10 mg/kg/d', maxDose: '—', freq: '24/24h' },
+      { drug: 'Tigeciclina (>18a)', pres: 'FA 50mg', dil: 'SF 0,9% / SG 5%', maxConc: '1 mg/mL', time: '60 min', dose: '50 mg/dose', maxDose: '100 mg/d', freq: '12/12h' }
+    ];
+
+    /* =====================================================================
+       4. ESTADO DA APLICAÇÃO
+       ===================================================================== */
+    const state = {
+      weight: 12.0,
+      age: 2,
+      height: 87,
+      activeView: 'classes',
+      activeClassId: null,
+      internalSearch: '',
+      globalSearch: '',
+      guideSearch: '',
+      selectedPres: {} // { medId: presentationIndex }
+    };
+
+    /* =====================================================================
+       5. UTILITÁRIOS
+       ===================================================================== */
+    function fmt(val, dec = 1) {
+      if (!isFinite(val)) return '—';
+      return val.toFixed(dec).replace('.', ',');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, btn) {
+      const done = () => {
+        if (btn) {
+          const orig = btn.dataset.orig || btn.textContent;
+          btn.dataset.orig = orig;
+          btn.classList.add('copied');
+          btn.textContent = '✓ Prescrição copiada';
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.textContent = orig;
+          }, 1600);
+        }
+        showToast('Prescrição copiada!');
+      };
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => showToast('Não foi possível copiar.'));
+        } else {
+          showToast('Não foi possível copiar.');
+        }
+      }
+    }
+
+    function getRouteBadgeClass(route) {
+      if (route === 'EV') return 'route-badge route-ev';
+      if (route === 'VO') return 'route-badge route-vo';
+      if (route === 'IM') return 'route-badge route-im';
+      return 'route-badge route-inal';
+    }
+
+    /* =====================================================================
+       6. NAVEGAÇÃO
+       ===================================================================== */
+    function showView(viewName) {
+      state.activeView = viewName;
+      document.getElementById('viewClasses').classList.toggle('active', viewName === 'classes');
+      document.getElementById('viewMeds').classList.toggle('active', viewName === 'meds');
+      document.getElementById('viewFormulas').classList.toggle('active', viewName === 'formulas');
+      document.getElementById('viewGuide').classList.toggle('active', viewName === 'guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openClass(id) {
+      const card = CLASS_CARDS.find(c => c.id === id);
+      if (!card) return;
+
+      if (card.target === 'formulas') {
+        updateFormulas();
+        showView('formulas');
+        return;
+      }
+      if (card.target === 'guide') {
+        renderGuide();
+        showView('guide');
+        return;
+      }
+
+      state.activeClassId = card.id;
+      state.internalSearch = '';
+      state.globalSearch = '';
+      document.getElementById('internalSearchInput').value = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('activeClassTitle').textContent = card.title;
+      document.getElementById('activeClassDot').style.background = card.accent;
+      renderMeds();
+      showView('meds');
+    }
+
+    /* =====================================================================
+       7. DADOS DO PACIENTE (PESO / ALTURA / MOSTELLER)
+       ===================================================================== */
+    function updateVitals() {
+      const w = Math.max(0.5, parseFloat(document.getElementById('weightInput').value) || 0.5);
+      const a = Math.max(0, parseFloat(document.getElementById('ageInput').value) || 0);
+      const h = Math.max(30, parseFloat(document.getElementById('heightInput').value) || 30);
+
+      state.weight = w;
+      state.age = a;
+      state.height = h;
+
+      // Fórmula de Mosteller
+      const bsa = Math.sqrt((h * w) / 3600);
+      document.getElementById('bsaDisplay').textContent = `${fmt(bsa, 2)} m²`;
+      document.getElementById('summaryWeightLabel').textContent = `${fmt(w, 1)} kg`;
+
+      if (state.activeView === 'meds') renderMeds();
+      updateFormulas();
+    }
+
+    /* =====================================================================
+       8. RENDERIZAÇÃO DOS QUADROS DE CLASSES
+       ===================================================================== */
+    function renderClasses() {
+      const grid = document.getElementById('classesGrid');
+      grid.innerHTML = CLASS_CARDS.map(c => {
+        const count = c.target === 'meds' ? MEDS_DB.filter(m => m.classId === c.id).length : null;
+        const badge = count !== null ? `${count} ${count === 1 ? 'item' : 'itens'}` : 'Ferramenta';
+        return `
+          <button type="button" class="class-card" style="--accent:${c.accent}; --accent-soft:${c.soft};" data-class-id="${c.id}">
+            <div class="class-card-top">
+              <div class="class-icon">${c.icon}</div>
+              <span class="class-badge">${badge}</span>
+            </div>
+            <div>
+              <h3>${c.title}</h3>
+              <p>${c.desc}</p>
+            </div>
+            <div class="class-card-footer">Abrir <span>→</span></div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.class-card').forEach(btn => {
+        btn.addEventListener('click', () => openClass(btn.dataset.classId));
+      });
+    }
+
+    /* =====================================================================
+       9. CÁLCULO E RENDERIZAÇÃO DAS MEDICAÇÕES
+       ===================================================================== */
+    function computeDose(pres, weight) {
+      let minPerDose = 0;
+      let maxPerDose = 0;
+      let capped = false;
+      let unit = pres.unit;
+
+      if (pres.basis === 'jato_per_3kg') {
+        const jatos = Math.min(10, Math.max(4, Math.round(weight / 3)));
+        return {
+          volumeText: `${jatos} jatos`,
+          mgText: 'Regra: 1 jato / 3 kg (mín 4, máx 10)',
+          capped: false,
+          copyLine: `${jatos} jatos via inalatória (com espaçador) de ${pres.interval}`
+        };
+      }
+
+      if (pres.basis === 'fixed_dose') {
+        minPerDose = pres.fixedMg;
+        maxPerDose = pres.fixedMg;
+      } else if (pres.basis === 'day') {
+        minPerDose = (pres.min * weight) / pres.freq;
+        maxPerDose = (pres.max * weight) / pres.freq;
+        if (pres.maxDaily) {
+          const capDose = pres.maxDaily / pres.freq;
+          if (maxPerDose > capDose) { maxPerDose = capDose; capped = true; }
+          if (minPerDose > capDose) { minPerDose = capDose; capped = true; }
+        }
+      } else {
+        // basis === 'dose'
+        minPerDose = pres.min * weight;
+        maxPerDose = pres.max * weight;
+        if (pres.maxDose) {
+          if (maxPerDose > pres.maxDose) { maxPerDose = pres.maxDose; capped = true; }
+          if (minPerDose > pres.maxDose) { minPerDose = pres.maxDose; capped = true; }
+        }
+      }
+
+      const volMin = minPerDose / pres.conc;
+      const volMax = maxPerDose / pres.conc;
+      const dec = pres.form === 'gotas' || pres.form === 'jatos' ? 0 : (volMax < 1 ? 2 : 1);
+
+      const isSingle = Math.abs(volMax - volMin) < 0.01;
+      const volumeText = isSingle
+        ? `${fmt(volMin, dec)} ${pres.form}`
+        : `${fmt(volMin, dec)} a ${fmt(volMax, dec)} ${pres.form}`;
+
+      const mgSingle = Math.abs(maxPerDose - minPerDose) < 0.05;
+      const mgDec = maxPerDose < 1 ? 2 : 1;
+      const mgText = mgSingle
+        ? `${fmt(minPerDose, mgDec)} ${unit}/dose`
+        : `${fmt(minPerDose, mgDec)} – ${fmt(maxPerDose, mgDec)} ${unit}/dose`;
+
+      return {
+        volumeText,
+        mgText,
+        capped,
+        copyLine: `${volumeText} (${mgText}) ${pres.route} · ${pres.interval}`
+      };
+    }
+
+    function renderMeds() {
+      const grid = document.getElementById('medsGrid');
+      const isGlobal = state.globalSearch.trim().length > 0;
+      const query = (isGlobal ? state.globalSearch : state.internalSearch).trim().toLowerCase();
+
+      const filtered = MEDS_DB.filter(m => {
+        if (!isGlobal && state.activeClassId && m.classId !== state.activeClassId) return false;
+        if (query) {
+          const inName = m.name.toLowerCase().includes(query);
+          const inPres = m.presentations.some(p => p.label.toLowerCase().includes(query));
+          return inName || inPres;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Nenhuma medicação encontrada para "<strong>${query}</strong>".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(med => {
+        const idx = state.selectedPres[med.id] || 0;
+        const pres = med.presentations[idx] || med.presentations[0];
+        const calc = computeDose(pres, state.weight);
+        const classObj = CLASS_CARDS.find(c => c.id === med.classId);
+
+        const optionsHtml = med.presentations.map((p, i) =>
+          `<option value="${i}" ${i === idx ? 'selected' : ''}>${p.label} (${p.route})</option>`
+        ).join('');
+
+        const prescriptionText = `${med.name} — ${pres.label}: ${calc.copyLine}. (Paciente: ${fmt(state.weight, 1)} kg). ${pres.dilution}.`;
+
+        return `
+          <article class="med-card">
+            <div class="med-card-header">
+              <div>
+                <h3 class="med-name">${med.name}</h3>
+                <span class="med-class-tag">${classObj ? classObj.title : ''}</span>
+              </div>
+              <span class="${getRouteBadgeClass(pres.route)}">${pres.route}</span>
+            </div>
+
+            <div class="med-card-body">
+              <div>
+                <label class="field-label" for="sel-${med.id}">Apresentação / Concentração</label>
+                <select id="sel-${med.id}" class="med-select" data-med-id="${med.id}">
+                  ${optionsHtml}
+                </select>
+              </div>
+
+              <div class="dose-result-box">
+                <div class="dose-main">
+                  <div class="dose-volume">${calc.volumeText}</div>
+                  <div class="dose-freq">${pres.interval}</div>
+                </div>
+                <div class="dose-mg">${calc.mgText}</div>
+                ${calc.capped ? '<span class="cap-alert">⚠ Limitada à dose máxima</span>' : ''}
+              </div>
+
+              <div class="med-meta">
+                <div><strong>Diluição / Infusão:</strong> ${pres.dilution}</div>
+                <div><strong>Observações:</strong> ${pres.notes}</div>
+              </div>
+
+              <button type="button" class="btn-copy" data-copy="${prescriptionText.replace(/"/g, '&quot;')}">
+                Copiar prescrição
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.med-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          state.selectedPres[e.target.dataset.medId] = parseInt(e.target.value, 10) || 0;
+          renderMeds();
+        });
+      });
+
+      grid.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, btn));
+      });
+    }
+
+    /* =====================================================================
+       10. FÓRMULAS ESPECIAIS (TEMPO REAL)
+       ===================================================================== */
+    function updateFormulas() {
+      const w = state.weight;
+
+      // 1. Holliday-Segar
+      let hs = 0;
+      if (w <= 10) hs = w * 100;
+      else if (w <= 20) hs = 1000 + (w - 10) * 50;
+      else hs = 1500 + (w - 20) * 20;
+      document.getElementById('hsDay').textContent = `${fmt(hs, 0)} mL/dia`;
+      document.getElementById('hsHour').textContent = `${fmt(hs / 24, 1)} mL/h (manutenção)`;
+
+      // 2. VIG
+      const vigTarget = parseFloat(document.getElementById('vigTarget').value) || 0;
+      const vigVol = parseFloat(document.getElementById('vigVolume').value) || 1;
+      const gramsDay = (vigTarget * w * 1.44);
+      const concPct = (gramsDay / vigVol) * 100;
+      document.getElementById('vigGrams').textContent = `${fmt(gramsDay, 1)} g/dia`;
+      document.getElementById('vigConc').textContent = `Concentração final: ${fmt(concPct, 1)}%`;
+
+      // 3. Ganzoni (Ferro EV)
+      const hbTarget = parseFloat(document.getElementById('gzHbTarget').value) || 0;
+      const hbCurrent = parseFloat(document.getElementById('gzHbCurrent').value) || 0;
+      const reserve = parseFloat(document.getElementById('gzReserve').value) || 0;
+      const deficit = Math.max(0, hbTarget - hbCurrent) * w * 2.4;
+      const totalIron = deficit + reserve;
+      document.getElementById('gzTotal').textContent = `${fmt(totalIron, 1)} mg`;
+      document.getElementById('gzDetail').textContent = `Déficit: ${fmt(deficit, 1)} mg + Reserva: ${fmt(reserve, 0)} mg`;
+
+      // 4. Infusão Contínua / BIC
+      const bicDose = parseFloat(document.getElementById('bicDose').value) || 0;
+      const bicUnit = document.getElementById('bicUnit').value;
+      const bicConc = Math.max(0.001, parseFloat(document.getElementById('bicConc').value) || 1);
+      const bicHours = Math.max(1, parseFloat(document.getElementById('bicHours').value) || 24);
+
+      let mgPerHour = 0;
+      if (bicUnit === 'mg_kg_dia') mgPerHour = (bicDose * w) / bicHours;
+      else if (bicUnit === 'mcg_kg_min') mgPerHour = (bicDose * w * 60) / 1000;
+      else if (bicUnit === 'mcg_kg_h') mgPerHour = (bicDose * w) / 1000;
+
+      const mlHour = mgPerHour / bicConc;
+      document.getElementById('bicRate').textContent = `${fmt(mlHour, 2)} mL/h`;
+      document.getElementById('bicTotal24').textContent = `Total em 24h: ${fmt(mlHour * 24, 1)} mL`;
+
+      // 5. Gotejamento
+      const dripMlh = Math.max(0, parseFloat(document.getElementById('dripMlh').value) || 0);
+      document.getElementById('dripMacro').textContent = `${fmt(dripMlh / 3, 1)} macrogotas/min`;
+      document.getElementById('dripMicro').textContent = `${fmt(dripMlh, 1)} microgotas/min`;
+
+      // 6. Hipoglicemia (SG 10% 2-5 mL/kg)
+      const hypoEl = document.getElementById('hypoVol');
+      if (hypoEl) {
+        hypoEl.textContent = `${fmt(w * 2, 1)} a ${fmt(w * 5, 1)} mL`;
+      }
+
+      // 7. Hemoderivados
+      const hemoChEl = document.getElementById('hemoCh');
+      if (hemoChEl) {
+        hemoChEl.textContent = `CH: ${fmt(w * 10, 0)} a ${fmt(w * 15, 0)} mL`;
+        document.getElementById('hemoOthers').textContent =
+          `Plaquetas: ${fmt(w * 5, 0)}–${fmt(w * 10, 0)} mL (${fmt(w / 10, 1)} U) · PFC: ${fmt(w * 10, 0)}–${fmt(w * 15, 0)} mL`;
+      }
+
+      // 8. Material de IOT (Tubo Orotraqueal)
+      const iotTubeEl = document.getElementById('iotTube');
+      if (iotTubeEl) {
+        const cuff = (state.age / 4) + 3.5;
+        const noCuff = (state.age / 4) + 4.0;
+        const roundHalf = v => Math.round(v * 2) / 2;
+        const rCuff = roundHalf(cuff);
+        const rNoCuff = roundHalf(noCuff);
+        iotTubeEl.textContent = `TOT ${fmt(rCuff, 1)} (c/ cuff) · ${fmt(rNoCuff, 1)} (s/ cuff)`;
+        document.getElementById('iotDepth').textContent =
+          `Fixação aproximada: ${fmt(rCuff * 3, 1)} cm (3 × nº do tubo c/ cuff)`;
+      }
+    }
+
+    /* =====================================================================
+       11. GUIA RÁPIDO EV (TABELA PESQUISÁVEL)
+       ===================================================================== */
+    function renderGuide() {
+      const q = state.guideSearch.trim().toLowerCase();
+      const rows = GUIDE_DB.filter(r =>
+        !q ||
+        r.drug.toLowerCase().includes(q) ||
+        r.pres.toLowerCase().includes(q) ||
+        r.dil.toLowerCase().includes(q)
+      );
+
+      const tbody = document.getElementById('guideTableBody');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748b;">Nenhum antimicrobiano encontrado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.drug}</td>
+          <td>${r.pres}</td>
+          <td>${r.dil}</td>
+          <td>${r.maxConc}</td>
+          <td>${r.time}</td>
+          <td>${r.dose}</td>
+          <td>${r.maxDose}</td>
+          <td>${r.freq}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =====================================================================
+       12. INICIALIZAÇÃO E EVENTOS
+       ===================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navegação
+      document.getElementById('btnHomeLogo').addEventListener('click', () => {
+        state.globalSearch = '';
+        document.getElementById('globalSearchInput').value = '';
+        showView('classes');
+      });
+      document.getElementById('btnBackFromMeds').addEventListener('click', () => {
+        state.globalSearch = '';
+        document.getElementById('globalSearchInput').value = '';
+        showView('classes');
+      });
+      document.getElementById('btnBackFromFormulas').addEventListener('click', () => showView('classes'));
+      document.getElementById('btnBackFromGuide').addEventListener('click', () => showView('classes'));
+
+      // Controles do paciente
+      document.getElementById('btnWeightMinus').addEventListener('click', () => {
+        const el = document.getElementById('weightInput');
+        el.value = Math.max(0.5, (parseFloat(el.value) || 0) - 0.5).toFixed(1);
+        updateVitals();
+      });
+      document.getElementById('btnWeightPlus').addEventListener('click', () => {
+        const el = document.getElementById('weightInput');
+        el.value = Math.min(150, (parseFloat(el.value) || 0) + 0.5).toFixed(1);
+        updateVitals();
+      });
+      ['weightInput', 'ageInput', 'heightInput'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateVitals);
+      });
+
+      // Busca global no topo
+      document.getElementById('globalSearchInput').addEventListener('input', e => {
+        state.globalSearch = e.target.value;
+        if (state.globalSearch.trim().length > 0) {
+          document.getElementById('activeClassTitle').textContent = 'Busca Global';
+          document.getElementById('activeClassDot').style.background = '#0284c7';
+          renderMeds();
+          showView('meds');
+        } else if (state.activeClassId) {
+          const c = CLASS_CARDS.find(x => x.id === state.activeClassId);
+          document.getElementById('activeClassTitle').textContent = c ? c.title : 'Medicações';
+          document.getElementById('activeClassDot').style.background = c ? c.accent : '#0284c7';
+          renderMeds();
+        } else {
+          showView('classes');
+        }
+      });
+
+      // Busca interna da classe
+      document.getElementById('internalSearchInput').addEventListener('input', e => {
+        state.internalSearch = e.target.value;
+        state.globalSearch = '';
+        document.getElementById('globalSearchInput').value = '';
+        renderMeds();
+      });
+
+      // Busca da tabela Guia Rápido EV
+      document.getElementById('guideSearchInput').addEventListener('input', e => {
+        state.guideSearch = e.target.value;
+        renderGuide();
+      });
+
+      // Eventos das Fórmulas Especiais
+      ['vigTarget', 'vigVolume', 'gzHbTarget', 'gzHbCurrent', 'gzReserve', 'bicDose', 'bicUnit', 'bicConc', 'bicHours', 'dripMlh']
+        .forEach(id => document.getElementById(id).addEventListener('input', updateFormulas));
+
+      // Render inicial
+      renderClasses();
+      updateVitals();
+      renderGuide();
+    });
+  </script>
+</body>
+</html>
