@@ -110,6 +110,172 @@
       <div id="categoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     </section>
 
+    <!-- VIEW: Puericultura -->
+    <section id="viewPuericultura" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
+        <div class="flex items-center gap-3">
+          <button id="btnBackFromPuericultura" class="px-3 py-1.5 rounded-xl bg-[#22252e] hover:bg-[#2c303b] border border-[#323643] text-slate-200 text-xs sm:text-sm font-semibold transition">
+            ← Categorias
+          </button>
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/30 flex items-center justify-center text-lg">
+              🌱
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Puericultura</h2>
+              <p class="text-xs text-slate-400">Rotina, aleitamento, profilaxias, marcos do desenvolvimento (Caderneta MS 7ª ed. 2024), consultas e vacinas</p>
+            </div>
+          </div>
+        </div>
+        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 w-fit">
+          Acompanhamento Preventivo
+        </span>
+      </div>
+
+      <div id="puericulturaPanel" class="bg-[#181b22] border border-[#2a2e38] rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
+            <p class="text-xs font-bold text-indigo-300">Aleitamento e Alimentação</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+              <li><span class="font-semibold text-white">0–6 meses:</span> Aleitamento materno exclusivo (livre demanda).</li>
+              <li><span class="font-semibold text-white">A partir de 6 meses:</span> Alimentação complementar (água filtrada, papa salgada e frutas).</li>
+              <li><span class="font-semibold text-white">&lt; 2 anos:</span> Evitar açúcar, ultraprocessados, mel e leite de vaca integral como bebida principal.</li>
+            </ul>
+          </div>
+          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
+            <p class="text-xs font-bold text-emerald-300">Profilaxias de Rotina</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+              <li><span class="font-semibold text-white">Vitamina K:</span> 1 mg IM ao nascimento (RN).</li>
+              <li><span class="font-semibold text-white">Vitamina D:</span> 400 UI/dia (&lt;1a) · 600 UI/dia (1–18a).</li>
+              <li><span class="font-semibold text-white">Ferro (SBP 2026):</span> Termo/AIG 6–24m: 10–12,5 mg/dia (2 ciclos de 3m) · RNPT/BPN: 2–4 mg/kg/dia (30d–12m) e 1 mg/kg/dia contínuo (12–24m).</li>
+            </ul>
+          </div>
+          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
+            <p class="text-xs font-bold text-amber-300">Marcos do Desenvolvimento (MS 2024)</p>
+            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
+              <li><span class="font-semibold text-white">0–6m:</span> Observa rosto, reage ao som, eleva cabeça, sorri, abre mãos, emite sons, busca ativa, rola.</li>
+              <li><span class="font-semibold text-white">6–18m:</span> Esconde-achou, transfere objetos, duplica sílabas, senta sem apoio, pinça, jargão, anda, torre de 2 cubos, 3 palavras.</li>
+              <li><span class="font-semibold text-white">18m–3,5a:</span> Tira roupa, torre de 3→6 cubos, chuta/arremessa bola, frases 2 palavras, pula ambos os pés, equilíbrio 1s.</li>
+              <li><span class="font-semibold text-white">3,5–5a:</span> Emparelha cores, copia círculo/cruz, fala clara, pula 1 pé, veste-se sem ajuda, 4 preposições, define 5 palavras, equilíbrio 5s.</li>
+              <li><span class="font-semibold text-white">5–6a:</span> Faz de conta, desenha pessoa (6 partes), analogia, marcha ponta-calcanhar, jogos de mesa, copia quadrado, define 7 palavras, equilíbrio 7s.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Quadro Detalhado: Marcos do Desenvolvimento (Caderneta da Criança 7ª ed. 2024) -->
+        <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <p class="text-xs font-bold text-amber-300">Instrumento de Vigilância — Marcos do Desenvolvimento (Caderneta MS 7ª ed., p. 79–88)</p>
+            <span class="text-[10px] text-slate-400">Prematuros: avaliar por idade corrigida até 2a (ou 3a se IG &lt; 28 sem)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse min-w-[720px]">
+              <thead class="text-slate-300 border-b border-[#252933]">
+                <tr>
+                  <th class="py-1.5 pr-3">Faixa Etária</th>
+                  <th class="py-1.5 pr-3">Marcos Esperados (P / A / NV)</th>
+                  <th class="py-1.5">Conduta / Rastreio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#222630] text-slate-300">
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">0 a 6 meses</td>
+                  <td class="pr-3">Postura fletida e cabeça lateralizada · Observa um rosto · Reage ao som · Eleva a cabeça · Sorri quando estimulada · Abre as mãos · Emite sons · Movimenta os membros · Responde ativamente ao contato social · Segura objetos · Emite sons, ri alto · Levanta cabeça e apoia-se nos antebraços (bruços) · Busca ativa de objetos · Localiza o som · Leva objetos à boca · Muda de posição (rola).</td>
+                  <td>0–1m: ausência de 1 marco já classifica como provável atraso. 1m–6m: ausência na faixa anterior = provável atraso.</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">6m a 1 ano e meio</td>
+                  <td class="pr-3">Brinca de esconde-achou · Transfere objetos de uma mão para outra · Duplica sílabas ("papá", "dadá", "mamã") · Senta-se sem apoio · Imita gestos · Faz pinça · Produz "jargão" · Anda com apoio · Mostra o que quer · Coloca blocos na caneca · Diz 1 palavra · Anda sem apoio · Usa colher ou garfo · Constrói torre de 2 cubos · Fala 3 palavras · Anda para trás.</td>
+                  <td>Iniciar rastreio M-CHAT-R/F a partir dos 16 meses.</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">1 ano e meio a 3,5 anos</td>
+                  <td class="pr-3">Tira roupa · Constrói torre de 3 cubos · Aponta 2 figuras · Chuta bola · Veste-se com supervisão · Constrói torre de 6 cubos · Frases com 2 palavras · Pula com ambos os pés · Brinca com outras crianças · Imita desenho de linha (≥ 5 cm) · Reconhece 2 ações · Arremessa bola · Veste camiseta · Move polegar com mão fechada · Compreende 2 adjetivos · Equilibra-se em cada pé por 1 segundo.</td>
+                  <td>M-CHAT-R/F (16–30m): 0–2 baixo risco; 3–7 risco médio (entrevista de seguimento); 8–20 risco elevado (encaminhar).</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">3,5 a 5 anos</td>
+                  <td class="pr-3">Emparelha cores · Copia círculos · Fala clara e compreensível · Pula em um pé só · Veste-se sem ajuda · Copia cruz · Compreende 4 preposições · Equilibra-se em cada pé por 3 segundos · Escova dentes sem ajuda · Aponta linha mais comprida · Define 5 palavras · Equilibra-se em um pé por 5 segundos.</td>
+                  <td>Aferição de PA obrigatória a partir dos 3 anos.</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">5 a 6 anos</td>
+                  <td class="pr-3">Brinca de fazer de conta com outras crianças · Desenha pessoa com 6 partes · Faz analogia · Marcha ponta-calcanhar · Aceita e segue regras nos jogos de mesa · Copia quadrado · Define 7 palavras · Equilibra-se em cada pé por 7 segundos.</td>
+                  <td>Rever marcos ausentes e acionar equipe multiprofissional/rede especializada.</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">6 a 10 anos</td>
+                  <td class="pr-3">Avaliar aprendizado escolar, socialização com pares, adequação da fala e comportamento; acompanhar noções de identidade, lógica e autonomia.</td>
+                  <td>Alerta: marcos presentes + ≥ 1 fator de risco (retorno em 30 dias).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto bg-[#14161c] rounded-xl p-3 border border-[#252933]">
+          <p class="text-xs font-bold text-sky-300 mb-2">Periodicidade Sugerida de Consultas</p>
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="text-slate-300 border-b border-[#252933]">
+              <tr>
+                <th class="py-1.5 pr-3">Faixa Etária</th>
+                <th class="py-1.5 pr-3">Frequência</th>
+                <th class="py-1.5">Foco Principal na Consulta</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#222630] text-slate-300">
+              <tr><td class="py-1.5 pr-3 font-semibold text-white">RN (1ª semana)</td><td class="pr-3">Até 5–7 dias de vida</td><td>Teste do pezinho/olhinho/orelhinha, pega/amamentação, icterícia e peso.</td></tr>
+              <tr><td class="py-1.5 pr-3 font-semibold text-white">1 a 6 meses</td><td class="pr-3">Mensal</td><td>Curvas antropométricas, vacinação, sono seguro e vínculo familiar.</td></tr>
+              <tr><td class="py-1.5 pr-3 font-semibold text-white">7 a 24 meses</td><td class="pr-3">Trimestral (ou bimestral até 12m)</td><td>Introdução alimentar, dentição, linguagem, marcha e suplementações.</td></tr>
+              <tr><td class="py-1.5 pr-3 font-semibold text-white">&gt; 2 anos</td><td class="pr-3">Semestral / Anual</td><td>Acuidade visual/auditiva, hábitos alimentares, telas e saúde escolar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Checklist Interativo: Calendário Nacional de Vacinação 2026 -->
+        <div id="vaccineChecklistPanel" class="bg-[#14161c] rounded-xl p-4 border border-[#252933] space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#252933] pb-2.5">
+            <div>
+              <h4 class="text-sm font-extrabold text-sky-300">Checklist Vacinal — Calendário Nacional 2026 (0 a 9 anos)</h4>
+              <p id="vaccineProgressText" class="text-[11px] text-slate-400">0 de 0 doses marcadas (0%)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="vaccineAgeFilter" class="px-2.5 py-1.5 rounded-lg bg-[#1c2029] border border-[#2f3440] text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                <option value="all">Todas as idades</option>
+                <option value="Ao nascer">Ao nascer</option>
+                <option value="2 meses">2 meses</option>
+                <option value="3 meses">3 meses</option>
+                <option value="4 meses">4 meses</option>
+                <option value="5 meses">5 meses</option>
+                <option value="6 meses">6 meses</option>
+                <option value="6 a 8 meses">6 a 8 meses</option>
+                <option value="7 meses">7 meses</option>
+                <option value="9 meses">9 meses</option>
+                <option value="12 meses">12 meses</option>
+                <option value="15 meses">15 meses</option>
+                <option value="4 anos">4 anos</option>
+                <option value="5 anos">5 anos</option>
+                <option value="9 anos">9 anos</option>
+              </select>
+              <button id="btnResetVaccines" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#22252e] hover:bg-[#2d323e] border border-[#323643] text-xs font-semibold text-slate-200 transition">
+                Limpar marcações
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-[#1e222b] overflow-hidden">
+            <div id="vaccineProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="vaccineChecklistGroups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <div class="text-[11px] text-slate-400 bg-[#101216] border border-[#222630] rounded-lg p-2.5 space-y-1">
+            <p><strong class="text-slate-200">Notas do MS 2026:</strong> (1) Rotavírus: 1ª dose 1m15d–11m29d; 2ª dose 3m15d–23m29d (intervalo 60d). (2) Influenza: 6m–5a11m29d anual (1º ano: 2 doses com 30d). (3) COVID-19: atraso até 4a11m29d (4 sem entre 1ª–2ª; 8 sem entre 2ª–3ª). (4) Febre amarela: 6–8m apenas em risco/área confirmada (≥10d antes de viagem). (5) Varicela: tetraviral se indisponível. (7) HPV4: atraso até 14a11m29d.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW: Medicações da Categoria / Busca -->
     <section id="viewMeds" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
@@ -216,24 +382,169 @@
     // BANCO DE MEDICAÇÕES
     // ======================
     const MEDS_DB = [
-      // --- ANTIBIÓTICOS ---
+      // --- ANTIBIÓTICOS / ANTIFÚNGICOS ---
       {
-        id: 'vit-ferro', name: 'Sulfato Ferroso / Ferro Oral', classId: 'vitaminas',
+        id: 'atb-amoxicilina', name: 'Amoxicilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 40, max: 90, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 50, form: 'mL', maxDaily: 3000, notes: 'OMA / pneumonia: 80–90 mg/kg/dia em 2 tomadas.' }
+        ]
+      },
+      {
+        id: 'atb-amox-clav', name: 'Amoxicilina + Clavulanato', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 400+57mg/5mL (80mg/mL)', route: 'VO', basis: 'day', min: 45, max: 90, unit: 'mg', freq: 2, interval: '12/12h', conc: 80, form: 'mL', maxDaily: 3000, notes: 'Dose calculada pela amoxicilina.' }
+        ]
+      },
+      {
+        id: 'atb-azitromicina', name: 'Azitromicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 200mg/5mL (40mg/mL)', route: 'VO', basis: 'dose', min: 10, max: 10, unit: 'mg', freq: 1, interval: '24/24h (5 dias)', conc: 40, form: 'mL', maxDose: 500, notes: '1º dia: 10 mg/kg; 2º–5º dia: 5–10 mg/kg.' }
+        ]
+      },
+      {
+        id: 'atb-claritromicina', name: 'Claritromicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 15, max: 15, unit: 'mg', freq: 2, interval: '12/12h (7–14 dias)', conc: 50, form: 'mL', maxDaily: 1000, notes: 'Infecções respiratórias / atípicos.' }
+        ]
+      },
+      {
+        id: 'atb-cefalexina', name: 'Cefalexina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 50, max: 100, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDaily: 4000, notes: 'Infecções de pele e partes moles / ITU.' }
+        ]
+      },
+      {
+        id: 'atb-cefadroxil', name: 'Cefadroxil', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 30, max: 50, unit: 'mg', freq: 2, interval: '12/12h', conc: 50, form: 'mL', maxDaily: 2000, notes: 'Faringite estreptocócica / pele.' }
+        ]
+      },
+      {
+        id: 'atb-ceftriaxona', name: 'Ceftriaxona', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g (reconstituir 100mg/mL)', route: 'EV/IM', basis: 'day', min: 50, max: 100, unit: 'mg', freq: 1, interval: '24/24h (ou 12/12h)', conc: 100, form: 'mL', maxDaily: 4000, dilution: 'Conc. máx 40 mg/mL; infundir em 30 min.' }
+        ]
+      },
+      {
+        id: 'atb-cefuroxima-ev', name: 'Cefuroxima Sódica', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 750mg', route: 'EV', basis: 'day', min: 75, max: 150, unit: 'mg', freq: 3, interval: '8/8h', conc: 125, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 90 mg/mL; 30 min.' }
+        ]
+      },
+      {
+        id: 'atb-cefepime', name: 'Cefepime', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g / 2g', route: 'EV', basis: 'day', min: 100, max: 150, unit: 'mg', freq: 2, interval: '12/12h (8/8h em meningite/febre neutropênica)', conc: 90, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 40 mg/mL; 30 min.' }
+        ]
+      },
+      {
+        id: 'atb-ampicilina', name: 'Ampicilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg / 1g', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 200, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 30 mg/mL; 30 min.' }
+        ]
+      },
+      {
+        id: 'atb-amp-sulb', name: 'Ampicilina + Sulbactam', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1,5g / 3g', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h', conc: 250, form: 'mL', maxDaily: 8000, dilution: 'Conc. máx 30 mg/mL; 30–60 min.' }
+        ]
+      },
+      {
+        id: 'atb-oxacilina', name: 'Oxacilina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg', route: 'EV', basis: 'day', min: 100, max: 200, unit: 'mg', freq: 4, interval: '6/6h (ou 4/4h)', conc: 100, form: 'mL', maxDaily: 12000, dilution: 'Conc. máx 2 mg/mL (ou conf. protocolo); 30–60 min.' }
+        ]
+      },
+      {
+        id: 'atb-piper-tazo', name: 'Piperacilina + Tazobactam', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 4,5g (4g pip + 0,5g tazo)', route: 'EV', basis: 'day', min: 200, max: 300, unit: 'mg', freq: 3, interval: '8/8h (ou 6/6h)', conc: 174, form: 'mL', maxDaily: 16000, dilution: 'Conc. máx 40 mg/mL; 1–2h.' }
+        ]
+      },
+      {
+        id: 'atb-meropenem', name: 'Meropenem', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g', route: 'EV', basis: 'day', min: 60, max: 120, unit: 'mg', freq: 3, interval: '8/8h', conc: 50, form: 'mL', maxDaily: 6000, dilution: 'Conc. máx 20 mg/mL; infundir em 1–3h.' }
+        ]
+      },
+      {
+        id: 'atb-vancomicina', name: 'Vancomicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500mg', route: 'EV', basis: 'day', min: 40, max: 60, unit: 'mg', freq: 4, interval: '6/6h (ou 8/8h)', conc: 50, form: 'mL', maxDaily: 4000, dilution: 'Conc. máx 10 mg/mL; infundir em ≥1h.' }
+        ]
+      },
+      {
+        id: 'atb-clindamicina', name: 'Clindamicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 600mg/4mL (150mg/mL)', route: 'EV/VO', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 3, interval: '8/8h (ou 6/6h)', conc: 150, form: 'mL', maxDaily: 2700, dilution: 'Conc. máx 18 mg/mL; 1h.' }
+        ]
+      },
+      {
+        id: 'atb-metronidazol', name: 'Metronidazol', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 500mg/100mL (5mg/mL)', route: 'EV', basis: 'day', min: 22.5, max: 30, unit: 'mg', freq: 3, interval: '8/8h', conc: 5, form: 'mL', maxDaily: 4000, notes: 'Anaeróbios / infecções intra-abdominais.' },
+          { label: 'Susp 40mg/mL', route: 'VO', basis: 'day', min: 30, max: 50, unit: 'mg', freq: 3, interval: '8/8h', conc: 40, form: 'mL', maxDaily: 2250, notes: 'Giardíase / amebíase / C. difficile.' }
+        ]
+      },
+      {
+        id: 'atb-gentamicina', name: 'Gentamicina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 40mg/mL / 80mg/2mL', route: 'EV/IM', basis: 'day', min: 5, max: 7.5, unit: 'mg', freq: 1, interval: '24/24h (ou 8/8h)', conc: 40, form: 'mL', dilution: 'Conc. máx 10 mg/mL; 30–120 min.' }
+        ]
+      },
+      {
+        id: 'atb-amicacina', name: 'Amicacina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Amp 100mg / 500mg', route: 'EV/IM', basis: 'day', min: 15, max: 20, unit: 'mg', freq: 1, interval: '24/24h (ou 12/12h)', conc: 50, form: 'mL', maxDaily: 1500, dilution: 'Conc. máx 5 mg/mL; 30–120 min.' }
+        ]
+      },
+      {
+        id: 'atb-smz-tmp', name: 'Sulfametoxazol + Trimetoprima', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 200+40mg/5mL (8mg TMP/mL)', route: 'VO/EV', basis: 'day', min: 8, max: 20, unit: 'mg TMP', freq: 2, interval: '12/12h', conc: 8, form: 'mL', maxDaily: 320, notes: 'Dose calculada pelo Trimetoprima (TMP).' }
+        ]
+      },
+      {
+        id: 'atb-ciprofloxacino', name: 'Ciprofloxacino', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 2mg/mL', route: 'EV', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 2, interval: '12/12h', conc: 2, form: 'mL', maxDaily: 1200, notes: 'Infundir em 1h.' }
+        ]
+      },
+      {
+        id: 'atb-fluconazol', name: 'Fluconazol', classId: 'antibioticos',
+        presentations: [
+          { label: 'Bolsa 2mg/mL / Susp 10mg/mL', route: 'EV/VO', basis: 'day', min: 6, max: 12, unit: 'mg', freq: 1, interval: '24/24h', conc: 2, form: 'mL', maxDaily: 800, notes: 'Ataque: até 12 mg/kg; manutenção: 3–12 mg/kg/dia.' }
+        ]
+      },
+      {
+        id: 'atb-anfo-lipo', name: 'Anfotericina B Lipossomal', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 50mg (reconstituir 4mg/mL)', route: 'EV', basis: 'day', min: 3, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', dilution: 'Diluir em SG 5% (0,5–2 mg/mL); infundir em 2–6h.' }
+        ]
+      },
+      // --- VITAMINAS / FERRO (ATUALIZADOS) ---
+      {
+        id: 'vit-ferro', name: 'Sulfato Ferroso / Ferro Oral (SBP 2026)', classId: 'vitaminas',
         presentations: [
           {
-          title: '11. Percentis de PA — Meninos (1–17 anos)',
-          value: 'PAS e PAD por Idade e Percentil de Estatura',
-          sub: 'Tabela 1 (5%, 10%, 25%, 50%, 75%, 90%, 95%) · Adaptado de Flynn et al.',
+            label: 'Tratamento — 2,5 mg Fe elem/gota (Neutrofer · Ultrafer · Folifer · Combiron · Noripurum)',
+            route: 'VO', basis: 'day', min: 3, max: 6, unit: 'mg', freq: 1, interval: '24/24h (3–6 meses)', conc: 2.5, form: 'gts',
+            notes: 'SBP 2026: 3–6 mg/kg/dia por 3–6 meses (desnutrição grave: iniciar 3 mg/kg/dia). Hemograma em 30–45 dias (esperado ΔHb ≥ 1,0 g/dL). Neutrofer 250 mg/mL · Ultrafer 50 mg/mL (sem leite) · Folifer 250 mg/mL · Combiron 131,58 mg/mL · Noripurum 50 mg/mL (sem leite).'
           },
           {
-            label: '2,5 mg Fe elem/gota (Neutrofer · Ultrafer · Folifer · Combiron · Noripurum)',
-            route: 'VO', basis: 'day', min: 3, max: 6, unit: 'mg', freq: 1, interval: '24/24h (ou fracionado)', conc: 2.5, form: 'gts',
-            notes: 'Neutrofer 250 mg/mL (glicinato férrico) · Ultrafer 50 mg/mL (ferripolimaltose — livre de traços de leite) · Folifer 250 mg/mL (bisglicinato) · Combiron 131,58 mg/mL (glicinato) · Noripurum 50 mg/mL (ferripolimaltose — livre de traços de leite).'
+            label: 'Tratamento — 5 mg Fe elem/gota (Dexfer · Myrafer · Grow ferro)',
+            route: 'VO', basis: 'day', min: 3, max: 6, unit: 'mg', freq: 1, interval: '24/24h (3–6 meses)', conc: 5, form: 'gts',
+            notes: 'Dexfer 100 mg/mL · Myrafer 400 mg/mL · Grow ferro 100 mg/mL. Conferir equivalência de ferro elementar na bula.'
           },
           {
-            label: '5 mg Fe elem/gota (Dexfer · Myrafer · Grow ferro)',
-            route: 'VO', basis: 'day', min: 3, max: 6, unit: 'mg', freq: 1, interval: '24/24h (ou fracionado)', conc: 5, form: 'gts',
-            notes: 'Dexfer 100 mg/mL (ferripolimaltose) · Myrafer 400 mg/mL (ferripolimaltose) · Grow ferro 100 mg/mL (bisglicinato ferroso). Anemia ferropriva: 3–6 mg/kg/dia por 6 meses.'
+            label: 'Profilaxia Termo/AIG (6–24m — Dose fixa 10–12,5 mg/dia)',
+            route: 'VO', basis: 'dose', min: 10, max: 12.5, unit: 'mg', freq: 1, interval: '2 ciclos de 3m (6–9m e 12–15m)', conc: 2.5, form: 'gts',
+            notes: 'PNSF/SBP 2026: 10–12,5 mg/dia independente do peso, em 2 ciclos de 3 meses com pausa de 3 meses. Em uso de leite de vaca, avaliar antecipar a partir de 4m.'
+          },
+          {
+            label: 'Profilaxia RNPT / BPN (30d–12m: 2–4 mg/kg/dia · 12–24m: 1 mg/kg/dia)',
+            route: 'VO', basis: 'day', min: 2, max: 4, unit: 'mg', freq: 1, interval: 'Diário (12–24m: 1 mg/kg/dia contínuo)', conc: 2.5, form: 'gts',
+            notes: 'SBP 2026 Quadro 10: 1.500–2.500 g = 2 mg/kg/dia; 1.000–1.500 g = 3 mg/kg/dia; <1.000 g = 4 mg/kg/dia (início aos 30d até 12m). 12–24m: 1 mg/kg/dia contínuo.'
           }
         ]
       },
@@ -244,7 +555,7 @@
             label: 'FA 100 mg/5 mL (caixa com 5 ampolas)',
             route: 'EV', basis: 'dose', min: 15, max: 15, unit: 'mg', freq: 1, interval: 'Dias alternados (máx 300 mg/vez)', conc: 20, form: 'mL', maxDose: 300,
             dilution: '1 mL de ferro + 20 mL SF 0,9% (ou 1 FA + 100 mL SF 0,9%), EV, lento.',
-            notes: 'Fórmula de Ganzoni: < 35 kg = [(Hb desejada − Hb encontrada) × 2,4 × Peso] + 15 mg/kg | > 35 kg = [(Hb desejada − Hb encontrada) × 2,4 × Peso] + 500. Fazer no máximo 300 mg/vez em dias alternados.'
+            notes: 'SBP 2026: Carboximaltose e derisomaltose férrica NÃO são recomendadas em pediatria. Ganzoni: <35 kg = [(Hb desejada − Hb encontrada) × 2,4 × Peso] + 15 mg/kg | >35 kg = [(Hb desejada − Hb encontrada) × 2,4 × Peso] + 500.'
           }
         ]
       },
@@ -321,62 +632,96 @@
       {
         id: 'tgi-ondansetrona', name: 'Ondansetrona', classId: 'tgi',
         presentations: [
-          { label: 'Ampola 2mg/mL', route: 'EV', basis: 'dose', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDose: 8, notes: 'Infundir em 2–5 min.' },
-          { label: 'ODT 4mg / 8mg', route: 'VO', basis: 'dose', min: 0.15, max: 0.2, unit: 'mg', freq: 3, interval: '8/8h', conc: 4, form: 'comp', maxDose: 8, notes: '8–15kg: 2mg | 15–30kg: 4mg | >30kg: 4–8mg.' }
+          { label: 'Ampola 2mg/mL', route: 'EV', basis: 'dose', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDose: 8, notes: 'Infundir em 2–5 min (máx 8 mg/dose).' },
+          { label: 'Solução oral 0,8mg/mL (4mg/5mL) / ODT 4–8mg', route: 'VO', basis: 'dose', min: 0.15, max: 0.2, unit: 'mg', freq: 3, interval: '8/8h', conc: 0.8, form: 'mL', maxDose: 8, notes: '8–15kg: 2mg | 15–30kg: 4mg | >30kg: 4–8mg.' }
         ]
       },
       {
         id: 'tgi-bromoprida', name: 'Bromoprida', classId: 'tgi',
         presentations: [
-          { label: 'Gotas 4mg/mL', route: 'VO', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 3, interval: '8/8h', conc: 4, form: 'mL', notes: 'Atenção a sintomas extrapiramidais.' }
+          { label: 'Gotas 4mg/mL', route: 'VO', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 3, interval: '8/8h', conc: 4, form: 'mL', maxDaily: 30, notes: 'Atenção a sintomas extrapiramidais (máx 1 mg/kg/dia).' },
+          { label: 'Ampola 10mg/2mL (5mg/mL)', route: 'EV/IM', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 3, interval: '8/8h', conc: 5, form: 'mL', maxDose: 10, notes: 'Diluir e infundir lentamente.' }
+        ]
+      },
+      {
+        id: 'tgi-dimenidrinato', name: 'Dimenidrinato + Piridoxina', classId: 'tgi',
+        presentations: [
+          { label: 'Gotas 25mg/mL (1,25mg/gota)', route: 'VO', basis: 'dose', min: 1.25, max: 1.25, unit: 'mg', freq: 3, interval: '6–8h', conc: 1.25, form: 'gts', maxDose: 50, notes: 'Aprox. 1 gota/kg/dose (≥2 anos; máx 100 mg/dia).' },
+          { label: 'Ampola 3mg/mL (EV) / 50mg/mL (IM)', route: 'EV/IM', basis: 'dose', min: 1.25, max: 1.25, unit: 'mg', freq: 3, interval: '6–8h', conc: 3, form: 'mL', maxDose: 50, notes: 'EV: diluir em 10 mL SF 0,9% e infundir em ≥10 min.' }
+        ]
+      },
+      {
+        id: 'tgi-domperidona', name: 'Domperidona', classId: 'tgi',
+        presentations: [
+          { label: 'Suspensão 1mg/mL', route: 'VO', basis: 'dose', min: 0.25, max: 0.25, unit: 'mg', freq: 3, interval: '8/8h (antes das refeições)', conc: 1, form: 'mL', maxDose: 10, maxDaily: 30, notes: 'Uso criterioso; vigiar intervalo QT e evitar em <1 ano.' }
         ]
       },
       {
         id: 'tgi-simeticona', name: 'Simeticona', classId: 'tgi',
         presentations: [
-          { label: 'Gotas 75mg/mL', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 3, interval: '8/8h', conc: 75, form: 'mL', notes: 'Lactentes: 4–6 gts; crianças: 6–12 gts.' }
+          { label: 'Gotas 75mg/mL', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 3, interval: '8/8h', conc: 75, form: 'mL', notes: 'Lactentes: 4–6 gts; crianças: 6–12 gts (até 15–20 gts se necessário).' }
         ]
       },
       {
         id: 'tgi-escopolamina', name: 'Escopolamina (Butilbrometo)', classId: 'tgi',
         presentations: [
-          { label: 'Ampola 20mg/mL', route: 'EV/IM', basis: 'dose', min: 0.3, max: 0.6, unit: 'mg', freq: 3, interval: '8/8h', conc: 20, form: 'mL', maxDose: 20, notes: 'Infundir lentamente.' }
+          { label: 'Ampola 20mg/mL', route: 'EV/IM', basis: 'dose', min: 0.3, max: 0.6, unit: 'mg', freq: 3, interval: '8/8h', conc: 20, form: 'mL', maxDose: 20, notes: 'Infundir lentamente; avaliar associação com analgésico.' }
         ]
       },
       {
         id: 'tgi-omeprazol', name: 'Omeprazol', classId: 'tgi',
         presentations: [
-          { label: 'FA 40mg', route: 'EV', basis: 'day', min: 1, max: 2, unit: 'mg', freq: 1, interval: '12–24h', conc: 4, form: 'mL', maxDaily: 40, notes: 'Reconstituir com diluente próprio.' }
+          { label: 'FA 40mg', route: 'EV', basis: 'day', min: 1, max: 2, unit: 'mg', freq: 1, interval: '12–24h', conc: 4, form: 'mL', maxDaily: 40, notes: 'Reconstituir com diluente próprio.' },
+          { label: 'Cápsulas / Pellets 10–20mg', route: 'VO', basis: 'day', min: 0.7, max: 3.3, unit: 'mg', freq: 1, interval: '12–24h', conc: 20, form: 'mg', maxDaily: 40, notes: 'DRGE / esofagite (não macerar grânulos).' }
         ]
       },
       {
-        id: 'tgi-esomeprazol', name: 'Esomeprazol / Pantoprazol', classId: 'tgi',
+        id: 'tgi-esomeprazol', name: 'Esomeprazol', classId: 'tgi',
         presentations: [
-          { label: 'FA 40mg', route: 'EV', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', maxDaily: 40, notes: 'Inibidor de bomba de prótons.' }
+          { label: 'FA 40mg', route: 'EV', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', maxDaily: 40, notes: 'Inibidor de bomba de prótons (≥1 ano).' }
+        ]
+      },
+      {
+        id: 'tgi-pantoprazol', name: 'Pantoprazol', classId: 'tgi',
+        presentations: [
+          { label: 'FA 40mg', route: 'EV/VO', basis: 'day', min: 1, max: 2, unit: 'mg', freq: 1, interval: '24/24h', conc: 4, form: 'mL', maxDaily: 40, notes: 'Profilaxia de úlcera de estresse / gastrite.' }
         ]
       },
       {
         id: 'tgi-lactulose', name: 'Lactulose', classId: 'tgi',
         presentations: [
-          { label: 'Xarope 667mg/mL', route: 'VO', basis: 'day', min: 667, max: 1334, unit: 'mg', freq: 2, interval: '12–24h', conc: 667, form: 'mL', notes: '1–2 mL/kg/dia divididos em 1–2 tomadas.' }
+          { label: 'Xarope 667mg/mL (1–2 mL/kg/dia)', route: 'VO', basis: 'day', min: 1, max: 2, unit: 'mL', freq: 2, interval: '12–24h', conc: 1, form: 'mL', maxDaily: 60, notes: 'Ajustar conforme evacuações (máx 40–60 mL/dia).' }
         ]
       },
       {
         id: 'tgi-peg', name: 'PEG 3350 (Polietilenoglicol)', classId: 'tgi',
         presentations: [
-          { label: 'Sachê 1g/mL (diluído)', route: 'VO', basis: 'day', min: 0.4, max: 0.8, unit: 'g', freq: 1, interval: '24/24h', conc: 1, form: 'g', notes: 'Manutenção: 0,4–0,8 g/kg/dia. Desimpactação: 1–1,5 g/kg/dia por 3–6d.' }
+          { label: 'Manutenção — Sachê (diluído)', route: 'VO', basis: 'day', min: 0.4, max: 0.8, unit: 'g', freq: 1, interval: '24/24h', conc: 1, form: 'g', maxDaily: 34, notes: 'Manutenção: 0,4–0,8 g/kg/dia.' },
+          { label: 'Desimpactação — 3–6 dias', route: 'VO', basis: 'day', min: 1, max: 1.5, unit: 'g', freq: 1, interval: '24/24h', conc: 1, form: 'g', maxDaily: 100, notes: 'Fracionar ao longo do dia conforme tolerância.' }
         ]
       },
       {
         id: 'tgi-racecadotrila', name: 'Racecadotrila (Tiorfan)', classId: 'tgi',
         presentations: [
-          { label: 'Sachê 10mg / 30mg', route: 'VO', basis: 'dose', min: 1.5, max: 1.5, unit: 'mg', freq: 3, interval: '8/8h', conc: 10, form: 'mg', notes: 'Adjuvante na diarreia aguda.' }
+          { label: 'Sachê 10mg / 30mg', route: 'VO', basis: 'dose', min: 1.5, max: 1.5, unit: 'mg', freq: 3, interval: '8/8h (máx 7d)', conc: 10, form: 'mg', notes: 'Adjuvante na diarreia aguda (>3 meses).' }
         ]
       },
       {
         id: 'tgi-zinco', name: 'Zinco (Diarreia Aguda)', classId: 'tgi',
         presentations: [
-          { label: 'Solução 4mg/mL', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 1, interval: '24/24h (10–14 dias)', conc: 4, form: 'mL', maxDose: 20, notes: '<6 meses: 10 mg/dia; ≥6 meses: 20 mg/dia.' }
+          { label: 'Solução 4mg/mL (<6m: 10mg/d · ≥6m: 20mg/d)', route: 'VO', basis: 'fixed', min: 10, max: 20, unit: 'mg', freq: 1, interval: '24/24h (10–14 dias)', conc: 4, form: 'mL', maxDose: 20, notes: '<6 meses: 10 mg/dia (2,5 mL) · ≥6 meses: 20 mg/dia (5 mL).' }
+        ]
+      },
+      {
+        id: 'tgi-sro', name: 'Solução de Reidratação Oral (SRO)', classId: 'tgi',
+        presentations: [
+          { label: 'Plano B (4–6h)', route: 'VO', basis: 'dose', min: 50, max: 100, unit: 'mL', freq: 1, interval: 'Em 4–6 horas', conc: 1, form: 'mL', notes: 'Reavaliar hidratação; Plano A: 50–100 mL após evacuações (<2a) ou 100–200 mL (≥2a).' }
+        ]
+      },
+      {
+        id: 'tgi-carvao', name: 'Carvão Ativado', classId: 'tgi',
+        presentations: [
+          { label: 'Suspensão VO/SNG', route: 'VO/SNG', basis: 'dose', min: 1, max: 1, unit: 'g', freq: 1, interval: 'Dose única', conc: 1, form: 'g', maxDose: 50, notes: 'Intoxicações agudas com via aérea protegida.' }
         ]
       },
 
@@ -409,14 +754,14 @@
       {
         id: 'al-adrenalina', name: 'Adrenalina', classId: 'alergia_corticoide',
         presentations: [
-          { label: 'Anafilaxia — 1mg/mL (1:1000)', route: 'IM', basis: 'dose', min: 0.01, max: 0.01, unit: 'mg', freq: 1, interval: 'q 5–15 min se necessário', conc: 1, form: 'mL', maxDose: 0.5, notes: 'Face anterolateral da coxa.' },
+          { label: 'Anafilaxia — 1mg/mL (1:1000)', route: 'IM', basis: 'dose', min: 0.01, max: 0.01, unit: 'mg', freq: 1, interval: 'q 5–15 min se necessário', conc: 1, form: 'mL', maxDose: 0.3, notes: 'Face anterolateral da coxa. Teto usual: 0,3 mg (crianças) / 0,5 mg (adolescentes/adultos).' },
           { label: 'NBZ (Crupe) — 1mg/mL', route: 'NBZ', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 1, interval: 'Dose única', conc: 1, form: 'mL', maxDose: 5, notes: '0,5 mL/kg (máx 5 mL) puro ou em SF.' }
         ]
       },
       {
         id: 'al-dexclor', name: 'Dexclorfeniramina', classId: 'alergia_corticoide',
         presentations: [
-          { label: 'Xarope 2mg/5mL (0,4mg/mL)', route: 'VO', basis: 'day', min: 0.15, max: 0.15, unit: 'mg', freq: 3, interval: '8/8h', conc: 0.4, form: 'mL', maxDaily: 6, notes: 'Pode causar sonolência.' }
+          { label: 'Xarope 2mg/5mL (0,4mg/mL)', route: 'VO', basis: 'day', min: 0.15, max: 0.25, unit: 'mg', freq: 3, interval: '6–8/8h', conc: 0.4, form: 'mL', maxDaily: 6, notes: 'Evitar em <2 anos. Pode causar sonolência.' }
         ]
       },
       {
@@ -428,7 +773,7 @@
       {
         id: 'al-cetirizina', name: 'Cetirizina', classId: 'alergia_corticoide',
         presentations: [
-          { label: 'Solução 1mg/mL', route: 'VO', basis: 'day', min: 0.25, max: 0.25, unit: 'mg', freq: 1, interval: '24/24h', conc: 1, form: 'mL', maxDaily: 10, notes: '2ª geração (menos sedativa).' }
+          { label: 'Solução 1mg/mL', route: 'VO', basis: 'day', min: 0.25, max: 0.25, unit: 'mg', freq: 1, interval: '12–24h', conc: 1, form: 'mL', maxDaily: 10, notes: '2ª geração (menos sedativa). Máx: 5 mg/dia (2–5a) · 10 mg/dia (≥6a).' }
         ]
       },
       {
@@ -440,13 +785,19 @@
       {
         id: 'al-desloratadina', name: 'Desloratadina', classId: 'alergia_corticoide',
         presentations: [
-          { label: 'Xarope 0,5mg/mL', route: 'VO', basis: 'dose', min: 0.1, max: 0.1, unit: 'mg', freq: 1, interval: '24/24h', conc: 0.5, form: 'mL', maxDose: 5, notes: '1–5a: 1,25 mg; 6–11a: 2,5 mg; ≥12a: 5 mg.' }
+          { label: 'Xarope 0,5mg/mL', route: 'VO', basis: 'fixed', min: 1.25, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 0.5, form: 'mL', maxDose: 5, notes: '1–5a: 1,25 mg; 6–11a: 2,5 mg; ≥12a: 5 mg (cálculo orientativo por faixa etária).' }
         ]
       },
       {
         id: 'al-ivig', name: 'Imunoglobulina Humana EV (IVIG)', classId: 'alergia_corticoide',
         presentations: [
           { label: 'Kawasaki — 2 g/kg', route: 'EV', basis: 'dose', min: 2000, max: 2000, unit: 'mg', freq: 1, interval: 'Infusão em 8–12h', conc: 50, form: 'mL', notes: 'Iniciar devagar e escalonar velocidade conforme protocolo.' }
+        ]
+      },
+      {
+        id: 'al-hidrocortisona', name: 'Hidrocortisona', classId: 'alergia_corticoide',
+        presentations: [
+          { label: 'FA 100mg / 500mg', route: 'EV/IM', basis: 'dose', min: 2, max: 5, unit: 'mg', freq: 4, interval: '6/6h (ou DU adjuvante)', conc: 50, form: 'mL', maxDose: 500, notes: 'Corticoide sistêmico de emergência; na anafilaxia não substitui adrenalina IM.' }
         ]
       },
 
@@ -655,7 +1006,7 @@
           {
             label: 'Ferro sem traços de leite',
             route: 'VO', basis: 'day', min: 1, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 2.5, form: 'gts',
-            notes: 'Noripurum: 2 mg/gota · Ultrafer: 2,5 mg/gota · Dexfer: 5 mg/gota · Growferro: 5 mg/gota.'
+            notes: 'Noripurum: 2 mg/gota · Ultrafer: 2,5 mg/gota · Dexfer: 5 mg/gota · Growferro: 5 mg/gota. Ajustar conforme SBP 2026 (profilaxia ou 3–6 mg/kg/dia no tratamento).'
           }
         ]
       },
@@ -683,12 +1034,6 @@
         id: 'vit-k', name: 'Vitamina K (Fitomenadiona)', classId: 'vitaminas',
         presentations: [
           { label: 'Amp 10mg/mL', route: 'IM/EV/VO', basis: 'dose', min: 1, max: 5, unit: 'mg', freq: 1, interval: 'DU', conc: 10, form: 'mL', notes: 'Profilaxia RN: 1 mg IM DU.' }
-        ]
-      },
-      {
-        id: 'vit-ferro', name: 'Sulfato Ferroso', classId: 'vitaminas',
-        presentations: [
-          { label: 'Gotas (1,25 mg Fe elem/gota)', route: 'VO', basis: 'day', min: 1, max: 5, unit: 'mg', freq: 1, interval: '24/24h', conc: 1.25, form: 'gts', notes: 'Profilaxia: 1–2 mg/kg/dia. Tratamento: 3–5 mg/kg/dia.' }
         ]
       },
       {
@@ -750,6 +1095,124 @@
     ];
 
     // ======================
+    // CALENDÁRIO VACINAL 2026 (CHECKLIST)
+    // ======================
+    const VACCINE_SCHEDULE_2026 = [
+      { id: 'nascer-hepb', age: 'Ao nascer', vaccine: 'Hepatite B', dose: '1ª dose', diseases: 'Hepatite B e hepatite D' },
+      { id: 'nascer-bcg', age: 'Ao nascer', vaccine: 'BCG', dose: 'Dose única', diseases: 'Formas graves de tuberculose e proteção contra hanseníase' },
+      { id: '2m-penta', age: '2 meses', vaccine: 'Penta (DTP+Hib+HB)', dose: '1ª dose', diseases: 'Difteria, tétano, coqueluche, Hib e hepatite B' },
+      { id: '2m-vip', age: '2 meses', vaccine: 'Poliomielite inativada (VIP)', dose: '1ª dose', diseases: 'Poliomielite (paralisia infantil)' },
+      { id: '2m-rota', age: '2 meses', vaccine: 'Rotavírus humano¹', dose: '1ª dose', diseases: 'Gastrenterite viral por rotavírus' },
+      { id: '2m-pneumo20', age: '2 meses', vaccine: 'Pneumocócica 20-valente', dose: '1ª dose', diseases: 'Doenças pneumocócicas invasivas' },
+      { id: '3m-menc', age: '3 meses', vaccine: 'Meningocócica C', dose: '1ª dose', diseases: 'Doenças meningocócicas pelo sorogrupo C' },
+      { id: '4m-penta', age: '4 meses', vaccine: 'Penta (DTP+Hib+HB)', dose: '2ª dose', diseases: 'Difteria, tétano, coqueluche, Hib e hepatite B' },
+      { id: '4m-vip', age: '4 meses', vaccine: 'Poliomielite inativada (VIP)', dose: '2ª dose', diseases: 'Poliomielite (paralisia infantil)' },
+      { id: '4m-rota', age: '4 meses', vaccine: 'Rotavírus humano¹', dose: '2ª dose', diseases: 'Gastrenterite viral por rotavírus' },
+      { id: '4m-pneumo10', age: '4 meses', vaccine: 'Pneumocócica 10-valente', dose: '2ª dose', diseases: 'Doenças pneumocócicas invasivas' },
+      { id: '5m-menc', age: '5 meses', vaccine: 'Meningocócica C', dose: '2ª dose', diseases: 'Doenças meningocócicas pelo sorogrupo C' },
+      { id: '6m-penta', age: '6 meses', vaccine: 'Penta (DTP+Hib+HB)', dose: '3ª dose', diseases: 'Difteria, tétano, coqueluche, Hib e hepatite B' },
+      { id: '6m-vip', age: '6 meses', vaccine: 'Poliomielite inativada (VIP)', dose: '3ª dose', diseases: 'Poliomielite (paralisia infantil)' },
+      { id: '6m-flu', age: '6 meses', vaccine: 'Influenza trivalente²', dose: '1ª dose (anual)', diseases: 'Influenza (gripe)' },
+      { id: '6m-covid', age: '6 meses', vaccine: 'COVID-19³', dose: '1ª dose', diseases: 'Formas graves de COVID-19' },
+      { id: '6a8m-fa', age: '6 a 8 meses', vaccine: 'Febre amarela⁴', dose: '1 dose (excepcional)', diseases: 'Febre amarela' },
+      { id: '7m-covid', age: '7 meses', vaccine: 'COVID-19³', dose: '2ª dose', diseases: 'Formas graves de COVID-19' },
+      { id: '9m-covid', age: '9 meses', vaccine: 'COVID-19³', dose: '3ª dose', diseases: 'Formas graves de COVID-19' },
+      { id: '9m-fa', age: '9 meses', vaccine: 'Febre amarela⁴', dose: '1 dose', diseases: 'Febre amarela' },
+      { id: '12m-pneumo20', age: '12 meses', vaccine: 'Pneumocócica 20-valente', dose: '1º reforço', diseases: 'Doenças pneumocócicas invasivas' },
+      { id: '12m-acwy', age: '12 meses', vaccine: 'Meningocócica ACWY', dose: '1 dose', diseases: 'Doenças meningocócicas (A, C, W-135 e Y)' },
+      { id: '12m-scr', age: '12 meses', vaccine: 'Tríplice viral (SCR)', dose: '1ª dose', diseases: 'Sarampo, caxumba e rubéola' },
+      { id: '15m-scr', age: '15 meses', vaccine: 'Tríplice viral (SCR)', dose: '2ª dose', diseases: 'Sarampo, caxumba e rubéola' },
+      { id: '15m-var', age: '15 meses', vaccine: 'Varicela⁵', dose: '1ª dose', diseases: 'Varicela (catapora)' },
+      { id: '15m-hepa', age: '15 meses', vaccine: 'Hepatite A', dose: '1 dose', diseases: 'Hepatite A' },
+      { id: '15m-dtp', age: '15 meses', vaccine: 'DTP', dose: '1º reforço', diseases: 'Difteria, tétano e coqueluche' },
+      { id: '15m-vip', age: '15 meses', vaccine: 'Poliomielite inativada (VIP)', dose: '1º reforço', diseases: 'Poliomielite (paralisia infantil)' },
+      { id: '4a-dtp', age: '4 anos', vaccine: 'DTP', dose: '2º reforço', diseases: 'Difteria, tétano e coqueluche' },
+      { id: '4a-vip', age: '4 anos', vaccine: 'Poliomielite inativada (VIP)', dose: '2º reforço', diseases: 'Poliomielite (paralisia infantil)' },
+      { id: '4a-var', age: '4 anos', vaccine: 'Varicela⁵', dose: '2ª dose', diseases: 'Varicela (catapora)' },
+      { id: '4a-fa', age: '4 anos', vaccine: 'Febre amarela⁴', dose: 'Reforço', diseases: 'Febre amarela' },
+      { id: '5a-pneumo20', age: '5 anos', vaccine: 'Pneumocócica 20-valente', dose: '1 dose', diseases: 'Doenças pneumocócicas invasivas' },
+      { id: '9a-hpv', age: '9 anos', vaccine: 'HPV4⁷', dose: '1 dose', diseases: 'Infecções pelo HPV' }
+    ];
+
+    const VACCINE_STORAGE_KEY = 'pedhelp_vaccines_2026_checked';
+    let checkedVaccines = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(VACCINE_STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) checkedVaccines = new Set(saved);
+    } catch (_) {
+      checkedVaccines = new Set();
+    }
+
+    function saveCheckedVaccines() {
+      try {
+        localStorage.setItem(VACCINE_STORAGE_KEY, JSON.stringify(Array.from(checkedVaccines)));
+      } catch (_) {}
+    }
+
+    function renderVaccineChecklist() {
+      const container = document.getElementById('vaccineChecklistGroups');
+      const filterAge = document.getElementById('vaccineAgeFilter')?.value || 'all';
+      if (!container) return;
+
+      const total = VACCINE_SCHEDULE_2026.length;
+      const done = VACCINE_SCHEDULE_2026.filter(v => checkedVaccines.has(v.id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('vaccineProgressText').textContent = `${done} de ${total} doses marcadas (${pct}%)`;
+      document.getElementById('vaccineProgressBar').style.width = `${pct}%`;
+
+      const filtered = filterAge === 'all'
+        ? VACCINE_SCHEDULE_2026
+        : VACCINE_SCHEDULE_2026.filter(v => v.age === filterAge);
+
+      const grouped = filtered.reduce((acc, item) => {
+        if (!acc[item.age]) acc[item.age] = [];
+        acc[item.age].push(item);
+        return acc;
+      }, {});
+
+      container.innerHTML = Object.entries(grouped).map(([age, items]) => {
+        const ageDone = items.filter(i => checkedVaccines.has(i.id)).length;
+        return `
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between border-b border-[#252933] pb-1.5">
+              <span class="text-xs font-extrabold text-white">${age}</span>
+              <span class="text-[11px] font-semibold text-emerald-300">${ageDone}/${items.length}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${items.map(v => {
+                const checked = checkedVaccines.has(v.id);
+                return `
+                  <label class="flex items-start gap-2.5 p-2 rounded-lg bg-[#13151b] hover:bg-[#1b1f27] border border-[#222630] cursor-pointer transition">
+                    <input type="checkbox" data-vac-id="${v.id}" ${checked ? 'checked' : ''}
+                      class="mt-0.5 h-4 w-4 rounded accent-emerald-500 cursor-pointer" />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center justify-between gap-1">
+                        <span class="text-xs font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${v.vaccine}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${v.dose}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 leading-snug mt-0.5">${v.diseases}</p>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[type="checkbox"][data-vac-id]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.vacId;
+          if (cb.checked) checkedVaccines.add(id);
+          else checkedVaccines.delete(id);
+          saveCheckedVaccines();
+          renderVaccineChecklist();
+        });
+      });
+    }
+
+    // ======================
     // ESTADO E UTILITÁRIOS
     // ======================
     let state = {
@@ -786,7 +1249,7 @@
     // ======================
     function renderCategoryCards() {
       const grid = document.getElementById('categoryCardsGrid');
-      grid.innerHTML = CLASSES.map(c => {
+      const medCardsHtml = CLASSES.map(c => {
         const count = c.id === 'all' ? MEDS_DB.length : MEDS_DB.filter(m => m.classId === c.id).length;
         return `
           <button data-cat="${c.id}" class="cat-card rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[140px] cursor-pointer">
@@ -801,7 +1264,21 @@
         `;
       }).join('');
 
-      grid.querySelectorAll('button').forEach(btn => {
+      const puericulturaCardHtml = `
+        <button id="btnOpenPuericulturaCard" class="cat-card rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-3 min-h-[140px] cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+            🌱
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-100 leading-snug">Puericultura</p>
+            <p class="text-[11px] text-emerald-300 mt-0.5">Marcos & Vacinas</p>
+          </div>
+        </button>
+      `;
+
+      grid.innerHTML = medCardsHtml + puericulturaCardHtml;
+
+      grid.querySelectorAll('button[data-cat]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeClass = btn.dataset.cat;
           state.search = '';
@@ -810,6 +1287,11 @@
           renderMeds();
           showView('viewMeds');
         });
+      });
+
+      document.getElementById('btnOpenPuericulturaCard').addEventListener('click', () => {
+        renderVaccineChecklist();
+        showView('viewPuericultura');
       });
     }
 
@@ -861,8 +1343,18 @@
       grid.innerHTML = filtered.map(med => {
         const presHtml = med.presentations.map(p => {
           const w = state.weight;
-          let minDose = p.basis === 'day' ? (p.min * w) / p.freq : p.min * w;
-          let maxDose = p.basis === 'day' ? (p.max * w) / p.freq : p.max * w;
+          let minDose;
+          let maxDose;
+          if (p.basis === 'fixed') {
+            minDose = p.min;
+            maxDose = p.max;
+          } else if (p.basis === 'day') {
+            minDose = (p.min * w) / p.freq;
+            maxDose = (p.max * w) / p.freq;
+          } else {
+            minDose = p.min * w;
+            maxDose = p.max * w;
+          }
 
           if (p.maxDose) {
             minDose = Math.min(minDose, p.maxDose);
@@ -876,6 +1368,9 @@
           const volMin = p.conc && p.form === 'mL' ? minDose / p.conc : null;
           const volMax = p.conc && p.form === 'mL' ? maxDose / p.conc : null;
 
+          const gtsMin = p.conc && p.form === 'gts' ? minDose / p.conc : null;
+          const gtsMax = p.conc && p.form === 'gts' ? maxDose / p.conc : null;
+
           const doseText = minDose === maxDose
             ? `${fmt(minDose, 2)} ${p.unit}`
             : `${fmt(minDose, 2)} – ${fmt(maxDose, 2)} ${p.unit}`;
@@ -883,6 +1378,14 @@
           const volText = volMin !== null
             ? (volMin === volMax ? `${fmt(volMin, 2)} mL` : `${fmt(volMin, 2)} – ${fmt(volMax, 2)} mL`)
             : '';
+
+          const gtsText = gtsMin !== null
+            ? (gtsMin === gtsMax ? `${Math.round(gtsMin)} gotas` : `${Math.round(gtsMin)} – ${Math.round(gtsMax)} gotas`)
+            : '';
+
+          const qtyLabel = gtsText ? 'Gotas' : 'Volume';
+          const qtyValue = gtsText || volText;
+          const qtyColor = gtsText ? 'text-amber-400' : 'text-emerald-400';
 
           return `
             <div class="bg-[#16181e] rounded-xl p-3 border border-[#2a2e38] space-y-2">
@@ -895,10 +1398,10 @@
                   <span class="text-[10px] uppercase text-slate-400 font-semibold block">Dose calculada</span>
                   <span class="text-base font-extrabold text-indigo-400">${doseText}</span>
                 </div>
-                ${volText ? `
+                ${qtyValue ? `
                 <div>
-                  <span class="text-[10px] uppercase text-slate-400 font-semibold block">Volume</span>
-                  <span class="text-base font-extrabold text-emerald-400">${volText}</span>
+                  <span class="text-[10px] uppercase text-slate-400 font-semibold block">${qtyLabel}</span>
+                  <span class="text-base font-extrabold ${qtyColor}">${qtyValue}</span>
                 </div>` : ''}
               </div>
               ${p.dilution ? `<p class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-lg px-2.5 py-1.5"><strong>Diluição:</strong> ${p.dilution}</p>` : ''}
@@ -999,565 +1502,15 @@
           desc: 'Elevação pressórica: PA < p90 normotenso · p90–p95 PA elevada · ≥ p95 hipertensão · até p95+12 mmHg HAS estágio 1 · ≥ p95+12 mmHg HAS estágio 2.'
         },
         {
-          title: '10. PA p90 — Meninos (0–12 meses)',
-          value: 'Percentil 90 (Horan 1987)',
-          sub: 'Korotkoff fase IV (K4) para PAD',
-          desc: `
-            <div class="overflow-x-auto mt-2">
-              <table class="w-full text-[10px] text-center border-collapse">
-                <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                  <tr>
-                    <th class="py-1 pr-1 text-left">Mês</th>
-                    <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#252832] text-slate-300">
-                  <tr>
-                    <td class="py-1 pr-1 text-left font-bold text-indigo-400">PAS</td>
-                    <td>87</td><td>101</td><td>106</td><td>106</td><td>106</td><td>105</td><td>105</td><td>105</td><td>105</td><td>105</td><td>105</td><td>105</td><td>105</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left font-bold text-emerald-400">PAD</td>
-                    <td>68</td><td>65</td><td>63</td><td>63</td><td>63</td><td>65</td><td>66</td><td>67</td><td>68</td><td>68</td><td>69</td><td>69</td><td>69</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left text-slate-400">Alt (cm)</td>
-                    <td>51</td><td>59</td><td>63</td><td>66</td><td>68</td><td>70</td><td>72</td><td>73</td><td>74</td><td>76</td><td>77</td><td>78</td><td>80</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left text-slate-400">Peso (kg)</td>
-                    <td>4</td><td>4</td><td>5</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>9</td><td>10</td><td>10</td><td>11</td><td>11</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        },
-        {
-          title: '11. Percentis de PA — Meninos (1–9 anos)',
-          value: 'PAS e PAD por Idade e Percentil de Estatura',
-          sub: 'Tabela 1 (5%, 10%, 25%, 50%, 75%, 90%, 95%)',
-          desc: `
-            <div class="overflow-x-auto mt-2">
-              <table class="w-full text-[10px] text-center border-collapse min-w-[780px]">
-                <thead class="text-slate-200 border-b border-[#2b2f3a] bg-[#16181e]">
-                  <tr>
-                    <th rowspan="2" class="py-1.5 px-1.5 border-r border-[#2b2f3a]">Idade</th>
-                    <th rowspan="2" class="py-1.5 px-1.5 border-r border-[#2b2f3a]">Percentil</th>
-                    <th colspan="7" class="py-1 text-indigo-400 border-r border-[#2b2f3a]">PAS (mmHg) — Percentil de Estatura</th>
-                    <th colspan="7" class="py-1 text-emerald-400">PAD (mmHg) — Percentil de Estatura</th>
-                  </tr>
-                  <tr class="text-[9px] text-slate-400">
-                    <th>5%</th><th>10%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th><th class="border-r border-[#2b2f3a]">95%</th>
-                    <th>5%</th><th>10%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th><th>95%</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#252832] text-slate-300">
-                  <!-- 1 ano -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">1</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>77,2</td><td>78,3</td><td>80,2</td><td>82,4</td><td>84,6</td><td>86,7</td><td class="border-r border-[#2b2f3a]">87,9</td><td>77,2</td><td>78,3</td><td>80,2</td><td>82,4</td><td>84,6</td><td>86,7</td><td>87,9</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>85</td><td>85</td><td>86</td><td>86</td><td>87</td><td>88</td><td class="border-r border-[#2b2f3a]">88</td><td>40</td><td>40</td><td>40</td><td>41</td><td>41</td><td>42</td><td>42</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>98</td><td>99</td><td>99</td><td>100</td><td>100</td><td>101</td><td class="border-r border-[#2b2f3a]">101</td><td>52</td><td>52</td><td>53</td><td>53</td><td>54</td><td>54</td><td>54</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>102</td><td>102</td><td>103</td><td>103</td><td>104</td><td>105</td><td class="border-r border-[#2b2f3a]">105</td><td>54</td><td>54</td><td>55</td><td>55</td><td>56</td><td>57</td><td>57</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>114</td><td>114</td><td>115</td><td>115</td><td>116</td><td>117</td><td class="border-r border-[#2b2f3a]">117</td><td>66</td><td>66</td><td>67</td><td>67</td><td>68</td><td>69</td><td>69</td></tr>
-                  <!-- 2 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">2</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>86,1</td><td>87,4</td><td>89,6</td><td>92,1</td><td>94,7</td><td>97,1</td><td class="border-r border-[#2b2f3a]">98,5</td><td>86,1</td><td>87,4</td><td>89,6</td><td>92,1</td><td>94,7</td><td>97,1</td><td>98,5</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>87</td><td>87</td><td>88</td><td>89</td><td>89</td><td>90</td><td class="border-r border-[#2b2f3a]">91</td><td>43</td><td>43</td><td>44</td><td>44</td><td>45</td><td>46</td><td>46</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>100</td><td>100</td><td>101</td><td>102</td><td>103</td><td>103</td><td class="border-r border-[#2b2f3a]">104</td><td>55</td><td>55</td><td>56</td><td>56</td><td>57</td><td>58</td><td>58</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>104</td><td>105</td><td>105</td><td>106</td><td>107</td><td>107</td><td class="border-r border-[#2b2f3a]">108</td><td>57</td><td>58</td><td>58</td><td>59</td><td>60</td><td>61</td><td>61</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>116</td><td>117</td><td>117</td><td>118</td><td>119</td><td>119</td><td class="border-r border-[#2b2f3a]">120</td><td>69</td><td>70</td><td>70</td><td>71</td><td>72</td><td>73</td><td>73</td></tr>
-                  <!-- 3 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">3</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>92,5</td><td>93,9</td><td>96,3</td><td>99</td><td>101,8</td><td>104,3</td><td class="border-r border-[#2b2f3a]">105,8</td><td>92,5</td><td>93,9</td><td>96,3</td><td>99</td><td>101,8</td><td>104,3</td><td>105,8</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>88</td><td>89</td><td>89</td><td>90</td><td>91</td><td>92</td><td class="border-r border-[#2b2f3a]">92</td><td>45</td><td>46</td><td>46</td><td>47</td><td>48</td><td>49</td><td>49</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>101</td><td>102</td><td>102</td><td>103</td><td>104</td><td>105</td><td class="border-r border-[#2b2f3a]">105</td><td>58</td><td>58</td><td>59</td><td>59</td><td>60</td><td>61</td><td>61</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>106</td><td>106</td><td>107</td><td>107</td><td>108</td><td>109</td><td class="border-r border-[#2b2f3a]">109</td><td>60</td><td>61</td><td>61</td><td>62</td><td>63</td><td>64</td><td>64</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>118</td><td>118</td><td>119</td><td>119</td><td>120</td><td>121</td><td class="border-r border-[#2b2f3a]">121</td><td>72</td><td>73</td><td>73</td><td>74</td><td>75</td><td>76</td><td>76</td></tr>
-                  <!-- 4 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">4</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>98,5</td><td>100,2</td><td>102,9</td><td>105,9</td><td>108,9</td><td>111,5</td><td class="border-r border-[#2b2f3a]">113,2</td><td>98,5</td><td>100,2</td><td>102,9</td><td>105,9</td><td>108,9</td><td>111,5</td><td>113,2</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>90</td><td>90</td><td>91</td><td>92</td><td>93</td><td>94</td><td class="border-r border-[#2b2f3a]">94</td><td>48</td><td>49</td><td>49</td><td>50</td><td>51</td><td>52</td><td>52</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>102</td><td>103</td><td>104</td><td>105</td><td>105</td><td>106</td><td class="border-r border-[#2b2f3a]">107</td><td>60</td><td>61</td><td>62</td><td>62</td><td>63</td><td>64</td><td>64</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>107</td><td>107</td><td>108</td><td>108</td><td>109</td><td>110</td><td class="border-r border-[#2b2f3a]">110</td><td>63</td><td>64</td><td>65</td><td>66</td><td>66</td><td>67</td><td>68</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>119</td><td>119</td><td>120</td><td>120</td><td>121</td><td>122</td><td class="border-r border-[#2b2f3a]">122</td><td>75</td><td>76</td><td>77</td><td>78</td><td>78</td><td>79</td><td>80</td></tr>
-                  <!-- 5 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">5</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>104,4</td><td>106,2</td><td>109,1</td><td>112,4</td><td>115,7</td><td>118,6</td><td class="border-r border-[#2b2f3a]">120,3</td><td>104,4</td><td>106,2</td><td>109,1</td><td>112,4</td><td>115,7</td><td>118,6</td><td>120,3</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>91</td><td>92</td><td>93</td><td>94</td><td>95</td><td>96</td><td class="border-r border-[#2b2f3a]">96</td><td>51</td><td>51</td><td>52</td><td>53</td><td>54</td><td>55</td><td>55</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>103</td><td>104</td><td>105</td><td>106</td><td>107</td><td>108</td><td class="border-r border-[#2b2f3a]">108</td><td>63</td><td>64</td><td>65</td><td>65</td><td>66</td><td>67</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>107</td><td>108</td><td>109</td><td>109</td><td>110</td><td>111</td><td class="border-r border-[#2b2f3a]">112</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td><td>70</td><td>71</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>119</td><td>120</td><td>121</td><td>121</td><td>122</td><td>123</td><td class="border-r border-[#2b2f3a]">124</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>82</td><td>83</td></tr>
-                  <!-- 6 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">6</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>110,3</td><td>112,2</td><td>115,3</td><td>118,9</td><td>122,4</td><td>125,6</td><td class="border-r border-[#2b2f3a]">127,5</td><td>110,3</td><td>112,2</td><td>115,3</td><td>118,9</td><td>122,4</td><td>125,6</td><td>127,5</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>93</td><td>93</td><td>94</td><td>95</td><td>96</td><td>97</td><td class="border-r border-[#2b2f3a]">98</td><td>54</td><td>54</td><td>55</td><td>56</td><td>56</td><td>57</td><td>58</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>105</td><td>105</td><td>106</td><td>107</td><td>109</td><td>110</td><td class="border-r border-[#2b2f3a]">110</td><td>66</td><td>66</td><td>67</td><td>68</td><td>68</td><td>69</td><td>69</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>108</td><td>109</td><td>110</td><td>111</td><td>112</td><td>113</td><td class="border-r border-[#2b2f3a]">114</td><td>69</td><td>70</td><td>70</td><td>71</td><td>72</td><td>72</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>120</td><td>121</td><td>122</td><td>123</td><td>124</td><td>125</td><td class="border-r border-[#2b2f3a]">126</td><td>81</td><td>82</td><td>82</td><td>83</td><td>84</td><td>84</td><td>85</td></tr>
-                  <!-- 7 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">7</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>116,1</td><td>118</td><td>121,4</td><td>125,1</td><td>128,9</td><td>132,4</td><td class="border-r border-[#2b2f3a]">134,5</td><td>116,1</td><td>118</td><td>121,4</td><td>125,1</td><td>128,9</td><td>132,4</td><td>134,5</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>94</td><td>94</td><td>95</td><td>97</td><td>98</td><td>98</td><td class="border-r border-[#2b2f3a]">99</td><td>56</td><td>56</td><td>57</td><td>58</td><td>58</td><td>59</td><td>59</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>106</td><td>107</td><td>108</td><td>109</td><td>110</td><td>111</td><td class="border-r border-[#2b2f3a]">111</td><td>68</td><td>68</td><td>69</td><td>70</td><td>70</td><td>71</td><td>71</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>110</td><td>110</td><td>111</td><td>112</td><td>114</td><td>115</td><td class="border-r border-[#2b2f3a]">116</td><td>71</td><td>71</td><td>72</td><td>73</td><td>73</td><td>74</td><td>74</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>122</td><td>122</td><td>123</td><td>124</td><td>126</td><td>127</td><td class="border-r border-[#2b2f3a]">128</td><td>83</td><td>83</td><td>84</td><td>85</td><td>85</td><td>86</td><td>86</td></tr>
-                  <!-- 8 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">8</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>121,4</td><td>123,5</td><td>127</td><td>131</td><td>135,1</td><td>138,8</td><td class="border-r border-[#2b2f3a]">141</td><td>121,4</td><td>123,5</td><td>127</td><td>131</td><td>135,1</td><td>138,8</td><td>141</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>95</td><td>96</td><td>97</td><td>98</td><td>99</td><td>99</td><td class="border-r border-[#2b2f3a]">100</td><td>57</td><td>57</td><td>58</td><td>59</td><td>59</td><td>60</td><td>60</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>107</td><td>108</td><td>109</td><td>110</td><td>111</td><td>112</td><td class="border-r border-[#2b2f3a]">112</td><td>69</td><td>70</td><td>70</td><td>71</td><td>72</td><td>72</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>111</td><td>112</td><td>112</td><td>114</td><td>115</td><td>116</td><td class="border-r border-[#2b2f3a]">117</td><td>72</td><td>73</td><td>73</td><td>74</td><td>75</td><td>75</td><td>75</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>123</td><td>124</td><td>124</td><td>126</td><td>127</td><td>128</td><td class="border-r border-[#2b2f3a]">129</td><td>84</td><td>85</td><td>85</td><td>86</td><td>87</td><td>87</td><td>87</td></tr>
-                  <!-- 9 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">9</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>126</td><td>128,3</td><td>132,1</td><td>136,3</td><td>140,7</td><td>144,7</td><td class="border-r border-[#2b2f3a]">147,1</td><td>126</td><td>128,3</td><td>132,1</td><td>136,3</td><td>140,7</td><td>144,7</td><td>147,1</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>96</td><td>97</td><td>98</td><td>99</td><td>100</td><td>101</td><td class="border-r border-[#2b2f3a]">101</td><td>57</td><td>58</td><td>59</td><td>60</td><td>61</td><td>62</td><td>62</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>107</td><td>108</td><td>109</td><td>110</td><td>112</td><td>113</td><td class="border-r border-[#2b2f3a]">114</td><td>70</td><td>71</td><td>72</td><td>73</td><td>74</td><td>74</td><td>74</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>112</td><td>112</td><td>113</td><td>115</td><td>116</td><td>118</td><td class="border-r border-[#2b2f3a]">119</td><td>74</td><td>74</td><td>75</td><td>76</td><td>76</td><td>77</td><td>77</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>124</td><td>124</td><td>125</td><td>127</td><td>128</td><td>130</td><td class="border-r border-[#2b2f3a]">131</td><td>86</td><td>86</td><td>87</td><td>88</td><td>88</td><td>89</td><td>89</td></tr>
-                  <!-- 10 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">10</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>130,2</td><td>132,7</td><td>136,7</td><td>141,3</td><td>145,9</td><td>150,1</td><td class="border-r border-[#2b2f3a]">152,7</td><td>130,2</td><td>132,7</td><td>136,7</td><td>141,3</td><td>145,9</td><td>150,1</td><td>152,7</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>97</td><td>98</td><td>99</td><td>100</td><td>101</td><td>102</td><td class="border-r border-[#2b2f3a]">103</td><td>59</td><td>60</td><td>61</td><td>62</td><td>63</td><td>63</td><td>64</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>108</td><td>109</td><td>111</td><td>112</td><td>113</td><td>115</td><td class="border-r border-[#2b2f3a]">116</td><td>72</td><td>73</td><td>74</td><td>74</td><td>75</td><td>75</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>112</td><td>113</td><td>114</td><td>116</td><td>118</td><td>120</td><td class="border-r border-[#2b2f3a]">121</td><td>76</td><td>76</td><td>77</td><td>77</td><td>78</td><td>78</td><td>78</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>124</td><td>125</td><td>126</td><td>128</td><td>130</td><td>132</td><td class="border-r border-[#2b2f3a]">133</td><td>88</td><td>88</td><td>89</td><td>89</td><td>90</td><td>90</td><td>90</td></tr>
-                  <!-- 11 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">11</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>134,7</td><td>137,3</td><td>141,5</td><td>146,4</td><td>151,3</td><td>155,8</td><td class="border-r border-[#2b2f3a]">158,6</td><td>134,7</td><td>137,3</td><td>141,5</td><td>146,4</td><td>151,3</td><td>155,8</td><td>158,6</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>99</td><td>99</td><td>101</td><td>102</td><td>103</td><td>104</td><td class="border-r border-[#2b2f3a]">106</td><td>61</td><td>61</td><td>62</td><td>63</td><td>63</td><td>63</td><td>63</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>110</td><td>111</td><td>112</td><td>114</td><td>116</td><td>117</td><td class="border-r border-[#2b2f3a]">118</td><td>74</td><td>74</td><td>75</td><td>75</td><td>75</td><td>76</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>114</td><td>114</td><td>116</td><td>118</td><td>120</td><td>123</td><td class="border-r border-[#2b2f3a]">124</td><td>77</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>126</td><td>126</td><td>128</td><td>130</td><td>132</td><td>135</td><td class="border-r border-[#2b2f3a]">136</td><td>89</td><td>90</td><td>90</td><td>90</td><td>90</td><td>90</td><td>90</td></tr>
-                  <!-- 12 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">12</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>140,3</td><td>143</td><td>147,5</td><td>152,7</td><td>157,9</td><td>162,6</td><td class="border-r border-[#2b2f3a]">165,5</td><td>140,3</td><td>143</td><td>147,5</td><td>152,7</td><td>157,9</td><td>162,6</td><td>165,5</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>101</td><td>101</td><td>102</td><td>104</td><td>106</td><td>108</td><td class="border-r border-[#2b2f3a]">109</td><td>61</td><td>62</td><td>62</td><td>62</td><td>62</td><td>63</td><td>63</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>113</td><td>114</td><td>115</td><td>117</td><td>119</td><td>121</td><td class="border-r border-[#2b2f3a]">122</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td><td>76</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>116</td><td>117</td><td>118</td><td>121</td><td>124</td><td>126</td><td class="border-r border-[#2b2f3a]">128</td><td>78</td><td>78</td><td>78</td><td>78</td><td>78</td><td>79</td><td>79</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>128</td><td>129</td><td>130</td><td>133</td><td>136</td><td>138</td><td class="border-r border-[#2b2f3a]">140</td><td>90</td><td>90</td><td>90</td><td>90</td><td>90</td><td>91</td><td>91</td></tr>
-                  <!-- 13 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">13</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>147</td><td>150</td><td>154,9</td><td>160,3</td><td>165,7</td><td>170,5</td><td class="border-r border-[#2b2f3a]">173,4</td><td>147</td><td>150</td><td>154,9</td><td>160,3</td><td>165,7</td><td>170,5</td><td>173,4</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>103</td><td>104</td><td>105</td><td>108</td><td>110</td><td>111</td><td class="border-r border-[#2b2f3a]">112</td><td>61</td><td>60</td><td>61</td><td>62</td><td>63</td><td>64</td><td>65</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>115</td><td>116</td><td>118</td><td>121</td><td>124</td><td>126</td><td class="border-r border-[#2b2f3a]">126</td><td>74</td><td>74</td><td>74</td><td>75</td><td>76</td><td>77</td><td>77</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>119</td><td>120</td><td>122</td><td>125</td><td>128</td><td>130</td><td class="border-r border-[#2b2f3a]">131</td><td>78</td><td>78</td><td>78</td><td>78</td><td>80</td><td>81</td><td>81</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>131</td><td>132</td><td>134</td><td>137</td><td>140</td><td>142</td><td class="border-r border-[#2b2f3a]">143</td><td>90</td><td>90</td><td>90</td><td>90</td><td>92</td><td>93</td><td>93</td></tr>
-                  <!-- 14 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">14</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>153,8</td><td>156,9</td><td>162</td><td>167,5</td><td>172,7</td><td>177,4</td><td class="border-r border-[#2b2f3a]">180,1</td><td>153,8</td><td>156,9</td><td>162</td><td>167,5</td><td>172,7</td><td>177,4</td><td>180,1</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>105</td><td>106</td><td>109</td><td>111</td><td>112</td><td>113</td><td class="border-r border-[#2b2f3a]">113</td><td>60</td><td>60</td><td>62</td><td>64</td><td>65</td><td>66</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>119</td><td>120</td><td>123</td><td>126</td><td>127</td><td>128</td><td class="border-r border-[#2b2f3a]">129</td><td>74</td><td>74</td><td>75</td><td>77</td><td>78</td><td>79</td><td>80</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>123</td><td>125</td><td>127</td><td>130</td><td>132</td><td>133</td><td class="border-r border-[#2b2f3a]">134</td><td>77</td><td>78</td><td>79</td><td>81</td><td>82</td><td>83</td><td>84</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>135</td><td>137</td><td>139</td><td>142</td><td>144</td><td>145</td><td class="border-r border-[#2b2f3a]">146</td><td>89</td><td>90</td><td>91</td><td>93</td><td>94</td><td>95</td><td>96</td></tr>
-                  <!-- 15 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">15</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>159</td><td>162</td><td>166,9</td><td>172,2</td><td>177,2</td><td>181,6</td><td class="border-r border-[#2b2f3a]">184,2</td><td>159</td><td>162</td><td>166,9</td><td>172,2</td><td>177,2</td><td>181,6</td><td>184,2</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>108</td><td>110</td><td>112</td><td>113</td><td>114</td><td>114</td><td class="border-r border-[#2b2f3a]">114</td><td>61</td><td>62</td><td>64</td><td>65</td><td>66</td><td>67</td><td>68</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>123</td><td>124</td><td>126</td><td>128</td><td>129</td><td>130</td><td class="border-r border-[#2b2f3a]">130</td><td>75</td><td>76</td><td>78</td><td>79</td><td>80</td><td>81</td><td>81</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>127</td><td>129</td><td>131</td><td>132</td><td>134</td><td>135</td><td class="border-r border-[#2b2f3a]">135</td><td>78</td><td>79</td><td>81</td><td>83</td><td>84</td><td>85</td><td>85</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>139</td><td>141</td><td>143</td><td>144</td><td>146</td><td>147</td><td class="border-r border-[#2b2f3a]">147</td><td>90</td><td>91</td><td>93</td><td>95</td><td>96</td><td>97</td><td>97</td></tr>
-                  <!-- 16 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">16</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>162,1</td><td>165</td><td>169,6</td><td>174,6</td><td>179,5</td><td>183,8</td><td class="border-r border-[#2b2f3a]">186,4</td><td>162,1</td><td>165</td><td>169,6</td><td>174,6</td><td>179,5</td><td>183,8</td><td>186,4</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>111</td><td>112</td><td>114</td><td>115</td><td>115</td><td>116</td><td class="border-r border-[#2b2f3a]">116</td><td>63</td><td>64</td><td>66</td><td>67</td><td>68</td><td>69</td><td>69</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>126</td><td>127</td><td>128</td><td>129</td><td>131</td><td>131</td><td class="border-r border-[#2b2f3a]">132</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>82</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>130</td><td>131</td><td>133</td><td>134</td><td>135</td><td>136</td><td class="border-r border-[#2b2f3a]">137</td><td>80</td><td>81</td><td>83</td><td>84</td><td>85</td><td>86</td><td>86</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>142</td><td>143</td><td>145</td><td>146</td><td>147</td><td>148</td><td class="border-r border-[#2b2f3a]">149</td><td>92</td><td>93</td><td>95</td><td>96</td><td>97</td><td>98</td><td>98</td></tr>
-                  <!-- 17 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">17</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>163,8</td><td>166,5</td><td>170,9</td><td>175,8</td><td>180,7</td><td>184,9</td><td class="border-r border-[#2b2f3a]">187,5</td><td>163,8</td><td>166,5</td><td>170,9</td><td>175,8</td><td>180,7</td><td>184,9</td><td>187,5</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>114</td><td>115</td><td>116</td><td>117</td><td>117</td><td>118</td><td class="border-r border-[#2b2f3a]">118</td><td>65</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td><td>70</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>128</td><td>129</td><td>130</td><td>131</td><td>132</td><td>133</td><td class="border-r border-[#2b2f3a]">134</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>82</td><td>83</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>132</td><td>133</td><td>134</td><td>135</td><td>137</td><td>138</td><td class="border-r border-[#2b2f3a]">138</td><td>81</td><td>82</td><td>84</td><td>85</td><td>86</td><td>86</td><td>87</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>144</td><td>145</td><td>146</td><td>147</td><td>149</td><td>150</td><td class="border-r border-[#2b2f3a]">150</td><td>93</td><td>94</td><td>96</td><td>97</td><td>98</td><td>98</td><td>99</td></tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        },
-        {
-          title: '12. PA p90 — Meninas (0–12 meses)',
-          value: 'Percentil 90 (Horan 1987)',
-          sub: 'Korotkoff fase IV (K4) para PAD',
-          desc: `
-            <div class="overflow-x-auto mt-2">
-              <table class="w-full text-[10px] text-center border-collapse">
-                <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                  <tr>
-                    <th class="py-1 pr-1 text-left">Mês</th>
-                    <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#252832] text-slate-300">
-                  <tr>
-                    <td class="py-1 pr-1 text-left font-bold text-indigo-400">PAS</td>
-                    <td>76</td><td>98</td><td>101</td><td>104</td><td>105</td><td>106</td><td>106</td><td>106</td><td>106</td><td>106</td><td>106</td><td>105</td><td>105</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left font-bold text-emerald-400">PAD</td>
-                    <td>68</td><td>65</td><td>64</td><td>64</td><td>65</td><td>65</td><td>66</td><td>66</td><td>66</td><td>67</td><td>67</td><td>67</td><td>67</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left text-slate-400">Alt (cm)</td>
-                    <td>54</td><td>55</td><td>56</td><td>58</td><td>61</td><td>63</td><td>66</td><td>68</td><td>70</td><td>72</td><td>74</td><td>75</td><td>77</td>
-                  </tr>
-                  <tr>
-                    <td class="py-1 pr-1 text-left text-slate-400">Peso (kg)</td>
-                    <td>4</td><td>4</td><td>4</td><td>5</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>9</td><td>10</td><td>10</td><td>11</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        },
-        {
-          title: '13. Percentis de PA — Meninas (1–17 anos)',
-          value: 'PAS e PAD por Idade e Percentil de Estatura',
-          sub: 'Tabela 2 (5%, 10%, 25%, 50%, 75%, 90%, 95%) · Adaptado de Flynn et al.',
-          desc: `
-            <div class="overflow-x-auto mt-2">
-              <table class="w-full text-[10px] text-center border-collapse min-w-[780px]">
-                <thead class="text-slate-200 border-b border-[#2b2f3a] bg-[#16181e]">
-                  <tr>
-                    <th rowspan="2" class="py-1.5 px-1.5 border-r border-[#2b2f3a]">Idade</th>
-                    <th rowspan="2" class="py-1.5 px-1.5 border-r border-[#2b2f3a]">Percentil</th>
-                    <th colspan="7" class="py-1 text-indigo-400 border-r border-[#2b2f3a]">PAS (mmHg) — Percentil de Estatura</th>
-                    <th colspan="7" class="py-1 text-emerald-400">PAD (mmHg) — Percentil de Estatura</th>
-                  </tr>
-                  <tr class="text-[9px] text-slate-400">
-                    <th>5%</th><th>10%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th><th class="border-r border-[#2b2f3a]">95%</th>
-                    <th>5%</th><th>10%</th><th>25%</th><th>50%</th><th>75%</th><th>90%</th><th>95%</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#252832] text-slate-300">
-                  <!-- 1 ano -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">1</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>75,4</td><td>76,6</td><td>78,6</td><td>80,8</td><td>83</td><td>84,9</td><td class="border-r border-[#2b2f3a]">86,1</td><td>75,4</td><td>76,6</td><td>78,6</td><td>80,8</td><td>83</td><td>84,9</td><td>86,1</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>84</td><td>85</td><td>86</td><td>86</td><td>87</td><td>88</td><td class="border-r border-[#2b2f3a]">88</td><td>41</td><td>42</td><td>42</td><td>43</td><td>44</td><td>45</td><td>46</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>98</td><td>99</td><td>99</td><td>100</td><td>101</td><td>102</td><td class="border-r border-[#2b2f3a]">102</td><td>54</td><td>55</td><td>56</td><td>56</td><td>57</td><td>58</td><td>58</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>101</td><td>102</td><td>102</td><td>103</td><td>104</td><td>105</td><td class="border-r border-[#2b2f3a]">105</td><td>59</td><td>59</td><td>60</td><td>60</td><td>61</td><td>62</td><td>62</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>113</td><td>114</td><td>114</td><td>115</td><td>116</td><td>117</td><td class="border-r border-[#2b2f3a]">117</td><td>71</td><td>71</td><td>72</td><td>72</td><td>73</td><td>74</td><td>74</td></tr>
-                  <!-- 2 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">2</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>84,9</td><td>86,3</td><td>88,6</td><td>91,1</td><td>93,7</td><td>96</td><td class="border-r border-[#2b2f3a]">97,4</td><td>84,9</td><td>86,3</td><td>88,6</td><td>91,1</td><td>93,7</td><td>96</td><td>97,4</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>87</td><td>87</td><td>88</td><td>89</td><td>90</td><td>91</td><td class="border-r border-[#2b2f3a]">91</td><td>45</td><td>46</td><td>47</td><td>48</td><td>49</td><td>50</td><td>51</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>101</td><td>101</td><td>102</td><td>103</td><td>104</td><td>105</td><td class="border-r border-[#2b2f3a]">106</td><td>58</td><td>58</td><td>59</td><td>60</td><td>61</td><td>62</td><td>62</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>104</td><td>105</td><td>106</td><td>106</td><td>107</td><td>108</td><td class="border-r border-[#2b2f3a]">109</td><td>62</td><td>63</td><td>63</td><td>64</td><td>65</td><td>66</td><td>66</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>116</td><td>117</td><td>118</td><td>118</td><td>119</td><td>120</td><td class="border-r border-[#2b2f3a]">121</td><td>74</td><td>75</td><td>75</td><td>76</td><td>77</td><td>78</td><td>78</td></tr>
-                  <!-- 3 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">3</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>91</td><td>92,4</td><td>94,9</td><td>97,6</td><td>100,5</td><td>103,1</td><td class="border-r border-[#2b2f3a]">104,6</td><td>91</td><td>92,4</td><td>94,9</td><td>97,6</td><td>100,5</td><td>103,1</td><td>104,6</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>88</td><td>89</td><td>89</td><td>90</td><td>91</td><td>92</td><td class="border-r border-[#2b2f3a]">93</td><td>48</td><td>48</td><td>49</td><td>50</td><td>51</td><td>53</td><td>53</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>102</td><td>103</td><td>104</td><td>104</td><td>105</td><td>106</td><td class="border-r border-[#2b2f3a]">107</td><td>60</td><td>61</td><td>61</td><td>62</td><td>63</td><td>64</td><td>65</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>106</td><td>106</td><td>107</td><td>108</td><td>109</td><td>110</td><td class="border-r border-[#2b2f3a]">110</td><td>64</td><td>65</td><td>65</td><td>66</td><td>67</td><td>68</td><td>69</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>118</td><td>118</td><td>119</td><td>120</td><td>121</td><td>122</td><td class="border-r border-[#2b2f3a]">122</td><td>76</td><td>77</td><td>77</td><td>78</td><td>79</td><td>80</td><td>81</td></tr>
-                  <!-- 4 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">4</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>97,2</td><td>98,8</td><td>101,4</td><td>104,5</td><td>107,6</td><td>110,5</td><td class="border-r border-[#2b2f3a]">112,2</td><td>97,2</td><td>98,8</td><td>101,4</td><td>104,5</td><td>107,6</td><td>110,5</td><td>112,2</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>89</td><td>90</td><td>91</td><td>92</td><td>93</td><td>94</td><td class="border-r border-[#2b2f3a]">94</td><td>50</td><td>51</td><td>51</td><td>53</td><td>54</td><td>55</td><td>55</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>103</td><td>104</td><td>105</td><td>106</td><td>107</td><td>108</td><td class="border-r border-[#2b2f3a]">108</td><td>62</td><td>63</td><td>64</td><td>65</td><td>66</td><td>67</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>107</td><td>108</td><td>109</td><td>109</td><td>110</td><td>111</td><td class="border-r border-[#2b2f3a]">112</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td><td>70</td><td>71</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>119</td><td>120</td><td>121</td><td>121</td><td>122</td><td>123</td><td class="border-r border-[#2b2f3a]">124</td><td>78</td><td>79</td><td>80</td><td>81</td><td>82</td><td>82</td><td>83</td></tr>
-                  <!-- 5 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">5</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>103,6</td><td>105,3</td><td>108,2</td><td>111,5</td><td>114,9</td><td>118,1</td><td class="border-r border-[#2b2f3a]">120</td><td>103,6</td><td>105,3</td><td>108,2</td><td>111,5</td><td>114,9</td><td>118,1</td><td>120</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>90</td><td>91</td><td>92</td><td>93</td><td>94</td><td>95</td><td class="border-r border-[#2b2f3a]">96</td><td>52</td><td>52</td><td>53</td><td>55</td><td>56</td><td>57</td><td>57</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>104</td><td>105</td><td>106</td><td>107</td><td>108</td><td>109</td><td class="border-r border-[#2b2f3a]">110</td><td>64</td><td>65</td><td>66</td><td>67</td><td>68</td><td>69</td><td>70</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>108</td><td>109</td><td>109</td><td>110</td><td>111</td><td>112</td><td class="border-r border-[#2b2f3a]">113</td><td>68</td><td>69</td><td>70</td><td>71</td><td>72</td><td>73</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>120</td><td>121</td><td>121</td><td>122</td><td>123</td><td>124</td><td class="border-r border-[#2b2f3a]">125</td><td>80</td><td>81</td><td>82</td><td>83</td><td>84</td><td>85</td><td>85</td></tr>
-                  <!-- 6 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">6</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>110</td><td>111,8</td><td>114,9</td><td>118,4</td><td>122,1</td><td>125,6</td><td class="border-r border-[#2b2f3a]">127,7</td><td>110</td><td>111,8</td><td>114,9</td><td>118,4</td><td>122,1</td><td>125,6</td><td>127,7</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>92</td><td>92</td><td>93</td><td>94</td><td>96</td><td>97</td><td class="border-r border-[#2b2f3a]">97</td><td>54</td><td>54</td><td>55</td><td>56</td><td>57</td><td>58</td><td>59</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>105</td><td>106</td><td>107</td><td>108</td><td>109</td><td>110</td><td class="border-r border-[#2b2f3a]">111</td><td>67</td><td>67</td><td>68</td><td>69</td><td>70</td><td>71</td><td>71</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>109</td><td>109</td><td>110</td><td>111</td><td>112</td><td>113</td><td class="border-r border-[#2b2f3a]">114</td><td>70</td><td>70</td><td>71</td><td>72</td><td>73</td><td>74</td><td>74</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>121</td><td>121</td><td>122</td><td>123</td><td>124</td><td>125</td><td class="border-r border-[#2b2f3a]">126</td><td>82</td><td>82</td><td>83</td><td>84</td><td>85</td><td>86</td><td>86</td></tr>
-                  <!-- 7 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">7</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>115,9</td><td>117,8</td><td>121,1</td><td>124,9</td><td>128,8</td><td>132,5</td><td class="border-r border-[#2b2f3a]">134,7</td><td>115,9</td><td>117,8</td><td>121,1</td><td>124,9</td><td>128,8</td><td>132,5</td><td>134,7</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>92</td><td>93</td><td>94</td><td>95</td><td>97</td><td>98</td><td class="border-r border-[#2b2f3a]">99</td><td>55</td><td>55</td><td>56</td><td>57</td><td>58</td><td>59</td><td>60</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>106</td><td>106</td><td>107</td><td>109</td><td>110</td><td>111</td><td class="border-r border-[#2b2f3a]">112</td><td>68</td><td>68</td><td>69</td><td>70</td><td>71</td><td>72</td><td>72</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>109</td><td>110</td><td>111</td><td>112</td><td>113</td><td>114</td><td class="border-r border-[#2b2f3a]">115</td><td>72</td><td>72</td><td>73</td><td>73</td><td>74</td><td>74</td><td>75</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>121</td><td>122</td><td>123</td><td>124</td><td>125</td><td>126</td><td class="border-r border-[#2b2f3a]">127</td><td>84</td><td>84</td><td>85</td><td>85</td><td>86</td><td>86</td><td>87</td></tr>
-                  <!-- 8 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">8</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>121</td><td>123</td><td>126,5</td><td>130,6</td><td>134,7</td><td>138,5</td><td class="border-r border-[#2b2f3a]">140,9</td><td>121</td><td>123</td><td>126,5</td><td>130,6</td><td>134,7</td><td>138,5</td><td>140,9</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>93</td><td>94</td><td>95</td><td>97</td><td>98</td><td>99</td><td class="border-r border-[#2b2f3a]">100</td><td>56</td><td>56</td><td>57</td><td>59</td><td>60</td><td>61</td><td>61</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>107</td><td>107</td><td>108</td><td>110</td><td>111</td><td>112</td><td class="border-r border-[#2b2f3a]">113</td><td>69</td><td>70</td><td>71</td><td>72</td><td>72</td><td>73</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>110</td><td>111</td><td>112</td><td>113</td><td>115</td><td>116</td><td class="border-r border-[#2b2f3a]">117</td><td>72</td><td>73</td><td>74</td><td>74</td><td>75</td><td>75</td><td>75</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>122</td><td>123</td><td>124</td><td>125</td><td>127</td><td>128</td><td class="border-r border-[#2b2f3a]">129</td><td>84</td><td>85</td><td>86</td><td>86</td><td>87</td><td>87</td><td>87</td></tr>
-                  <!-- 9 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">9</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>125,3</td><td>127,6</td><td>131,3</td><td>135,6</td><td>140,1</td><td>144,1</td><td class="border-r border-[#2b2f3a]">146,6</td><td>125,3</td><td>127,6</td><td>131,3</td><td>135,6</td><td>140,1</td><td>144,1</td><td>146,6</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>95</td><td>95</td><td>97</td><td>98</td><td>99</td><td>100</td><td class="border-r border-[#2b2f3a]">101</td><td>57</td><td>58</td><td>59</td><td>60</td><td>60</td><td>61</td><td>61</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>108</td><td>108</td><td>109</td><td>111</td><td>112</td><td>113</td><td class="border-r border-[#2b2f3a]">114</td><td>71</td><td>71</td><td>72</td><td>73</td><td>73</td><td>73</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>112</td><td>112</td><td>113</td><td>114</td><td>116</td><td>117</td><td class="border-r border-[#2b2f3a]">118</td><td>74</td><td>74</td><td>75</td><td>75</td><td>75</td><td>75</td><td>75</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>124</td><td>124</td><td>125</td><td>126</td><td>128</td><td>129</td><td class="border-r border-[#2b2f3a]">130</td><td>86</td><td>86</td><td>87</td><td>87</td><td>87</td><td>87</td><td>87</td></tr>
-                  <!-- 10 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">10</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>129,7</td><td>132,2</td><td>136,3</td><td>141</td><td>145,8</td><td>150,2</td><td class="border-r border-[#2b2f3a]">152,8</td><td>129,7</td><td>132,2</td><td>136,3</td><td>141</td><td>145,8</td><td>150,2</td><td>152,8</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>96</td><td>97</td><td>98</td><td>99</td><td>101</td><td>102</td><td class="border-r border-[#2b2f3a]">103</td><td>58</td><td>59</td><td>59</td><td>60</td><td>61</td><td>61</td><td>61</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>109</td><td>110</td><td>111</td><td>112</td><td>113</td><td>115</td><td class="border-r border-[#2b2f3a]">116</td><td>72</td><td>73</td><td>73</td><td>73</td><td>73</td><td>73</td><td>73</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>113</td><td>114</td><td>114</td><td>116</td><td>117</td><td>119</td><td class="border-r border-[#2b2f3a]">120</td><td>75</td><td>75</td><td>76</td><td>76</td><td>76</td><td>76</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>125</td><td>126</td><td>126</td><td>128</td><td>129</td><td>131</td><td class="border-r border-[#2b2f3a]">132</td><td>87</td><td>87</td><td>88</td><td>88</td><td>88</td><td>88</td><td>88</td></tr>
-                  <!-- 11 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">11</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>135,6</td><td>138,3</td><td>142,8</td><td>147,8</td><td>152,8</td><td>157,3</td><td class="border-r border-[#2b2f3a]">160</td><td>135,6</td><td>138,3</td><td>142,8</td><td>147,8</td><td>152,8</td><td>157,3</td><td>160</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>98</td><td>99</td><td>101</td><td>102</td><td>104</td><td>105</td><td class="border-r border-[#2b2f3a]">106</td><td>60</td><td>60</td><td>60</td><td>61</td><td>62</td><td>63</td><td>64</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>111</td><td>112</td><td>113</td><td>114</td><td>116</td><td>118</td><td class="border-r border-[#2b2f3a]">120</td><td>74</td><td>74</td><td>74</td><td>74</td><td>74</td><td>75</td><td>75</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>115</td><td>116</td><td>117</td><td>118</td><td>120</td><td>123</td><td class="border-r border-[#2b2f3a]">124</td><td>76</td><td>77</td><td>77</td><td>77</td><td>77</td><td>77</td><td>77</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>127</td><td>128</td><td>129</td><td>130</td><td>132</td><td>135</td><td class="border-r border-[#2b2f3a]">136</td><td>88</td><td>89</td><td>89</td><td>89</td><td>89</td><td>89</td><td>89</td></tr>
-                  <!-- 12 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">12</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>142,8</td><td>145,5</td><td>149,9</td><td>154,8</td><td>159,6</td><td>163,8</td><td class="border-r border-[#2b2f3a]">166,4</td><td>142,8</td><td>145,5</td><td>149,9</td><td>154,8</td><td>159,6</td><td>163,8</td><td>166,4</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>102</td><td>102</td><td>104</td><td>105</td><td>107</td><td>108</td><td class="border-r border-[#2b2f3a]">108</td><td>61</td><td>61</td><td>61</td><td>62</td><td>64</td><td>65</td><td>65</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>114</td><td>115</td><td>116</td><td>118</td><td>120</td><td>122</td><td class="border-r border-[#2b2f3a]">122</td><td>75</td><td>75</td><td>75</td><td>75</td><td>76</td><td>76</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>118</td><td>119</td><td>120</td><td>122</td><td>124</td><td>125</td><td class="border-r border-[#2b2f3a]">126</td><td>78</td><td>78</td><td>78</td><td>78</td><td>79</td><td>79</td><td>79</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>130</td><td>131</td><td>132</td><td>134</td><td>136</td><td>137</td><td class="border-r border-[#2b2f3a]">138</td><td>90</td><td>90</td><td>90</td><td>90</td><td>91</td><td>91</td><td>91</td></tr>
-                  <!-- 13 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">13</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>148,1</td><td>150,6</td><td>154,7</td><td>159,2</td><td>163,7</td><td>167,8</td><td class="border-r border-[#2b2f3a]">170,2</td><td>148,1</td><td>150,6</td><td>154,7</td><td>159,2</td><td>163,7</td><td>167,8</td><td>170,2</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>104</td><td>105</td><td>106</td><td>107</td><td>108</td><td>108</td><td class="border-r border-[#2b2f3a]">109</td><td>62</td><td>62</td><td>63</td><td>64</td><td>65</td><td>65</td><td>66</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>116</td><td>117</td><td>119</td><td>121</td><td>122</td><td>123</td><td class="border-r border-[#2b2f3a]">123</td><td>75</td><td>75</td><td>75</td><td>76</td><td>76</td><td>76</td><td>76</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>121</td><td>122</td><td>123</td><td>124</td><td>126</td><td>126</td><td class="border-r border-[#2b2f3a]">127</td><td>79</td><td>79</td><td>79</td><td>79</td><td>80</td><td>80</td><td>81</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>133</td><td>134</td><td>135</td><td>136</td><td>138</td><td>138</td><td class="border-r border-[#2b2f3a]">139</td><td>91</td><td>91</td><td>91</td><td>91</td><td>92</td><td>92</td><td>93</td></tr>
-                  <!-- 14 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">14</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>150,6</td><td>153</td><td>156,9</td><td>161,3</td><td>165,7</td><td>169,7</td><td class="border-r border-[#2b2f3a]">172,1</td><td>150,6</td><td>153</td><td>156,9</td><td>161,3</td><td>165,7</td><td>169,7</td><td>172,1</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>105</td><td>106</td><td>107</td><td>108</td><td>109</td><td>109</td><td class="border-r border-[#2b2f3a]">109</td><td>63</td><td>63</td><td>64</td><td>65</td><td>66</td><td>66</td><td>66</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>118</td><td>118</td><td>120</td><td>122</td><td>123</td><td>123</td><td class="border-r border-[#2b2f3a]">123</td><td>76</td><td>76</td><td>76</td><td>76</td><td>77</td><td>77</td><td>77</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>123</td><td>123</td><td>124</td><td>125</td><td>126</td><td>127</td><td class="border-r border-[#2b2f3a]">127</td><td>80</td><td>80</td><td>80</td><td>80</td><td>81</td><td>81</td><td>82</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>135</td><td>135</td><td>136</td><td>137</td><td>138</td><td>139</td><td class="border-r border-[#2b2f3a]">139</td><td>92</td><td>92</td><td>92</td><td>92</td><td>93</td><td>93</td><td>94</td></tr>
-                  <!-- 15 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">15</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>151,7</td><td>154</td><td>157,9</td><td>162,3</td><td>166,7</td><td>170,6</td><td class="border-r border-[#2b2f3a]">173</td><td>151,7</td><td>154</td><td>157,9</td><td>162,3</td><td>166,7</td><td>170,6</td><td>173</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>105</td><td>106</td><td>107</td><td>108</td><td>109</td><td>109</td><td class="border-r border-[#2b2f3a]">109</td><td>64</td><td>64</td><td>64</td><td>65</td><td>66</td><td>67</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>118</td><td>119</td><td>121</td><td>122</td><td>123</td><td>123</td><td class="border-r border-[#2b2f3a]">124</td><td>76</td><td>76</td><td>76</td><td>77</td><td>77</td><td>78</td><td>78</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>124</td><td>124</td><td>125</td><td>126</td><td>127</td><td>127</td><td class="border-r border-[#2b2f3a]">128</td><td>80</td><td>80</td><td>80</td><td>81</td><td>82</td><td>82</td><td>82</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>136</td><td>136</td><td>137</td><td>138</td><td>139</td><td>139</td><td class="border-r border-[#2b2f3a]">140</td><td>92</td><td>92</td><td>92</td><td>93</td><td>94</td><td>94</td><td>94</td></tr>
-                  <!-- 16 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">16</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>152,1</td><td>154,5</td><td>158,4</td><td>162,8</td><td>167,1</td><td>171,1</td><td class="border-r border-[#2b2f3a]">173,4</td><td>152,1</td><td>154,5</td><td>158,4</td><td>162,8</td><td>167,1</td><td>171,1</td><td>173,4</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>106</td><td>107</td><td>108</td><td>109</td><td>109</td><td>110</td><td class="border-r border-[#2b2f3a]">110</td><td>64</td><td>64</td><td>65</td><td>66</td><td>66</td><td>67</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>119</td><td>120</td><td>122</td><td>123</td><td>124</td><td>124</td><td class="border-r border-[#2b2f3a]">124</td><td>76</td><td>76</td><td>76</td><td>77</td><td>78</td><td>78</td><td>78</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>124</td><td>125</td><td>125</td><td>127</td><td>127</td><td>128</td><td class="border-r border-[#2b2f3a]">128</td><td>80</td><td>80</td><td>80</td><td>81</td><td>81</td><td>82</td><td>82</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>136</td><td>137</td><td>137</td><td>139</td><td>139</td><td>140</td><td class="border-r border-[#2b2f3a]">140</td><td>92</td><td>92</td><td>92</td><td>93</td><td>93</td><td>94</td><td>94</td></tr>
-                  <!-- 17 anos -->
-                  <tr class="bg-[#1b1e25]"><td rowspan="5" class="font-bold text-white border-r border-[#2b2f3a]">17</td><td class="text-slate-400 border-r border-[#2b2f3a]">Est (cm)</td><td>152,4</td><td>154,7</td><td>158,7</td><td>163</td><td>167,4</td><td>171,3</td><td class="border-r border-[#2b2f3a]">173,7</td><td>152,4</td><td>154,7</td><td>158,7</td><td>163</td><td>167,4</td><td>171,3</td><td>173,7</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P50</td><td>107</td><td>108</td><td>109</td><td>110</td><td>110</td><td>110</td><td class="border-r border-[#2b2f3a]">111</td><td>64</td><td>64</td><td>65</td><td>66</td><td>66</td><td>66</td><td>67</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P90</td><td>120</td><td>121</td><td>123</td><td>124</td><td>124</td><td>125</td><td class="border-r border-[#2b2f3a]">125</td><td>76</td><td>76</td><td>77</td><td>77</td><td>78</td><td>78</td><td>78</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95</td><td>125</td><td>125</td><td>126</td><td>127</td><td>128</td><td>128</td><td class="border-r border-[#2b2f3a]">128</td><td>80</td><td>80</td><td>80</td><td>81</td><td>81</td><td>82</td><td>82</td></tr>
-                  <tr><td class="border-r border-[#2b2f3a]">P95+12</td><td>137</td><td>137</td><td>138</td><td>139</td><td>140</td><td>140</td><td class="border-r border-[#2b2f3a]">140</td><td>92</td><td>92</td><td>92</td><td>93</td><td>93</td><td>94</td><td>94</td></tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        },
-        {
-          title: '14. FC e FR Normais — PALS e OMS',
-          value: 'Vigília, Sono e Taquipneia por Idade',
-          sub: 'PALS (FC/FR) · OMS / SBPT 2007 (FR)',
-          desc: `
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-2">
-              <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                <p class="text-[11px] font-bold text-indigo-300 mb-1.5">PALS — Frequência Cardíaca (bpm)</p>
-                <table class="w-full text-[10px] text-center border-collapse">
-                  <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                    <tr><th class="py-1 text-left">Idade</th><th>Vigília</th><th>Sono</th></tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#252832] text-slate-300">
-                    <tr><td class="py-1 text-left">Neonatos</td><td>100–205</td><td>90–160</td></tr>
-                    <tr><td class="py-1 text-left">Bebê</td><td>100–180</td><td>90–160</td></tr>
-                    <tr><td class="py-1 text-left">1 a 3 anos</td><td>98–140</td><td>80–120</td></tr>
-                    <tr><td class="py-1 text-left">Pré-escolar</td><td>80–120</td><td>65–100</td></tr>
-                    <tr><td class="py-1 text-left">Escolar</td><td>75–118</td><td>58–90</td></tr>
-                    <tr><td class="py-1 text-left">Adolescente</td><td>60–100</td><td>50–90</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="space-y-2.5">
-                <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                  <p class="text-[11px] font-bold text-emerald-300 mb-1.5">PALS — Frequência Respiratória (irpm)</p>
-                  <table class="w-full text-[10px] text-center border-collapse">
-                    <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                      <tr><th class="py-1 text-left">Idade</th><th>Frequência</th></tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#252832] text-slate-300">
-                      <tr><td class="py-1 text-left">Bebê</td><td>30–53</td></tr>
-                      <tr><td class="py-1 text-left">1 a 3 anos</td><td>22–37</td></tr>
-                      <tr><td class="py-1 text-left">Pré-escolar</td><td>20–28</td></tr>
-                      <tr><td class="py-1 text-left">Escolar</td><td>18–25</td></tr>
-                      <tr><td class="py-1 text-left">Adolescente</td><td>12–20</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                  <p class="text-[11px] font-bold text-amber-300 mb-1.5">OMS — FR Normal (mrm)</p>
-                  <table class="w-full text-[10px] text-center border-collapse">
-                    <tbody class="divide-y divide-[#252832] text-slate-300">
-                      <tr><td class="py-1 text-left">0 a 2 meses</td><td class="font-semibold">Até 60 mrm*</td></tr>
-                      <tr><td class="py-1 text-left">2 a 11 meses</td><td class="font-semibold">Até 50 mrm</td></tr>
-                      <tr><td class="py-1 text-left">12 meses a 5 anos</td><td class="font-semibold">Até 40 mrm</td></tr>
-                      <tr><td class="py-1 text-left">6 a 8 anos</td><td class="font-semibold">Até 30 mrm</td></tr>
-                      <tr><td class="py-1 text-left">Acima de 8 anos</td><td class="font-semibold">Até 20 mrm</td></tr>
-                    </tbody>
-                  </table>
-                  <p class="text-[9px] text-slate-400 mt-1">*mrm = movimentos respiratórios/min (SBPT, 2007).</p>
-                </div>
-              </div>
-            </div>
-          `
-        },
-        {
-          title: '15. Hemograma — Série Vermelha (Média e -2DP)',
-          value: 'Hb, Ht, VCM e CHCM por Idade e Sexo',
-          sub: 'Adaptado de Barone (2006) e Nathan et al. (2003)',
-          desc: `
-            <div class="overflow-x-auto mt-2">
-              <table class="w-full text-[10px] text-center border-collapse min-w-[680px]">
-                <thead class="text-slate-200 border-b border-[#2b2f3a] bg-[#16181e]">
-                  <tr>
-                    <th rowspan="2" class="py-1.5 px-1.5 text-left border-r border-[#2b2f3a]">Idade</th>
-                    <th colspan="2" class="py-1 text-indigo-400 border-r border-[#2b2f3a]">Hb (g/dL)</th>
-                    <th colspan="2" class="py-1 text-emerald-400 border-r border-[#2b2f3a]">Ht (%)</th>
-                    <th colspan="2" class="py-1 text-amber-300 border-r border-[#2b2f3a]">VCM (fL)</th>
-                    <th colspan="2" class="py-1 text-sky-300">CHCM (g/dL)</th>
-                  </tr>
-                  <tr class="text-[9px] text-slate-400">
-                    <th>Média</th><th class="border-r border-[#2b2f3a]">-2DP</th>
-                    <th>Média</th><th class="border-r border-[#2b2f3a]">-2DP</th>
-                    <th>Média</th><th class="border-r border-[#2b2f3a]">-2DP</th>
-                    <th>Média</th><th>-2DP</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-[#252832] text-slate-300">
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">RNT</td><td>18,0</td><td class="border-r border-[#2b2f3a]">15,0</td><td>58</td><td class="border-r border-[#2b2f3a]">45</td><td>108</td><td class="border-r border-[#2b2f3a]">98</td><td>33</td><td>30</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">1 semana</td><td>17,0</td><td class="border-r border-[#2b2f3a]">13,5</td><td>54</td><td class="border-r border-[#2b2f3a]">42</td><td>107</td><td class="border-r border-[#2b2f3a]">88</td><td>33</td><td>28</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">2 semanas</td><td>16,0</td><td class="border-r border-[#2b2f3a]">12,5</td><td>52</td><td class="border-r border-[#2b2f3a]">39</td><td>105</td><td class="border-r border-[#2b2f3a]">86</td><td>33</td><td>28</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">1 mês</td><td>14,0</td><td class="border-r border-[#2b2f3a]">10,0</td><td>43</td><td class="border-r border-[#2b2f3a]">31</td><td>104</td><td class="border-r border-[#2b2f3a]">85</td><td>33</td><td>29</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">2 meses</td><td>11,5</td><td class="border-r border-[#2b2f3a]">9,0</td><td>35</td><td class="border-r border-[#2b2f3a]">28</td><td>96</td><td class="border-r border-[#2b2f3a]">77</td><td>33</td><td>29</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">3–6 meses</td><td>11,5</td><td class="border-r border-[#2b2f3a]">9,5</td><td>35</td><td class="border-r border-[#2b2f3a]">29</td><td>91</td><td class="border-r border-[#2b2f3a]">74</td><td>33</td><td>30</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">6–24 meses</td><td>12,0</td><td class="border-r border-[#2b2f3a]">10,5</td><td>36</td><td class="border-r border-[#2b2f3a]">33</td><td>78</td><td class="border-r border-[#2b2f3a]">70</td><td>33</td><td>30</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">2–6 anos</td><td>12,5</td><td class="border-r border-[#2b2f3a]">11,5</td><td>37</td><td class="border-r border-[#2b2f3a]">34</td><td>81</td><td class="border-r border-[#2b2f3a]">75</td><td>34</td><td>31</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">6–12 anos</td><td>13,5</td><td class="border-r border-[#2b2f3a]">11,5</td><td>40</td><td class="border-r border-[#2b2f3a]">35</td><td>86</td><td class="border-r border-[#2b2f3a]">77</td><td>34</td><td>31</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">12–18a Fem</td><td>14,0</td><td class="border-r border-[#2b2f3a]">12,0</td><td>41</td><td class="border-r border-[#2b2f3a]">36</td><td>90</td><td class="border-r border-[#2b2f3a]">78</td><td>34</td><td>31</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">12–18a Masc</td><td>14,5</td><td class="border-r border-[#2b2f3a]">13,0</td><td>43</td><td class="border-r border-[#2b2f3a]">37</td><td>88</td><td class="border-r border-[#2b2f3a]">78</td><td>34</td><td>31</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">18–49a Fem</td><td>14,0</td><td class="border-r border-[#2b2f3a]">12,0</td><td>42</td><td class="border-r border-[#2b2f3a]">37</td><td>90</td><td class="border-r border-[#2b2f3a]">80</td><td>34</td><td>31</td></tr>
-                  <tr><td class="py-1 px-1.5 text-left font-semibold border-r border-[#2b2f3a]">18–49a Masc</td><td>16,0</td><td class="border-r border-[#2b2f3a]">13,0</td><td>47</td><td class="border-r border-[#2b2f3a]">40</td><td>90</td><td class="border-r border-[#2b2f3a]">80</td><td>34</td><td>31</td></tr>
-                </tbody>
-              </table>
-            </div>
-          `
-        },
-        {
-          title: '16. Sondas — Nasoenterais e Cateter Urinário (Foley)',
-          value: 'Calibre, Inserção e Comprimento por Peso/Idade',
-          sub: 'Stape et al. (Sarvier) · Cateter Urinário de Demora',
-          desc: `
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-2">
-              <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                <p class="text-[11px] font-bold text-indigo-300 mb-1.5">Sondas Nasoenterais (Tabela 2)</p>
-                <table class="w-full text-[10px] text-center border-collapse">
-                  <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                    <tr><th class="py-1 text-left">Peso (kg)</th><th>Inserção (cm)</th><th>Calibre (Fr)</th></tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#252832] text-slate-300">
-                    <tr><td class="py-1 text-left">&lt; 1</td><td>13–21</td><td>4,2</td></tr>
-                    <tr><td class="py-1 text-left">1–2</td><td>21–26</td><td>4,2</td></tr>
-                    <tr><td class="py-1 text-left">1,5–3,5</td><td>23–34</td><td>5</td></tr>
-                    <tr><td class="py-1 text-left">3–10</td><td>30–40</td><td>5</td></tr>
-                    <tr><td class="py-1 text-left">8–12</td><td>34–42</td><td>5</td></tr>
-                    <tr><td class="py-1 text-left">&gt; 12</td><td>&gt; 40</td><td>7,5</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                <p class="text-[11px] font-bold text-emerald-300 mb-1.5">Cateter Urinário de Demora / Foley*</p>
-                <table class="w-full text-[10px] text-center border-collapse">
-                  <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                    <tr><th class="py-1 text-left">Faixa</th><th>Meninas (cm)</th><th>Meninos (cm)</th></tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#252832] text-slate-300">
-                    <tr><td class="py-1 text-left">RN a termo</td><td>5–6 (5)</td><td>5–6 (6)</td></tr>
-                    <tr><td class="py-1 text-left">Lactente–3a</td><td>5–8 (5)</td><td>5–8 (6)</td></tr>
-                    <tr><td class="py-1 text-left">4–8 anos</td><td>8 (5–6)</td><td>8 (6–9)</td></tr>
-                    <tr><td class="py-1 text-left">8a–pré-púbere</td><td>10–12 (6–8)</td><td>8–10 (10–15)</td></tr>
-                    <tr><td class="py-1 text-left">Pré-púbere</td><td>12–14 (6–8)</td><td>12–14 (13–18)</td></tr>
-                  </tbody>
-                </table>
-                <p class="text-[9px] text-slate-400 mt-1">*Foley ≈ +1 French pelo balão (ex.: Foley 10 Fr ≈ calibre 12 Fr).</p>
-              </div>
-            </div>
-          `
-        },
-        {
-          title: '17. Fórmulas Infantis Especiais',
-          value: 'APLV, DRGE, Constipação e Maior Aporte Calórico',
-          sub: 'Referência por 100 mL (Kcal e Cálcio)',
-          desc: `
-            <div class="space-y-3 mt-2">
-              <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                <p class="text-[11px] font-bold text-indigo-300 mb-1.5">Alergia à Proteína do Leite de Vaca (APLV)</p>
-                <table class="w-full text-[10px] text-left border-collapse min-w-[620px]">
-                  <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                    <tr>
-                      <th class="py-1 pr-2">Marca</th>
-                      <th class="py-1 pr-2">Tipo de Proteína</th>
-                      <th class="py-1 pr-2">Lactose</th>
-                      <th class="py-1 pr-2">Kcal / 100mL</th>
-                      <th class="py-1">Cálcio / 100mL</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#252832] text-slate-300">
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Aptamil Pepti</td><td class="pr-2">Extensivamente Hidrolisada</td><td class="pr-2">Com Lactose</td><td class="pr-2">66 kcal</td><td>~63 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Althéra</td><td class="pr-2">Extensivamente Hidrolisada</td><td class="pr-2">Com Lactose</td><td class="pr-2">67 kcal</td><td>~50 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Pregomin Pepti</td><td class="pr-2">Extensivamente Hidrolisada</td><td class="pr-2">Sem Lactose</td><td class="pr-2">66 kcal</td><td>~60 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Alfaré</td><td class="pr-2">Extensivamente Hidrolisada</td><td class="pr-2">Sem Lactose</td><td class="pr-2">67 kcal</td><td>~50 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Novamil Rice</td><td class="pr-2">Arroz Hidrolisado</td><td class="pr-2">Sem Lactose</td><td class="pr-2">68 kcal</td><td>~60 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Neocate LCP</td><td class="pr-2">Aminoácidos Livres</td><td class="pr-2">Sem Lactose</td><td class="pr-2">67 kcal</td><td>~77 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Alfamino</td><td class="pr-2">Aminoácidos Livres</td><td class="pr-2">Sem Lactose</td><td class="pr-2">67 kcal</td><td>~60 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Puramino</td><td class="pr-2">Aminoácidos Livres</td><td class="pr-2">Sem Lactose</td><td class="pr-2">68 kcal</td><td>~64 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Aptamil Soja</td><td class="pr-2">Proteína Isolada de Soja</td><td class="pr-2">Sem Lactose</td><td class="pr-2">66 kcal</td><td>~70 mg</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Nan Soy</td><td class="pr-2">Proteína Isolada de Soja</td><td class="pr-2">Sem Lactose</td><td class="pr-2">67 kcal</td><td>—</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                  <p class="text-[11px] font-bold text-emerald-300 mb-1.5">Doença do Refluxo Gastroesofágico (DRGE)</p>
-                  <table class="w-full text-[10px] text-left border-collapse">
-                    <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                      <tr>
-                        <th class="py-1 pr-2">Nome comercial</th>
-                        <th class="py-1 pr-2">Espessante</th>
-                        <th class="py-1 pr-2">Kcal/100mL</th>
-                        <th class="py-1">Ca (mg)/100mL</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#252832] text-slate-300">
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Enfamil AR</td><td class="pr-2">Amido de Arroz</td><td class="pr-2">68</td><td>53</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Novamil AR</td><td class="pr-2">Amido de Milho e Tapioca</td><td class="pr-2">66</td><td>60</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Aptamil AR</td><td class="pr-2">Goma jataí (alfarroba)</td><td class="pr-2">67</td><td>52</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">NAN AR</td><td class="pr-2">Amido de batata</td><td class="pr-2">66</td><td>50</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                  <p class="text-[11px] font-bold text-amber-300 mb-1.5">Constipação</p>
-                  <table class="w-full text-[10px] text-left border-collapse">
-                    <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                      <tr>
-                        <th class="py-1 pr-2">Marca</th>
-                        <th class="py-1 pr-2">Diferencial</th>
-                        <th class="py-1 pr-2">Kcal/100mL</th>
-                        <th class="py-1">Ca (mg)/100mL</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[#252832] text-slate-300">
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Novamil AC</td><td class="pr-2">Alto Mg e Lactose</td><td class="pr-2">67</td><td>70</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Aptamil Proexpert Active</td><td class="pr-2">Beta-palmitato + GOS/FOS</td><td class="pr-2">66</td><td>52</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Enfamil Gentlease</td><td class="pr-2">Proteína Parcialmente Hidrolisada</td><td class="pr-2">68</td><td>53</td></tr>
-                      <tr><td class="py-1 pr-2 font-semibold text-white">Nan Conforto</td><td class="pr-2">Prebióticos e Magnésio</td><td class="pr-2">67</td><td>48</td></tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div class="overflow-x-auto bg-[#16181e] rounded-xl p-2.5 border border-[#2b2f3a]">
-                <p class="text-[11px] font-bold text-sky-300 mb-1.5">Maior Aporte Calórico</p>
-                <table class="w-full text-[10px] text-left border-collapse">
-                  <thead class="text-slate-300 border-b border-[#2b2f3a]">
-                    <tr>
-                      <th class="py-1 pr-2">Nome comercial</th>
-                      <th class="py-1 pr-2">Idade</th>
-                      <th class="py-1 pr-2">Kcal/100mL</th>
-                      <th class="py-1">Observações</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#252832] text-slate-300">
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Infatrini</td><td class="pr-2">0 a 36 meses</td><td class="pr-2">100</td><td>Fórmula infantil hipercalórica</td></tr>
-                    <tr><td class="py-1 pr-2 font-semibold text-white">Fortini Plus</td><td class="pr-2">3 a 10 anos</td><td class="pr-2">150</td><td>Suplemento infantil hipercalórico</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          `
+          title: '18. Protocolo Sepse — Escore de Phoenix (PSS)',
+          value: 'Phoenix Sepsis Score em Crianças',
+          sub: 'Sepse: Infecção suspeitada + PSS ≥ 2 pts · Choque Séptico: Sepse + ≥ 1 pt cardiovascular',
+          desc: 'Avalia Respiratório, Cardiovascular, Coagulação e Neurológico (PSS ≥ 2 = sepse).'
         }
       ];
 
       document.getElementById('formulasGrid').innerHTML = cards.map(c => `
-        <div class="bg-[#1e2128] rounded-2xl p-4 border border-[#2b2f3a] space-y-1.5 ${(c.title.startsWith('10.') || c.title.startsWith('11.') || c.title.startsWith('12.') || c.title.startsWith('13.') || c.title.startsWith('14.') || c.title.startsWith('15.') || c.title.startsWith('16.') || c.title.startsWith('17.')) ? 'md:col-span-2 lg:col-span-3' : ''}">
+        <div class="bg-[#1e2128] rounded-2xl p-4 border border-[#2b2f3a] space-y-1.5">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">${c.title}</h3>
           <p class="text-lg font-extrabold text-indigo-400">${c.value}</p>
           <p class="text-xs font-semibold text-emerald-400">${c.sub}</p>
@@ -1579,7 +1532,7 @@
     // EVENTOS E NAVEGAÇÃO
     // ======================
     function showView(viewId) {
-      ['viewCategories', 'viewMeds', 'viewGuide', 'viewFormulas'].forEach(id => {
+      ['viewCategories', 'viewPuericultura', 'viewMeds', 'viewGuide', 'viewFormulas'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== viewId);
       });
     }
@@ -1608,16 +1561,24 @@
       showView('viewCategories');
     });
     document.getElementById('btnBackToCategories').addEventListener('click', () => showView('viewCategories'));
+    document.getElementById('btnBackFromPuericultura').addEventListener('click', () => showView('viewCategories'));
     document.getElementById('btnOpenGuide').addEventListener('click', () => { renderGuide(); showView('viewGuide'); });
     document.getElementById('btnBackFromGuide').addEventListener('click', () => showView('viewCategories'));
     document.getElementById('btnOpenFormulas').addEventListener('click', () => { renderFormulas(); showView('viewFormulas'); });
     document.getElementById('btnBackFromFormulas').addEventListener('click', () => showView('viewCategories'));
+    document.getElementById('vaccineAgeFilter').addEventListener('change', renderVaccineChecklist);
+    document.getElementById('btnResetVaccines').addEventListener('click', () => {
+      checkedVaccines.clear();
+      saveCheckedVaccines();
+      renderVaccineChecklist();
+    });
 
     // Inicialização
     renderCategoryCards();
     renderTabs();
     updateAll();
     renderGuide();
+    renderVaccineChecklist();
   </script>
 </body>
 </html>
