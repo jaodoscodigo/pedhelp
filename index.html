@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pedhelp — Calculadora Pediátrica (RFOFOS 2026)</title>
+  <title>Helped — Calculadora Pediátrica (RFOFOS 2026)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%234f46e5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%F0%9F%91%B6%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,11 +42,11 @@
       <!-- Linha Superior: Logo + Busca Central + Ações -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <button id="btnLogoHome" class="flex items-center gap-2.5 text-left">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-extrabold text-white text-base shadow-lg shadow-indigo-500/20">
-            P
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-xl shadow-lg shadow-indigo-500/20" aria-hidden="true">
+            👶
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight text-white">Pedhelp</h1>
+            <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight text-white">Helped</h1>
             <p class="text-[10px] text-slate-400">RFOFOS 2026</p>
           </div>
         </button>
@@ -70,7 +71,7 @@
       </div>
 
       <!-- Barra de Dados do Paciente (Compacta) -->
-      <div class="bg-[#181b22] border border-[#262a34] rounded-xl p-2 grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
+      <div class="bg-[#181b22] border border-[#262a34] rounded-xl p-2 grid grid-cols-2 sm:grid-cols-5 gap-2 items-center">
         <div class="flex items-center gap-2 px-2">
           <label class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold whitespace-nowrap">Peso (kg)</label>
           <input id="inputWeight" type="number" step="0.1" min="0.5" max="150" value="10"
@@ -82,196 +83,253 @@
             class="w-full px-2.5 py-1 rounded-lg bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-indigo-500" />
         </div>
         <div class="flex items-center gap-2 px-2">
-          <label class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold whitespace-nowrap">Idade (a)</label>
-          <input id="inputAge" type="number" step="0.1" min="0" max="18" value="2"
-            class="w-full px-2.5 py-1 rounded-lg bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-indigo-500" />
+          <label for="inputAge" id="labelAge" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold whitespace-nowrap">Idade (a)</label>
+          <div class="flex items-center gap-1 w-full">
+            <input id="inputAge" type="number" step="0.1" min="0" max="18" value="2"
+              class="w-full min-w-0 px-2 py-1 rounded-lg bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-indigo-500" />
+            <select id="inputAgeUnit" aria-label="Unidade da idade"
+              class="px-1.5 py-1 rounded-lg bg-[#101216] border border-[#2d313c] text-slate-200 font-bold text-xs focus:outline-none focus:border-indigo-500">
+              <option value="years">anos</option>
+              <option value="months">meses</option>
+            </select>
+          </div>
         </div>
-        <div class="bg-[#101216] border border-[#262a34] rounded-lg px-3 py-1 flex items-center justify-between">
-          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">SC (Mosteller)</span>
-          <span id="displayBSA" class="text-sm font-extrabold text-indigo-400">0,46 m²</span>
+        <div class="flex items-center gap-2 px-2">
+          <label for="inputSex" class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold whitespace-nowrap">Sexo</label>
+          <select id="inputSex" aria-label="Sexo do paciente"
+            class="w-full px-2 py-1 rounded-lg bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-indigo-500">
+            <option value="M">Menino</option>
+            <option value="F">Menina</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between gap-2 px-2">
+          <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 w-fit">
+            Acompanhamento Preventivo
+          </span>
+          <span id="displayBSA" class="text-[11px] font-bold text-indigo-300 whitespace-nowrap">0,47 m²</span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Conteúdo Principal (Sem coluna esquerda) -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-
-    <!-- VIEW: Categorias (Tela Inicial igual à referência) -->
-    <section id="viewCategories" class="panel-dark rounded-3xl p-6 sm:p-10 shadow-2xl space-y-7">
-      <div class="text-center space-y-3">
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-          Categorias de Medicamentos
-        </h2>
-        <div class="w-16 h-1 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto"></div>
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- VIEW: Categorias -->
+    <section id="viewCategories" class="panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#262932] pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Categorias Clínicas</h2>
+          <p class="text-xs text-slate-400">Selecione uma especialidade ou abra a Puericultura para curvas, marcos e vacinas.</p>
+        </div>
       </div>
-
-      <!-- Grade de Categorias (4 colunas no desktop) -->
       <div id="categoryCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
     </section>
 
     <!-- VIEW: Puericultura -->
     <section id="viewPuericultura" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <button id="btnBackFromPuericultura" class="px-3 py-1.5 rounded-xl bg-[#22252e] hover:bg-[#2c303b] border border-[#323643] text-slate-200 text-xs sm:text-sm font-semibold transition">
             ← Categorias
           </button>
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/30 flex items-center justify-center text-lg">
-              🌱
-            </div>
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-white">Puericultura</h2>
-              <p class="text-xs text-slate-400">Rotina, aleitamento, profilaxias, marcos do desenvolvimento (Caderneta MS 7ª ed. 2024), consultas e vacinas</p>
-            </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">Puericultura</h2>
+            <p class="text-xs text-slate-400">Curvas, marcos do desenvolvimento, vacinas, suplementações e orientações.</p>
           </div>
         </div>
-        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 w-fit">
-          Acompanhamento Preventivo
-        </span>
       </div>
 
-      <div id="puericulturaPanel" class="bg-[#181b22] border border-[#2a2e38] rounded-2xl p-5 sm:p-6 space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
-          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
-            <p class="text-xs font-bold text-indigo-300">Aleitamento e Alimentação</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-              <li><span class="font-semibold text-white">0–6 meses:</span> Aleitamento materno exclusivo (livre demanda).</li>
-              <li><span class="font-semibold text-white">A partir de 6 meses:</span> Alimentação complementar (água filtrada, papa salgada e frutas).</li>
-              <li><span class="font-semibold text-white">&lt; 2 anos:</span> Evitar açúcar, ultraprocessados, mel e leite de vaca integral como bebida principal.</li>
-            </ul>
+      <!-- 3 Botões lado a lado no topo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="btnToggleGrowthCurves" type="button"
+          class="px-4 py-3 rounded-2xl bg-emerald-950/50 hover:bg-emerald-900/50 border border-emerald-500/40 text-emerald-200 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer">
+          <span>📈 Curvas de Crescimento</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30">Abrir</span>
+        </button>
+        <button id="btnToggleDevMilestones" type="button"
+          class="px-4 py-3 rounded-2xl bg-amber-950/50 hover:bg-amber-900/50 border border-amber-500/40 text-amber-200 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer">
+          <span>🧠 Marcos do Desenvolvimento</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/30">Abrir</span>
+        </button>
+        <button id="btnToggleVaccineChecklist" type="button"
+          class="px-4 py-3 rounded-2xl bg-sky-950/50 hover:bg-sky-900/50 border border-sky-500/40 text-sky-200 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer">
+          <span>💉 Checklist Vacinal</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/30">Abrir</span>
+        </button>
+      </div>
+
+      <!-- Suplementações -->
+      <div class="bg-[#14161c] rounded-2xl p-4 sm:p-5 border border-[#252933] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#222630] pb-2.5">
+          <h3 class="text-sm sm:text-base font-extrabold text-emerald-300">Suplementações</h3>
+          <span class="text-[11px] text-slate-400">Referência SBP / MS</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-white">Vitamina D</p>
+            <p class="text-slate-300">&lt;1a: 400 UI/dia · 1–18a: 600 UI/dia.</p>
+            <p class="text-[11px] text-slate-400">Fatores de risco: 1.200–1.800 UI/dia.</p>
           </div>
-          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
-            <p class="text-xs font-bold text-emerald-300">Profilaxias de Rotina</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-              <li><span class="font-semibold text-white">Vitamina K:</span> 1 mg IM ao nascimento (RN).</li>
-              <li><span class="font-semibold text-white">Vitamina D:</span> 400 UI/dia (&lt;1a) · 600 UI/dia (1–18a).</li>
-              <li><span class="font-semibold text-white">Ferro (SBP 2026):</span> Termo/AIG 6–24m: 10–12,5 mg/dia (2 ciclos de 3m) · RNPT/BPN: 2–4 mg/kg/dia (30d–12m) e 1 mg/kg/dia contínuo (12–24m).</li>
-            </ul>
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-white">Ferro Elementar</p>
+            <p class="text-slate-300">Profilaxia termo (6–24m): 10–12,5 mg/dia (2 ciclos de 3m).</p>
+            <p class="text-[11px] text-slate-400">Tratamento: 3–6 mg/kg/dia por 3–6m.</p>
           </div>
-          <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-1.5">
-            <p class="text-xs font-bold text-amber-300">Marcos do Desenvolvimento (MS 2024)</p>
-            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-              <li><span class="font-semibold text-white">0–6m:</span> Observa rosto, reage ao som, eleva cabeça, sorri, abre mãos, emite sons, busca ativa, rola.</li>
-              <li><span class="font-semibold text-white">6–18m:</span> Esconde-achou, transfere objetos, duplica sílabas, senta sem apoio, pinça, jargão, anda, torre de 2 cubos, 3 palavras.</li>
-              <li><span class="font-semibold text-white">18m–3,5a:</span> Tira roupa, torre de 3→6 cubos, chuta/arremessa bola, frases 2 palavras, pula ambos os pés, equilíbrio 1s.</li>
-              <li><span class="font-semibold text-white">3,5–5a:</span> Emparelha cores, copia círculo/cruz, fala clara, pula 1 pé, veste-se sem ajuda, 4 preposições, define 5 palavras, equilíbrio 5s.</li>
-              <li><span class="font-semibold text-white">5–6a:</span> Faz de conta, desenha pessoa (6 partes), analogia, marcha ponta-calcanhar, jogos de mesa, copia quadrado, define 7 palavras, equilíbrio 7s.</li>
-            </ul>
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-1">
+            <p class="font-bold text-white">RNPT / BPN</p>
+            <p class="text-slate-300">Polivitamínicos desde 7º dia + Ferro (30d–12m: 2–4 mg/kg/dia).</p>
+            <p class="text-[11px] text-slate-400">Ácido fólico (&lt;34 sem) e Zinco conforme IGC.</p>
           </div>
         </div>
+      </div>
 
-        <!-- Quadro Detalhado: Marcos do Desenvolvimento (Caderneta da Criança 7ª ed. 2024) -->
-        <div class="bg-[#14161c] rounded-xl p-3.5 border border-[#252933] space-y-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <p class="text-xs font-bold text-amber-300">Instrumento de Vigilância — Marcos do Desenvolvimento (Caderneta MS 7ª ed., p. 79–88)</p>
-            <span class="text-[10px] text-slate-400">Prematuros: avaliar por idade corrigida até 2a (ou 3a se IG &lt; 28 sem)</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left border-collapse min-w-[720px]">
-              <thead class="text-slate-300 border-b border-[#252933]">
-                <tr>
-                  <th class="py-1.5 pr-3">Faixa Etária</th>
-                  <th class="py-1.5 pr-3">Marcos Esperados (P / A / NV)</th>
-                  <th class="py-1.5">Conduta / Rastreio</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[#222630] text-slate-300">
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">0 a 6 meses</td>
-                  <td class="pr-3">Postura fletida e cabeça lateralizada · Observa um rosto · Reage ao som · Eleva a cabeça · Sorri quando estimulada · Abre as mãos · Emite sons · Movimenta os membros · Responde ativamente ao contato social · Segura objetos · Emite sons, ri alto · Levanta cabeça e apoia-se nos antebraços (bruços) · Busca ativa de objetos · Localiza o som · Leva objetos à boca · Muda de posição (rola).</td>
-                  <td>0–1m: ausência de 1 marco já classifica como provável atraso. 1m–6m: ausência na faixa anterior = provável atraso.</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">6m a 1 ano e meio</td>
-                  <td class="pr-3">Brinca de esconde-achou · Transfere objetos de uma mão para outra · Duplica sílabas ("papá", "dadá", "mamã") · Senta-se sem apoio · Imita gestos · Faz pinça · Produz "jargão" · Anda com apoio · Mostra o que quer · Coloca blocos na caneca · Diz 1 palavra · Anda sem apoio · Usa colher ou garfo · Constrói torre de 2 cubos · Fala 3 palavras · Anda para trás.</td>
-                  <td>Iniciar rastreio M-CHAT-R/F a partir dos 16 meses.</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">1 ano e meio a 3,5 anos</td>
-                  <td class="pr-3">Tira roupa · Constrói torre de 3 cubos · Aponta 2 figuras · Chuta bola · Veste-se com supervisão · Constrói torre de 6 cubos · Frases com 2 palavras · Pula com ambos os pés · Brinca com outras crianças · Imita desenho de linha (≥ 5 cm) · Reconhece 2 ações · Arremessa bola · Veste camiseta · Move polegar com mão fechada · Compreende 2 adjetivos · Equilibra-se em cada pé por 1 segundo.</td>
-                  <td>M-CHAT-R/F (16–30m): 0–2 baixo risco; 3–7 risco médio (entrevista de seguimento); 8–20 risco elevado (encaminhar).</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">3,5 a 5 anos</td>
-                  <td class="pr-3">Emparelha cores · Copia círculos · Fala clara e compreensível · Pula em um pé só · Veste-se sem ajuda · Copia cruz · Compreende 4 preposições · Equilibra-se em cada pé por 3 segundos · Escova dentes sem ajuda · Aponta linha mais comprida · Define 5 palavras · Equilibra-se em um pé por 5 segundos.</td>
-                  <td>Aferição de PA obrigatória a partir dos 3 anos.</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">5 a 6 anos</td>
-                  <td class="pr-3">Brinca de fazer de conta com outras crianças · Desenha pessoa com 6 partes · Faz analogia · Marcha ponta-calcanhar · Aceita e segue regras nos jogos de mesa · Copia quadrado · Define 7 palavras · Equilibra-se em cada pé por 7 segundos.</td>
-                  <td>Rever marcos ausentes e acionar equipe multiprofissional/rede especializada.</td>
-                </tr>
-                <tr>
-                  <td class="py-1.5 pr-3 font-semibold text-white whitespace-nowrap">6 a 10 anos</td>
-                  <td class="pr-3">Avaliar aprendizado escolar, socialização com pares, adequação da fala e comportamento; acompanhar noções de identidade, lógica e autonomia.</td>
-                  <td>Alerta: marcos presentes + ≥ 1 fator de risco (retorno em 30 dias).</td>
-                </tr>
-              </tbody>
-            </table>
+      <!-- Aleitamento e Periodicidade -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#14161c] rounded-2xl p-4 border border-[#252933] space-y-2 text-xs">
+          <h3 class="text-sm font-extrabold text-indigo-300">Aleitamento e Alimentação</h3>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>Aleitamento materno exclusivo até 6 meses (livre demanda).</li>
+            <li>Introdução alimentar aos 6 meses com alimentos in natura e água filtrada.</li>
+            <li>Evitar açúcar, ultraprocessados e mel antes de 1 ano; leite de vaca integral apenas após 1 ano.</li>
+          </ul>
+        </div>
+        <div class="bg-[#14161c] rounded-2xl p-4 border border-[#252933] space-y-2 text-xs">
+          <h3 class="text-sm font-extrabold text-amber-300">Periodicidade de Consultas</h3>
+          <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+            <li>1º mês: 7–15 dias de vida e mensal até 6 meses.</li>
+            <li>6–24 meses: trimestral (6, 9, 12, 15, 18 e 24 meses).</li>
+            <li>≥ 2 anos: semestral ou anual conforme risco clínico.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: Curvas de Crescimento -->
+    <section id="viewGrowthCurves" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBackFromGrowthToPuericultura" class="px-3 py-1.5 rounded-xl bg-[#22252e] hover:bg-[#2c303b] border border-[#323643] text-slate-200 text-xs sm:text-sm font-semibold transition">
+            ← Puericultura
+          </button>
+          <button id="btnBackFromGrowthToCategories" class="px-3 py-1.5 rounded-xl bg-[#1a1d24] hover:bg-[#252932] border border-[#2c303c] text-slate-400 text-xs sm:text-sm font-semibold transition">
+            Categorias
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-emerald-300">📈 Curvas de Crescimento (OMS / Caderneta MS)</h2>
+            <p id="growthSubtitleMeta" class="text-xs text-slate-400"></p>
           </div>
         </div>
+        <div class="flex items-center gap-2">
+          <label for="inputHeadCirc" class="text-xs text-slate-300 font-semibold whitespace-nowrap">PC (cm)</label>
+          <input id="inputHeadCirc" type="number" step="0.1" min="25" max="65" value="48"
+            class="w-24 px-2.5 py-1.5 rounded-xl bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
 
-        <div class="overflow-x-auto bg-[#14161c] rounded-xl p-3 border border-[#252933]">
-          <p class="text-xs font-bold text-sky-300 mb-2">Periodicidade Sugerida de Consultas</p>
-          <table class="w-full text-xs text-left border-collapse">
-            <thead class="text-slate-300 border-b border-[#252933]">
+      <div id="growthQuickSummary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <div class="bg-[#14161c] rounded-2xl border border-[#252933] overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-[#1e2128] text-slate-300 uppercase text-[10px] tracking-wider">
               <tr>
-                <th class="py-1.5 pr-3">Faixa Etária</th>
-                <th class="py-1.5 pr-3">Frequência</th>
-                <th class="py-1.5">Foco Principal na Consulta</th>
+                <th class="px-3 py-2.5 font-bold">Índice</th>
+                <th class="px-3 py-2.5 font-bold">Faixa Etária</th>
+                <th class="px-3 py-2.5 font-bold">Pontos de Corte (Z / Percentil)</th>
+                <th class="px-3 py-2.5 font-bold">Interpretação Clínica</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#222630] text-slate-300">
-              <tr><td class="py-1.5 pr-3 font-semibold text-white">RN (1ª semana)</td><td class="pr-3">Até 5–7 dias de vida</td><td>Teste do pezinho/olhinho/orelhinha, pega/amamentação, icterícia e peso.</td></tr>
-              <tr><td class="py-1.5 pr-3 font-semibold text-white">1 a 6 meses</td><td class="pr-3">Mensal</td><td>Curvas antropométricas, vacinação, sono seguro e vínculo familiar.</td></tr>
-              <tr><td class="py-1.5 pr-3 font-semibold text-white">7 a 24 meses</td><td class="pr-3">Trimestral (ou bimestral até 12m)</td><td>Introdução alimentar, dentição, linguagem, marcha e suplementações.</td></tr>
-              <tr><td class="py-1.5 pr-3 font-semibold text-white">&gt; 2 anos</td><td class="pr-3">Semestral / Anual</td><td>Acuidade visual/auditiva, hábitos alimentares, telas e saúde escolar.</td></tr>
+            <tbody class="divide-y divide-[#252832] text-slate-300">
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-white">Peso / Idade (P/I)</td>
+                <td class="px-3 py-2.5">0 a 10 anos</td>
+                <td class="px-3 py-2.5">&lt; -3 Z · -3 a -2 Z (&lt; p3) · -2 a +2 Z · &gt; +2 Z</td>
+                <td class="px-3 py-2.5">Muito baixo peso · Baixo peso · Adequado · (não avalia excesso de peso)</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-white">Estatura / Idade (E/I)</td>
+                <td class="px-3 py-2.5">0 a 19 anos</td>
+                <td class="px-3 py-2.5">&lt; -3 Z · -3 a -2 Z (&lt; p3) · ≥ -2 Z</td>
+                <td class="px-3 py-2.5">Muito baixa estatura · Baixa estatura · Estatura adequada</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-white">IMC / Idade (IMC/I)</td>
+                <td class="px-3 py-2.5">0 a 5 anos</td>
+                <td class="px-3 py-2.5">&lt; -3 Z · -3 a -2 Z · -2 a +1 Z · +1 a +2 Z · +2 a +3 Z · &gt; +3 Z</td>
+                <td class="px-3 py-2.5">Magreza acentuada · Magreza · Eutrofia · Risco sobrepeso · Sobrepeso · Obesidade</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-white">IMC / Idade (IMC/I)</td>
+                <td class="px-3 py-2.5">5 a 19 anos</td>
+                <td class="px-3 py-2.5">&lt; -3 Z · -3 a -2 Z · -2 a +1 Z · +1 a +2 Z · &gt; +2 Z</td>
+                <td class="px-3 py-2.5">Magreza acentuada · Magreza · Eutrofia · Sobrepeso · Obesidade (≥ +3 Z: obesidade grave)</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 font-bold text-white">Perímetro Cefálico (PC/I)</td>
+                <td class="px-3 py-2.5">0 a 5 anos</td>
+                <td class="px-3 py-2.5">&lt; -2 Z · -2 a +2 Z · &gt; +2 Z</td>
+                <td class="px-3 py-2.5">Microcefalia (investigar) · Adequado · Macrocefalia (investigar)</td>
+              </tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
 
-        <!-- Checklist Interativo: Calendário Nacional de Vacinação 2026 -->
-        <div id="vaccineChecklistPanel" class="bg-[#14161c] rounded-xl p-4 border border-[#252933] space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#252933] pb-2.5">
-            <div>
-              <h4 class="text-sm font-extrabold text-sky-300">Checklist Vacinal — Calendário Nacional 2026 (0 a 9 anos)</h4>
-              <p id="vaccineProgressText" class="text-[11px] text-slate-400">0 de 0 doses marcadas (0%)</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="vaccineAgeFilter" class="px-2.5 py-1.5 rounded-lg bg-[#1c2029] border border-[#2f3440] text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
-                <option value="all">Todas as idades</option>
-                <option value="Ao nascer">Ao nascer</option>
-                <option value="2 meses">2 meses</option>
-                <option value="3 meses">3 meses</option>
-                <option value="4 meses">4 meses</option>
-                <option value="5 meses">5 meses</option>
-                <option value="6 meses">6 meses</option>
-                <option value="6 a 8 meses">6 a 8 meses</option>
-                <option value="7 meses">7 meses</option>
-                <option value="9 meses">9 meses</option>
-                <option value="12 meses">12 meses</option>
-                <option value="15 meses">15 meses</option>
-                <option value="4 anos">4 anos</option>
-                <option value="5 anos">5 anos</option>
-                <option value="9 anos">9 anos</option>
-              </select>
-              <button id="btnResetVaccines" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#22252e] hover:bg-[#2d323e] border border-[#323643] text-xs font-semibold text-slate-200 transition">
-                Limpar marcações
-              </button>
-            </div>
+    <!-- VIEW: Marcos do Desenvolvimento -->
+    <section id="viewDevMilestones" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBackFromDevToPuericultura" class="px-3 py-1.5 rounded-xl bg-[#22252e] hover:bg-[#2c303b] border border-[#323643] text-slate-200 text-xs sm:text-sm font-semibold transition">
+            ← Puericultura
+          </button>
+          <button id="btnBackFromDevToCategories" class="px-3 py-1.5 rounded-xl bg-[#1a1d24] hover:bg-[#252932] border border-[#2c303c] text-slate-400 text-xs sm:text-sm font-semibold transition">
+            Categorias
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-amber-300">🧠 Marcos do Desenvolvimento (Caderneta MS 7ª ed. 2024)</h2>
+            <p id="devProgressText" class="text-xs text-slate-400">0 de 0 marcos marcados (0%)</p>
           </div>
+        </div>
+        <button id="btnResetDevMilestones" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#22252e] hover:bg-[#2d323e] border border-[#323643] text-xs font-semibold text-slate-200 transition">
+          Limpar marcações
+        </button>
+      </div>
 
-          <div class="w-full h-2 rounded-full bg-[#1e222b] overflow-hidden">
-            <div id="vaccineProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+      <div id="devMilestonesPanel" class="bg-[#14161c] rounded-xl p-4 border border-[#252933] space-y-3">
+        <div id="devMilestonesGroups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <p class="text-[11px] text-slate-400 bg-[#101216] border border-[#222630] rounded-lg p-2.5">
+          <strong class="text-slate-200">Caderneta MS 7ª ed. 2024:</strong> Prematuros: avaliar por idade corrigida até 2a (ou 3a se IG &lt; 28 sem). 0–1m: ausência de 1 marco já indica provável atraso. M-CHAT-R/F a partir de 16m; PA obrigatória ≥ 3a.
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW: Checklist Vacinal -->
+    <section id="viewVaccineChecklist" class="hidden panel-dark rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262932] pb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnBackFromVaccinesToPuericultura" class="px-3 py-1.5 rounded-xl bg-[#22252e] hover:bg-[#2c303b] border border-[#323643] text-slate-200 text-xs sm:text-sm font-semibold transition">
+            ← Puericultura
+          </button>
+          <button id="btnBackFromVaccinesToCategories" class="px-3 py-1.5 rounded-xl bg-[#1a1d24] hover:bg-[#252932] border border-[#2c303c] text-slate-400 text-xs sm:text-sm font-semibold transition">
+            Categorias
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-sky-300">💉 Checklist Vacinal — Calendário Nacional 2026 (0 a 9 anos)</h2>
+            <p id="vaccineProgressText" class="text-xs text-slate-400">0 de 0 doses marcadas (0%)</p>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnResetVaccines" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#22252e] hover:bg-[#2d323e] border border-[#323643] text-xs font-semibold text-slate-200 transition">
+            Limpar marcações
+          </button>
+        </div>
+      </div>
 
-          <div id="vaccineChecklistGroups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="vaccineChecklistPanel" class="bg-[#14161c] rounded-xl p-4 border border-[#252933] space-y-3">
+        <div id="vaccineChecklistGroups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-          <div class="text-[11px] text-slate-400 bg-[#101216] border border-[#222630] rounded-lg p-2.5 space-y-1">
-            <p><strong class="text-slate-200">Notas do MS 2026:</strong> (1) Rotavírus: 1ª dose 1m15d–11m29d; 2ª dose 3m15d–23m29d (intervalo 60d). (2) Influenza: 6m–5a11m29d anual (1º ano: 2 doses com 30d). (3) COVID-19: atraso até 4a11m29d (4 sem entre 1ª–2ª; 8 sem entre 2ª–3ª). (4) Febre amarela: 6–8m apenas em risco/área confirmada (≥10d antes de viagem). (5) Varicela: tetraviral se indisponível. (7) HPV4: atraso até 14a11m29d.</p>
-          </div>
+        <div class="text-[11px] text-slate-400 bg-[#101216] border border-[#222630] rounded-lg p-2.5 space-y-1">
+          <p><strong class="text-slate-200">Notas do MS 2026:</strong> (1) Rotavírus: 1ª dose 1m15d–11m29d; 2ª dose 3m15d–23m29d (intervalo 60d). (2) Influenza: 6m–5a11m29d anual (1º ano: 2 doses com 30d). (3) COVID-19: atraso até 4a11m29d (4 sem entre 1ª–2ª; 8 sem entre 2ª–3ª). (4) Febre amarela: 6–8m apenas em risco/área confirmada (≥10d antes de viagem). (5) Varicela: tetraviral se indisponível. (7) HPV4: atraso até 14a11m29d.</p>
         </div>
       </div>
     </section>
@@ -356,7 +414,7 @@
   </main>
 
   <footer class="border-t border-[#23262f] py-4 px-4 text-center text-xs text-slate-500">
-    Pedhelp · Uso exclusivo para profissionais de saúde · Confira sempre as doses e protocolos institucionais.
+    Helped · Uso exclusivo para profissionais de saúde · Confira sempre as doses e protocolos institucionais.
   </footer>
 
   <script>
@@ -1149,23 +1207,117 @@
       } catch (_) {}
     }
 
+    // ======================
+    // MARCOS DO DESENVOLVIMENTO (CHECKLIST SIMPLIFICADO)
+    // ======================
+    const DEV_MILESTONES_2024 = [
+      { id: 'dev-0-6-1', age: '0 a 6 meses', label: 'Postura fletida e cabeça lateralizada' },
+      { id: 'dev-0-6-2', age: '0 a 6 meses', label: 'Observa um rosto e reage ao som' },
+      { id: 'dev-0-6-3', age: '0 a 6 meses', label: 'Eleva a cabeça e sorri quando estimulada' },
+      { id: 'dev-0-6-4', age: '0 a 6 meses', label: 'Abre as mãos, segura objetos e emite sons' },
+      { id: 'dev-0-6-5', age: '0 a 6 meses', label: 'Apoia-se nos antebraços (bruços) e rola' },
+
+      { id: 'dev-6-18-1', age: '6m a 1 ano e meio', label: 'Brinca de esconde-achou e transfere objetos' },
+      { id: 'dev-6-18-2', age: '6m a 1 ano e meio', label: 'Duplica sílabas ("papá", "mamã") e faz pinça' },
+      { id: 'dev-6-18-3', age: '6m a 1 ano e meio', label: 'Senta-se sem apoio e anda com apoio' },
+      { id: 'dev-6-18-4', age: '6m a 1 ano e meio', label: 'Diz 1 palavra, aponta o que quer e anda sem apoio' },
+      { id: 'dev-6-18-5', age: '6m a 1 ano e meio', label: 'Torre de 2 cubos, fala 3 palavras e anda para trás' },
+
+      { id: 'dev-18-42-1', age: '1 ano e meio a 3,5 anos', label: 'Tira roupa, chuta bola e torre de 3 a 6 cubos' },
+      { id: 'dev-18-42-2', age: '1 ano e meio a 3,5 anos', label: 'Aponta 2 figuras e fala frases com 2 palavras' },
+      { id: 'dev-18-42-3', age: '1 ano e meio a 3,5 anos', label: 'Pula com ambos os pés e brinca com outras crianças' },
+      { id: 'dev-18-42-4', age: '1 ano e meio a 3,5 anos', label: 'Imita linha (≥ 5 cm) e equilibra-se em cada pé (1s)' },
+
+      { id: 'dev-42-60-1', age: '3,5 a 5 anos', label: 'Emparelha cores, copia círculo e cruz' },
+      { id: 'dev-42-60-2', age: '3,5 a 5 anos', label: 'Fala clara, pula em 1 pé e veste-se sem ajuda' },
+      { id: 'dev-42-60-3', age: '3,5 a 5 anos', label: 'Escova dentes sem ajuda e define 5 palavras' },
+
+      { id: 'dev-60-72-1', age: '5 a 6 anos', label: 'Faz de conta com pares e desenha pessoa (6 partes)' },
+      { id: 'dev-60-72-2', age: '5 a 6 anos', label: 'Marcha ponta-calcanhar, copia quadrado e segue regras' },
+
+      { id: 'dev-72-120-1', age: '6 a 10 anos', label: 'Aprendizado escolar, socialização e fala adequados' },
+      { id: 'dev-72-120-2', age: '6 a 10 anos', label: 'Noções de identidade, lógica e autonomia' }
+    ];
+
+    const DEV_STORAGE_KEY = 'pedhelp_dev_milestones_2024_checked';
+    let checkedDevMilestones = new Set();
+    try {
+      const savedDev = JSON.parse(localStorage.getItem(DEV_STORAGE_KEY) || '[]');
+      if (Array.isArray(savedDev)) checkedDevMilestones = new Set(savedDev);
+    } catch (_) {
+      checkedDevMilestones = new Set();
+    }
+
+    function saveCheckedDevMilestones() {
+      try {
+        localStorage.setItem(DEV_STORAGE_KEY, JSON.stringify(Array.from(checkedDevMilestones)));
+      } catch (_) {}
+    }
+
+    function renderDevMilestonesChecklist() {
+      const container = document.getElementById('devMilestonesGroups');
+      if (!container) return;
+
+      const total = DEV_MILESTONES_2024.length;
+      const done = DEV_MILESTONES_2024.filter(m => checkedDevMilestones.has(m.id)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      const progressText = document.getElementById('devProgressText');
+      if (progressText) progressText.textContent = `${done} de ${total} marcos marcados (${pct}%)`;
+
+      const grouped = DEV_MILESTONES_2024.reduce((acc, item) => {
+        if (!acc[item.age]) acc[item.age] = [];
+        acc[item.age].push(item);
+        return acc;
+      }, {});
+
+      container.innerHTML = Object.entries(grouped).map(([age, items]) => {
+        const ageDone = items.filter(i => checkedDevMilestones.has(i.id)).length;
+        return `
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2 border-b border-[#252933] pb-1.5">
+              <span class="text-xs font-extrabold text-amber-200">${age}</span>
+              <span class="text-[11px] font-semibold text-amber-300 shrink-0">${ageDone}/${items.length}</span>
+            </div>
+            <div class="space-y-1.5">
+              ${items.map(m => {
+                const checked = checkedDevMilestones.has(m.id);
+                return `
+                  <label class="flex items-center gap-2.5 p-2 rounded-lg bg-[#13151b] hover:bg-[#1b1f27] border border-[#222630] cursor-pointer transition">
+                    <input type="checkbox" data-dev-id="${m.id}" ${checked ? 'checked' : ''}
+                      class="h-4 w-4 rounded accent-amber-500 cursor-pointer shrink-0" />
+                    <span class="text-xs font-medium leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${m.label}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[type="checkbox"][data-dev-id]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.devId;
+          if (cb.checked) checkedDevMilestones.add(id);
+          else checkedDevMilestones.delete(id);
+          saveCheckedDevMilestones();
+          renderDevMilestonesChecklist();
+        });
+      });
+    }
+
     function renderVaccineChecklist() {
       const container = document.getElementById('vaccineChecklistGroups');
-      const filterAge = document.getElementById('vaccineAgeFilter')?.value || 'all';
       if (!container) return;
 
       const total = VACCINE_SCHEDULE_2026.length;
       const done = VACCINE_SCHEDULE_2026.filter(v => checkedVaccines.has(v.id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
 
-      document.getElementById('vaccineProgressText').textContent = `${done} de ${total} doses marcadas (${pct}%)`;
-      document.getElementById('vaccineProgressBar').style.width = `${pct}%`;
+      const progressText = document.getElementById('vaccineProgressText');
+      if (progressText) progressText.textContent = `${done} de ${total} doses marcadas (${pct}%)`;
 
-      const filtered = filterAge === 'all'
-        ? VACCINE_SCHEDULE_2026
-        : VACCINE_SCHEDULE_2026.filter(v => v.age === filterAge);
-
-      const grouped = filtered.reduce((acc, item) => {
+      const grouped = VACCINE_SCHEDULE_2026.reduce((acc, item) => {
         if (!acc[item.age]) acc[item.age] = [];
         acc[item.age].push(item);
         return acc;
@@ -1174,24 +1326,24 @@
       container.innerHTML = Object.entries(grouped).map(([age, items]) => {
         const ageDone = items.filter(i => checkedVaccines.has(i.id)).length;
         return `
-          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between border-b border-[#252933] pb-1.5">
-              <span class="text-xs font-extrabold text-white">${age}</span>
-              <span class="text-[11px] font-semibold text-emerald-300">${ageDone}/${items.length}</span>
+          <div class="bg-[#181b22] border border-[#282d38] rounded-xl p-3.5 space-y-2.5 self-start">
+            <div class="flex items-center justify-between gap-2 border-b border-[#252933] pb-2">
+              <span class="text-xs font-extrabold text-sky-200">${age}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">${ageDone}/${items.length}</span>
             </div>
-            <div class="space-y-1.5">
+            <div class="space-y-2">
               ${items.map(v => {
                 const checked = checkedVaccines.has(v.id);
                 return `
-                  <label class="flex items-start gap-2.5 p-2 rounded-lg bg-[#13151b] hover:bg-[#1b1f27] border border-[#222630] cursor-pointer transition">
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#13151b] hover:bg-[#1b1f27] border border-[#222630] cursor-pointer transition">
                     <input type="checkbox" data-vac-id="${v.id}" ${checked ? 'checked' : ''}
-                      class="mt-0.5 h-4 w-4 rounded accent-emerald-500 cursor-pointer" />
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center justify-between gap-1">
-                        <span class="text-xs font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${v.vaccine}</span>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${v.dose}</span>
+                      class="mt-0.5 h-4 w-4 rounded accent-emerald-500 cursor-pointer shrink-0" />
+                    <div class="min-w-0 flex-1 space-y-1">
+                      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                        <span class="text-xs font-bold leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-100'}">${v.vaccine}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 w-fit shrink-0">${v.dose}</span>
                       </div>
-                      <p class="text-[11px] text-slate-400 leading-snug mt-0.5">${v.diseases}</p>
+                      <p class="text-[11px] text-slate-400 leading-snug">${v.diseases}</p>
                     </div>
                   </label>
                 `;
@@ -1219,14 +1371,527 @@
       weight: 10,
       height: 75,
       age: 2,
+      ageInputValue: 2,
+      ageUnit: 'years',
+      sex: 'M',
       activeClass: 'all',
       search: ''
     };
 
-    const fmt = (n, d = 1) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: d });
+    function fmt(num, decimals = 1) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return '0';
+      return n.toLocaleString('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
 
-    function calcBSA(w, h) {
-      return Math.sqrt((h * w) / 3600);
+    function calcBSA(weightKg, heightCm) {
+      const w = Math.max(0.5, Number(weightKg) || 0);
+      const h = Math.max(30, Number(heightCm) || 0);
+      return Math.sqrt((w * h) / 3600);
+    }
+
+    const GROWTH_ANCHORS_YEARS = [0, 1, 2, 3, 4, 5, 7, 10, 13, 16, 19];
+
+    const GROWTH_REF_M = {
+      weight: [3.3, 9.6, 12.2, 14.3, 16.3, 18.3, 22.9, 31.2, 45.3, 60.8, 68.0],
+      height: [49.9, 75.7, 87.8, 96.1, 103.3, 110.0, 121.7, 137.0, 154.5, 175.2, 179.8],
+      bmi:    [13.4, 16.8, 16.0, 15.6, 15.3, 15.2, 15.8, 17.1, 19.2, 21.4, 22.6]
+    };
+
+    const GROWTH_REF_F = {
+      weight: [3.2, 8.9, 11.5, 13.9, 16.1, 18.2, 22.9, 32.2, 46.8, 54.5, 56.7],
+      height: [49.1, 74.0, 86.4, 95.1, 102.7, 109.4, 121.1, 138.6, 156.1, 162.8, 164.1],
+      bmi:    [13.3, 16.4, 15.7, 15.4, 15.3, 15.2, 15.7, 17.3, 19.6, 21.2, 21.9]
+    };
+
+    function normalCdf(z) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return z >= 0 ? 1 - p : p;
+    }
+
+    function zToPercentile(z) {
+      if (!Number.isFinite(z)) return '—';
+      const pct = Math.max(0.1, Math.min(99.9, normalCdf(z) * 100));
+      if (pct < 1) return '< p1';
+      if (pct > 99) return '> p99';
+      return `p${Math.round(pct)}`;
+    }
+
+    // Pontos de referência OMS Peso/Idade (0-5 anos) em Z-score (-3, -2, 0, +2, +3)
+    const OMS_WEIGHT_0_5 = {
+      M: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [2.1, 5.7, 6.9, 7.7, 8.6, 10.0, 11.2, 12.4],
+        zNeg2: [2.5, 6.4, 7.8, 8.8, 9.7, 11.3, 12.7, 14.1],
+        z0:    [3.3, 7.9, 9.6, 10.9, 12.2, 14.3, 16.3, 18.3],
+        zPos2: [4.4, 9.8, 11.9, 13.7, 15.3, 18.3, 21.2, 24.2],
+        zPos3: [5.0, 10.9, 13.3, 15.3, 17.1, 20.7, 24.3, 27.9]
+      },
+      F: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [2.0, 5.1, 6.3, 7.1, 8.1, 9.6, 10.9, 12.1],
+        zNeg2: [2.4, 5.8, 7.0, 8.1, 9.0, 10.8, 12.3, 13.7],
+        z0:    [3.2, 7.3, 8.9, 10.2, 11.5, 13.9, 16.1, 18.2],
+        zPos2: [4.2, 9.2, 11.3, 13.1, 14.8, 18.1, 21.5, 24.9],
+        zPos3: [4.8, 10.4, 12.9, 14.9, 17.0, 21.0, 25.2, 29.5]
+      }
+    };
+
+    // Pontos de referência OMS Peso/Idade (5-10 anos) em Z-score (-3, -2, -1, 0, +1, +2, +3)
+    const OMS_WEIGHT_5_10 = {
+      M: {
+        ages: [5, 6, 7, 8, 9, 10],
+        zNeg3: [12.9, 14.1, 15.5, 17.0, 18.6, 20.5],
+        zNeg2: [14.4, 15.9, 17.6, 19.4, 21.4, 23.6],
+        zNeg1: [16.2, 18.0, 20.0, 22.2, 24.5, 27.1],
+        z0:    [18.3, 20.5, 22.9, 25.4, 28.1, 31.2],
+        zPos1: [20.9, 23.5, 26.3, 29.4, 32.8, 36.6],
+        zPos2: [24.2, 27.4, 30.9, 34.8, 39.3, 44.5],
+        zPos3: [28.0, 32.1, 36.8, 42.1, 48.3, 55.6]
+      },
+      F: {
+        ages: [5, 6, 7, 8, 9, 10],
+        zNeg3: [12.4, 13.7, 15.1, 16.7, 18.4, 20.4],
+        zNeg2: [14.0, 15.6, 17.3, 19.2, 21.3, 23.7],
+        zNeg1: [15.9, 17.8, 19.8, 22.1, 24.7, 27.6],
+        z0:    [18.2, 20.4, 22.9, 25.6, 28.7, 32.2],
+        zPos1: [21.1, 23.9, 26.9, 30.3, 34.1, 38.5],
+        zPos2: [24.9, 28.4, 32.3, 36.7, 41.7, 47.5],
+        zPos3: [29.6, 34.3, 39.7, 45.8, 52.8, 60.8]
+      }
+    };
+
+    // Pontos de referência OMS Altura/Idade (0-5 anos) em Z-score (-3, -2, 0, +2, +3)
+    const OMS_HEIGHT_0_5 = {
+      M: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [44.2, 61.2, 68.6, 74.2, 78.7, 85.0, 90.7, 96.1],
+        zNeg2: [46.1, 63.3, 71.0, 76.9, 81.7, 88.7, 94.9, 100.7],
+        z0:    [49.9, 67.6, 75.7, 82.3, 87.8, 96.1, 103.3, 110.0],
+        zPos2: [53.7, 71.9, 80.5, 87.7, 93.9, 103.5, 111.7, 119.2],
+        zPos3: [55.6, 74.0, 82.9, 90.5, 97.0, 107.2, 115.9, 123.9]
+      },
+      F: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [43.6, 59.6, 66.8, 72.3, 76.7, 83.6, 89.8, 95.2],
+        zNeg2: [45.4, 61.5, 68.9, 74.9, 79.7, 87.4, 94.1, 99.9],
+        z0:    [49.1, 65.7, 74.0, 80.7, 86.4, 95.1, 102.7, 109.4],
+        zPos2: [52.9, 70.0, 79.2, 86.5, 93.1, 102.7, 111.3, 118.9],
+        zPos3: [54.7, 72.1, 81.7, 89.4, 96.4, 106.5, 115.5, 123.7]
+      }
+    };
+
+    // Pontos de referência OMS Altura/Idade (5-19 anos) em Z-score (-3, -2, -1, 0, +1, +2, +3)
+    const OMS_HEIGHT_5_19 = {
+      M: {
+        ages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+        zNeg3: [96.1, 101.6, 106.8, 111.7, 116.2, 120.5, 124.7, 129.1, 134.3, 140.4, 146.1, 150.4, 153.2, 154.7, 155.5],
+        zNeg2: [100.7, 106.4, 111.7, 116.8, 121.4, 125.9, 130.4, 135.2, 141.0, 147.8, 154.1, 158.7, 161.5, 162.9, 163.6],
+        zNeg1: [105.3, 111.2, 116.7, 121.9, 126.7, 131.4, 136.2, 141.4, 147.8, 155.2, 162.0, 166.9, 169.8, 171.1, 171.7],
+        z0:    [110.0, 116.0, 121.7, 127.0, 132.0, 137.0, 142.0, 147.6, 154.5, 162.6, 170.0, 175.2, 178.1, 179.3, 179.8],
+        zPos1: [114.6, 120.8, 126.6, 132.2, 137.3, 142.5, 147.8, 153.8, 161.3, 170.0, 177.9, 183.4, 186.4, 187.5, 188.0],
+        zPos2: [119.2, 125.6, 131.6, 137.3, 142.6, 148.0, 153.6, 160.0, 168.0, 177.4, 185.9, 191.6, 194.7, 195.7, 196.1],
+        zPos3: [123.9, 130.4, 136.6, 142.4, 147.9, 153.5, 159.4, 166.2, 174.8, 184.8, 193.8, 199.8, 203.0, 203.9, 204.3]
+      },
+      F: {
+        ages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+        zNeg3: [95.2, 100.6, 105.7, 110.6, 115.4, 120.5, 126.1, 131.5, 135.7, 138.8, 140.9, 142.1, 142.8, 143.2, 143.4],
+        zNeg2: [99.9, 105.5, 110.8, 116.0, 121.1, 126.6, 132.5, 138.1, 142.5, 145.6, 147.7, 149.0, 149.7, 150.1, 150.3],
+        zNeg1: [104.7, 110.5, 116.0, 121.3, 126.7, 132.6, 138.9, 144.8, 149.3, 152.5, 154.6, 155.9, 156.6, 157.0, 157.2],
+        z0:    [109.4, 115.4, 121.1, 126.7, 132.4, 138.6, 145.3, 151.4, 156.1, 159.4, 161.5, 162.8, 163.5, 163.9, 164.1],
+        zPos1: [114.2, 120.3, 126.2, 132.1, 138.1, 144.6, 151.7, 158.1, 162.9, 166.2, 168.4, 169.7, 170.4, 170.8, 171.0],
+        zPos2: [118.9, 125.2, 131.4, 137.4, 143.8, 150.6, 158.1, 164.7, 169.7, 173.1, 175.3, 176.6, 177.3, 177.7, 177.9],
+        zPos3: [123.7, 130.1, 136.5, 142.8, 149.5, 156.6, 164.5, 171.4, 176.5, 180.0, 182.2, 183.5, 184.2, 184.6, 184.8]
+      }
+    };
+
+    // Pontos de referência OMS IMC/Idade (0-5 anos) em Z-score (-3, -2, -1, 0, +1, +2, +3)
+    const OMS_BMI_0_5 = {
+      M: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [9.7, 13.6, 13.5, 13.1, 12.8, 12.4, 12.1, 11.9],
+        zNeg2: [10.8, 14.7, 14.5, 14.0, 13.8, 13.4, 13.1, 12.9],
+        zNeg1: [12.0, 16.0, 15.6, 15.0, 14.8, 14.4, 14.1, 13.9],
+        z0:    [13.4, 17.3, 16.8, 16.2, 16.0, 15.6, 15.3, 15.2],
+        zPos1: [14.7, 18.8, 18.2, 17.6, 17.3, 16.9, 16.6, 16.6],
+        zPos2: [16.1, 20.5, 19.7, 19.1, 18.9, 18.4, 18.2, 18.3],
+        zPos3: [17.6, 22.3, 21.4, 20.8, 20.6, 20.1, 19.9, 20.2]
+      },
+      F: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [9.6, 13.0, 12.8, 12.5, 12.3, 12.0, 11.8, 11.6],
+        zNeg2: [10.7, 14.1, 13.9, 13.6, 13.3, 13.0, 12.8, 12.6],
+        zNeg1: [11.9, 15.4, 15.1, 14.7, 14.4, 14.1, 13.9, 13.8],
+        z0:    [13.3, 16.9, 16.4, 16.0, 15.7, 15.4, 15.3, 15.2],
+        zPos1: [14.6, 18.5, 17.9, 17.4, 17.1, 16.8, 16.7, 16.8],
+        zPos2: [16.0, 20.3, 19.5, 19.0, 18.7, 18.4, 18.5, 18.8],
+        zPos3: [17.5, 22.2, 21.3, 20.8, 20.6, 20.3, 20.6, 21.1]
+      }
+    };
+
+    // Pontos de referência OMS IMC/Idade (5-19 anos) em Z-score (-3, -2, -1, 0, +1, +2, +3)
+    const OMS_BMI_5_19 = {
+      M: {
+        ages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+        zNeg3: [12.1, 12.3, 12.5, 12.7, 13.0, 13.2, 13.6, 14.0, 14.5, 15.0, 15.5, 15.9, 16.3, 16.6, 16.9],
+        zNeg2: [13.0, 13.2, 13.4, 13.7, 14.0, 14.3, 14.8, 15.3, 15.9, 16.5, 17.0, 17.5, 17.9, 18.2, 18.5],
+        zNeg1: [14.1, 14.2, 14.5, 14.8, 15.2, 15.6, 16.1, 16.7, 17.4, 18.1, 18.7, 19.3, 19.7, 20.1, 20.4],
+        z0:    [15.3, 15.5, 15.8, 16.2, 16.6, 17.1, 17.7, 18.4, 19.2, 20.0, 20.8, 21.4, 21.9, 22.3, 22.6],
+        zPos1: [16.7, 17.0, 17.4, 17.9, 18.5, 19.1, 19.9, 20.8, 21.7, 22.7, 23.5, 24.2, 24.8, 25.2, 25.6],
+        zPos2: [18.3, 18.9, 19.5, 20.2, 21.0, 21.9, 22.9, 23.9, 25.0, 26.0, 26.9, 27.7, 28.3, 28.8, 29.2],
+        zPos3: [20.2, 21.2, 22.3, 23.5, 24.8, 26.1, 27.5, 28.9, 30.2, 31.4, 32.5, 33.4, 34.1, 34.6, 35.0]
+      },
+      F: {
+        ages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+        zNeg3: [11.8, 11.8, 12.0, 12.2, 12.5, 12.9, 13.3, 13.8, 14.3, 14.8, 15.2, 15.5, 15.7, 15.8, 15.9],
+        zNeg2: [12.7, 12.7, 12.9, 13.2, 13.6, 14.0, 14.5, 15.1, 15.7, 16.2, 16.6, 16.9, 17.2, 17.3, 17.4],
+        zNeg1: [13.9, 13.9, 14.2, 14.5, 15.0, 15.5, 16.1, 16.8, 17.4, 18.0, 18.5, 18.8, 19.1, 19.2, 19.4],
+        z0:    [15.2, 15.4, 15.7, 16.2, 16.7, 17.3, 18.0, 18.8, 19.6, 20.3, 20.8, 21.2, 21.5, 21.7, 21.9],
+        zPos1: [16.9, 17.2, 17.7, 18.3, 19.0, 19.8, 20.6, 21.6, 22.5, 23.3, 23.9, 24.4, 24.8, 25.0, 25.2],
+        zPos2: [18.9, 19.5, 20.2, 21.1, 22.0, 23.0, 24.1, 25.2, 26.2, 27.1, 27.8, 28.4, 28.8, 29.1, 29.4],
+        zPos3: [21.5, 22.6, 23.9, 25.3, 26.7, 28.2, 29.7, 31.1, 32.4, 33.5, 34.4, 35.1, 35.6, 36.0, 36.3]
+      }
+    };
+
+    // Pontos de referência OMS Perímetro Cefálico (0-5 anos) em Z-score (-3, -2, -1, 0, +1, +2, +3)
+    const OMS_HC_0_5 = {
+      M: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [30.7, 40.0, 42.9, 44.3, 45.3, 46.5, 47.2, 47.8],
+        zNeg2: [31.9, 41.3, 44.3, 45.7, 46.8, 48.0, 48.7, 49.4],
+        zNeg1: [33.2, 42.6, 45.6, 47.1, 48.2, 49.5, 50.3, 51.0],
+        z0:    [34.5, 43.9, 47.0, 48.5, 49.7, 51.0, 51.8, 52.6],
+        zPos1: [35.8, 45.2, 48.3, 49.9, 51.1, 52.5, 53.4, 54.2],
+        zPos2: [37.0, 46.5, 49.7, 51.3, 52.6, 54.0, 54.9, 55.8],
+        zPos3: [38.3, 47.8, 51.0, 52.7, 54.0, 55.5, 56.5, 57.4]
+      },
+      F: {
+        ages: [0, 0.5, 1, 1.5, 2, 3, 4, 5],
+        zNeg3: [30.3, 38.8, 41.6, 43.1, 44.1, 45.3, 46.1, 46.7],
+        zNeg2: [31.5, 40.0, 42.9, 44.4, 45.5, 46.8, 47.6, 48.2],
+        zNeg1: [32.7, 41.3, 44.2, 45.8, 46.9, 48.2, 49.1, 49.8],
+        z0:    [33.9, 42.5, 45.5, 47.1, 48.3, 49.7, 50.6, 51.3],
+        zPos1: [35.1, 43.8, 46.8, 48.5, 49.7, 51.1, 52.1, 52.9],
+        zPos2: [36.3, 45.0, 48.1, 49.8, 51.1, 52.6, 53.6, 54.4],
+        zPos3: [37.5, 46.3, 49.4, 51.2, 52.5, 54.0, 55.1, 56.0]
+      }
+    };
+
+    function interpFromAnchors(ages, vals, age) {
+      if (age <= ages[0]) return vals[0];
+      if (age >= ages[ages.length - 1]) return vals[vals.length - 1];
+      for (let i = 0; i < ages.length - 1; i++) {
+        if (age >= ages[i] && age <= ages[i + 1]) {
+          const ratio = (age - ages[i]) / (ages[i + 1] - ages[i]);
+          return vals[i] + ratio * (vals[i + 1] - vals[i]);
+        }
+      }
+      return vals[0];
+    }
+
+    function calcHeightZFromOMS(heightCm, age, sex) {
+      if (age > 5) {
+        const ref = OMS_HEIGHT_5_19[sex] || OMS_HEIGHT_5_19.M;
+        const levels = [
+          { z: -3, v: interpFromAnchors(ref.ages, ref.zNeg3, age) },
+          { z: -2, v: interpFromAnchors(ref.ages, ref.zNeg2, age) },
+          { z: -1, v: interpFromAnchors(ref.ages, ref.zNeg1, age) },
+          { z: 0,  v: interpFromAnchors(ref.ages, ref.z0, age) },
+          { z: 1,  v: interpFromAnchors(ref.ages, ref.zPos1, age) },
+          { z: 2,  v: interpFromAnchors(ref.ages, ref.zPos2, age) },
+          { z: 3,  v: interpFromAnchors(ref.ages, ref.zPos3, age) }
+        ];
+        let z;
+        if (heightCm <= levels[0].v) {
+          const slope = (levels[1].v - levels[0].v) || 1;
+          z = -3 + (heightCm - levels[0].v) / slope;
+        } else if (heightCm >= levels[levels.length - 1].v) {
+          const last = levels[levels.length - 1];
+          const prev = levels[levels.length - 2];
+          const slope = (last.v - prev.v) || 1;
+          z = 3 + (heightCm - last.v) / slope;
+        } else {
+          for (let i = 0; i < levels.length - 1; i++) {
+            if (heightCm >= levels[i].v && heightCm <= levels[i + 1].v) {
+              const span = levels[i + 1].v - levels[i].v;
+              z = span > 0 ? levels[i].z + (heightCm - levels[i].v) / span : levels[i].z;
+              break;
+            }
+          }
+        }
+        return { z, median: levels[3].v };
+      }
+
+      const ref = OMS_HEIGHT_0_5[sex] || OMS_HEIGHT_0_5.M;
+      const levels = [
+        { z: -3, v: interpFromAnchors(ref.ages, ref.zNeg3, age) },
+        { z: -2, v: interpFromAnchors(ref.ages, ref.zNeg2, age) },
+        { z: 0,  v: interpFromAnchors(ref.ages, ref.z0, age) },
+        { z: 2,  v: interpFromAnchors(ref.ages, ref.zPos2, age) },
+        { z: 3,  v: interpFromAnchors(ref.ages, ref.zPos3, age) }
+      ];
+
+      let z;
+      if (heightCm <= levels[0].v) {
+        const slope = (levels[1].v - levels[0].v) || 1;
+        z = -3 + (heightCm - levels[0].v) / slope;
+      } else if (heightCm >= levels[levels.length - 1].v) {
+        const last = levels[levels.length - 1];
+        const prev = levels[levels.length - 2];
+        const slope = (last.v - prev.v) || 1;
+        z = 3 + (heightCm - last.v) / slope;
+      } else {
+        for (let i = 0; i < levels.length - 1; i++) {
+          if (heightCm >= levels[i].v && heightCm <= levels[i + 1].v) {
+            const span = levels[i + 1].v - levels[i].v;
+            z = span > 0 ? levels[i].z + (heightCm - levels[i].v) / span : levels[i].z;
+            break;
+          }
+        }
+      }
+      return { z, median: levels[2].v };
+    }
+
+    function calcHcZFromOMS(hcCm, age, sex) {
+      const ref = OMS_HC_0_5[sex] || OMS_HC_0_5.M;
+      const levels = [
+        { z: -3, v: interpFromAnchors(ref.ages, ref.zNeg3, age) },
+        { z: -2, v: interpFromAnchors(ref.ages, ref.zNeg2, age) },
+        { z: -1, v: interpFromAnchors(ref.ages, ref.zNeg1, age) },
+        { z: 0,  v: interpFromAnchors(ref.ages, ref.z0, age) },
+        { z: 1,  v: interpFromAnchors(ref.ages, ref.zPos1, age) },
+        { z: 2,  v: interpFromAnchors(ref.ages, ref.zPos2, age) },
+        { z: 3,  v: interpFromAnchors(ref.ages, ref.zPos3, age) }
+      ];
+
+      let z;
+      if (hcCm <= levels[0].v) {
+        const slope = (levels[1].v - levels[0].v) || 0.8;
+        z = -3 + (hcCm - levels[0].v) / slope;
+      } else if (hcCm >= levels[levels.length - 1].v) {
+        const last = levels[levels.length - 1];
+        const prev = levels[levels.length - 2];
+        const slope = (last.v - prev.v) || 0.8;
+        z = 3 + (hcCm - last.v) / slope;
+      } else {
+        for (let i = 0; i < levels.length - 1; i++) {
+          if (hcCm >= levels[i].v && hcCm <= levels[i + 1].v) {
+            const span = levels[i + 1].v - levels[i].v;
+            z = span > 0 ? levels[i].z + (hcCm - levels[i].v) / span : levels[i].z;
+            break;
+          }
+        }
+      }
+      return { z, median: levels[3].v };
+    }
+
+    function calcWeightZFromOMS(weightKg, age, sex) {
+      if (age > 5) {
+        const ref = OMS_WEIGHT_5_10[sex] || OMS_WEIGHT_5_10.M;
+        const levels = [
+          { z: -3, v: interpFromAnchors(ref.ages, ref.zNeg3, age) },
+          { z: -2, v: interpFromAnchors(ref.ages, ref.zNeg2, age) },
+          { z: -1, v: interpFromAnchors(ref.ages, ref.zNeg1, age) },
+          { z: 0,  v: interpFromAnchors(ref.ages, ref.z0, age) },
+          { z: 1,  v: interpFromAnchors(ref.ages, ref.zPos1, age) },
+          { z: 2,  v: interpFromAnchors(ref.ages, ref.zPos2, age) },
+          { z: 3,  v: interpFromAnchors(ref.ages, ref.zPos3, age) }
+        ];
+        let z;
+        if (weightKg <= levels[0].v) {
+          const slope = (levels[1].v - levels[0].v) || 1;
+          z = -3 + (weightKg - levels[0].v) / slope;
+        } else if (weightKg >= levels[levels.length - 1].v) {
+          const last = levels[levels.length - 1];
+          const prev = levels[levels.length - 2];
+          const slope = (last.v - prev.v) || 1;
+          z = 3 + (weightKg - last.v) / slope;
+        } else {
+          for (let i = 0; i < levels.length - 1; i++) {
+            if (weightKg >= levels[i].v && weightKg <= levels[i + 1].v) {
+              const span = levels[i + 1].v - levels[i].v;
+              z = span > 0 ? levels[i].z + (weightKg - levels[i].v) / span : levels[i].z;
+              break;
+            }
+          }
+        }
+        return { z, median: levels[3].v };
+      }
+
+      const ref = OMS_WEIGHT_0_5[sex] || OMS_WEIGHT_0_5.M;
+      const levels = [
+        { z: -3, v: interpFromAnchors(ref.ages, ref.zNeg3, age) },
+        { z: -2, v: interpFromAnchors(ref.ages, ref.zNeg2, age) },
+        { z: 0,  v: interpFromAnchors(ref.ages, ref.z0, age) },
+        { z: 2,  v: interpFromAnchors(ref.ages, ref.zPos2, age) },
+        { z: 3,  v: interpFromAnchors(ref.ages, ref.zPos3, age) }
+      ];
+
+      let z;
+      if (weightKg <= levels[0].v) {
+        const slope = (levels[1].v - levels[0].v) || 0.8;
+        z = -3 + (weightKg - levels[0].v) / slope;
+      } else if (weightKg >= levels[levels.length - 1].v) {
+        const last = levels[levels.length - 1];
+        const prev = levels[levels.length - 2];
+        const slope = (last.v - prev.v) || 0.8;
+        z = 3 + (weightKg - last.v) / slope;
+      } else {
+        for (let i = 0; i < levels.length - 1; i++) {
+          if (weightKg >= levels[i].v && weightKg <= levels[i + 1].v) {
+            const span = levels[i + 1].v - levels[i].v;
+            z = span > 0 ? levels[i].z + (weightKg - levels[i].v) / span : levels[i].z;
+            break;
+          }
+        }
+      }
+      return { z, median: levels[2].v };
+    }
+
+    function interpRef(series, age) {
+      const ages = GROWTH_ANCHORS_YEARS;
+      if (age <= ages[0]) return series[0];
+      if (age >= ages[ages.length - 1]) return series[series.length - 1];
+      for (let i = 0; i < ages.length - 1; i++) {
+        if (age >= ages[i] && age <= ages[i + 1]) {
+          const ratio = (age - ages[i]) / (ages[i + 1] - ages[i]);
+          return series[i] + ratio * (series[i + 1] - series[i]);
+        }
+      }
+      return series[0];
+    }
+
+    function estimateZAndClass(metric, value, age, sex) {
+      if (metric === 'weight' && age <= 10) {
+        const { z, median } = calcWeightZFromOMS(value, age, sex);
+        const pct = zToPercentile(z);
+        let label = 'Adequado';
+        if (z < -3) label = 'Muito baixo peso';
+        else if (z < -2) label = 'Baixo peso';
+        else if (z > 2) label = 'Acima de +2 Z (avaliar IMC/I)';
+        return { z, pct, median, label, source: age <= 5 ? 'OMS 0–5a (PDF)' : 'OMS 5–10a (PDF)' };
+      }
+
+      if (metric === 'height' && age <= 19) {
+        const { z, median } = calcHeightZFromOMS(value, age, sex);
+        const pct = zToPercentile(z);
+        let label = 'Estatura adequada';
+        if (z < -3) label = 'Muito baixa estatura';
+        else if (z < -2) label = 'Baixa estatura';
+        return { z, pct, median, label, source: age <= 5 ? 'OMS 0–5a (PDF)' : 'OMS 5–19a (PDF)' };
+      }
+
+      if (metric === 'hc' && age <= 5) {
+        const { z, median } = calcHcZFromOMS(value, age, sex);
+        const pct = zToPercentile(z);
+        let label = 'Adequado';
+        if (z < -2) label = 'Microcefalia (investigar)';
+        else if (z > 2) label = 'Macrocefalia (investigar)';
+        return { z, pct, median, label, source: 'OMS 0–5a (PDF)' };
+      }
+
+      const table = sex === 'F' ? GROWTH_REF_F : GROWTH_REF_M;
+      const median = interpRef(table[metric], age);
+      const sdFactor = metric === 'weight' ? 0.13 : metric === 'height' ? 0.045 : 0.085;
+      const z = (value - median) / Math.max(median * sdFactor, 0.01);
+      const pct = zToPercentile(z);
+
+      let label = 'Adequado';
+      if (metric === 'weight') {
+        if (z < -3) label = 'Muito baixo peso';
+        else if (z < -2) label = 'Baixo peso';
+        else if (z <= 2) label = 'Adequado';
+        else label = 'Acima de +2 Z (avaliar IMC/I)';
+      } else if (metric === 'height') {
+        if (z < -3) label = 'Muito baixa estatura';
+        else if (z < -2) label = 'Baixa estatura';
+        else label = 'Estatura adequada';
+      } else {
+        if (z < -3) label = 'Magreza acentuada';
+        else if (z < -2) label = 'Magreza';
+        else if (z <= 1) label = 'Eutrofia';
+        else if (age <= 5 && z <= 2) label = 'Risco de sobrepeso';
+        else if (age <= 5 && z <= 3) label = 'Sobrepeso';
+        else if (age > 5 && z <= 2) label = 'Sobrepeso';
+        else label = age > 5 && z >= 3 ? 'Obesidade grave' : 'Obesidade';
+      }
+      return { z, pct, median, label, source: 'Estimativa' };
+    }
+
+    function renderGrowthCurvesSummary() {
+      const box = document.getElementById('growthQuickSummary');
+      const meta = document.getElementById('growthSubtitleMeta');
+      if (!box) return;
+
+      const w = state.weight;
+      const hMeters = state.height / 100;
+      const age = state.age;
+      const ageDisplay = state.ageUnit === 'months'
+        ? `${fmt(state.ageInputValue, 0)}m (${fmt(age, 1)}a)`
+        : `${fmt(age, 1)}a`;
+      const sex = state.sex;
+      const sexLabel = sex === 'M' ? 'Menino' : 'Menina';
+      const imc = hMeters > 0 ? w / (hMeters * hMeters) : 0;
+      const hcInput = document.getElementById('inputHeadCirc');
+      const hc = Math.max(25, parseFloat(hcInput?.value) || 48);
+
+      if (meta) {
+        meta.textContent = `Paciente: ${sexLabel}, ${ageDisplay} · Peso/Idade (0–10a), Altura/Idade, IMC/Idade e PC/Idade (0–5a) calibrados pelos PDFs OMS`;
+      }
+
+      const pEst = estimateZAndClass('weight', w, age, sex);
+      const hEst = estimateZAndClass('height', state.height, age, sex);
+      const bEst = estimateZAndClass('bmi', imc, age, sex);
+      const hcEst = age <= 5 ? estimateZAndClass('hc', hc, age, sex) : null;
+
+      const fmtZ = (z) => `${z >= 0 ? '+' : ''}${fmt(z, 2)} Z`;
+
+      box.innerHTML = `
+        <div class="bg-[#181b22] border border-[#282d38] rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase text-slate-400 font-semibold">Peso / Idade (${fmt(w, 1)} kg)</span>
+            <span class="text-[11px] font-bold text-emerald-300">${pEst.pct}</span>
+          </div>
+          <span class="text-base font-extrabold text-white block">${fmtZ(pEst.z)}</span>
+          <p class="text-[11px] text-slate-300">${pEst.label}</p>
+          <p class="text-[10px] text-slate-500">Ref. ${pEst.source}: ~${fmt(pEst.median, 1)} kg</p>
+        </div>
+
+        <div class="bg-[#181b22] border border-[#282d38] rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase text-slate-400 font-semibold">Altura / Idade (${fmt(state.height, 0)} cm)</span>
+            <span class="text-[11px] font-bold text-sky-300">${hEst.pct}</span>
+          </div>
+          <span class="text-base font-extrabold text-white block">${fmtZ(hEst.z)}</span>
+          <p class="text-[11px] text-slate-300">${hEst.label}</p>
+          <p class="text-[10px] text-slate-500">Ref. ${hEst.source}: ~${fmt(hEst.median, 1)} cm</p>
+        </div>
+
+        <div class="bg-[#181b22] border border-[#282d38] rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase text-slate-400 font-semibold">IMC / Idade (${fmt(imc, 1)} kg/m²)</span>
+            <span class="text-[11px] font-bold text-amber-300">${bEst.pct}</span>
+          </div>
+          <span class="text-base font-extrabold text-white block">${fmtZ(bEst.z)}</span>
+          <p class="text-[11px] text-slate-300">${bEst.label}</p>
+          <p class="text-[10px] text-slate-500">Ref. ${bEst.source}: ~${fmt(bEst.median, 1)} kg/m²</p>
+        </div>
+
+        <div class="bg-[#181b22] border border-[#282d38] rounded-lg p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] uppercase text-slate-400 font-semibold">PC / Idade (${fmt(hc, 1)} cm)</span>
+            <span class="text-[11px] font-bold text-violet-300">${hcEst ? hcEst.pct : '—'}</span>
+          </div>
+          <span class="text-base font-extrabold text-white block">${hcEst ? fmtZ(hcEst.z) : '0–5 anos'}</span>
+          <p class="text-[11px] text-slate-300">${hcEst ? hcEst.label : 'Fora da faixa (0–5a)'}</p>
+          <p class="text-[10px] text-slate-500">${hcEst ? `Ref. ${hcEst.source}: ~${fmt(hcEst.median, 1)} cm` : 'Curva OMS aplicável até 5 anos'}</p>
+        </div>
+      `;
     }
 
     function calcHolliday(w) {
@@ -1249,6 +1914,7 @@
     // ======================
     function renderCategoryCards() {
       const grid = document.getElementById('categoryCardsGrid');
+      if (!grid) return;
       const medCardsHtml = CLASSES.map(c => {
         const count = c.id === 'all' ? MEDS_DB.length : MEDS_DB.filter(m => m.classId === c.id).length;
         return `
@@ -1520,26 +2186,62 @@
     }
 
     function updateAll() {
-      state.weight = Math.max(0.5, parseFloat(document.getElementById('inputWeight').value) || 10);
-      state.height = Math.max(30, parseFloat(document.getElementById('inputHeight').value) || 75);
-      state.age = Math.max(0, parseFloat(document.getElementById('inputAge').value) || 0);
-      document.getElementById('displayBSA').textContent = `${fmt(calcBSA(state.weight, state.height), 2)} m²`;
+      const weightEl = document.getElementById('inputWeight');
+      const heightEl = document.getElementById('inputHeight');
+      const ageUnitEl = document.getElementById('inputAgeUnit');
+      const sexEl = document.getElementById('inputSex');
+
+      state.weight = Math.max(0.5, parseFloat(weightEl?.value) || 10);
+      state.height = Math.max(30, parseFloat(heightEl?.value) || 75);
+      state.ageUnit = ageUnitEl?.value || 'years';
+
+      const ageInput = document.getElementById('inputAge');
+      const ageLabel = document.getElementById('labelAge');
+      if (ageInput && ageLabel) {
+        if (state.ageUnit === 'months') {
+          ageInput.step = '1';
+          ageInput.max = '228';
+          ageLabel.textContent = 'Idade (m)';
+        } else {
+          ageInput.step = '0.1';
+          ageInput.max = '18';
+          ageLabel.textContent = 'Idade (a)';
+        }
+      }
+
+      const rawAge = Math.max(0, parseFloat(ageInput?.value) || 0);
+      state.ageInputValue = rawAge;
+      state.age = state.ageUnit === 'months' ? rawAge / 12 : rawAge;
+
+      state.sex = sexEl?.value || 'M';
+      const bsaEl = document.getElementById('displayBSA');
+      if (bsaEl) {
+        bsaEl.textContent = `${fmt(calcBSA(state.weight, state.height), 2)} m²`;
+      }
       renderMeds();
       renderFormulas();
+      renderGrowthCurvesSummary();
     }
 
     // ======================
     // EVENTOS E NAVEGAÇÃO
     // ======================
+    function onEl(id, event, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(event, handler);
+    }
+
     function showView(viewId) {
-      ['viewCategories', 'viewPuericultura', 'viewMeds', 'viewGuide', 'viewFormulas'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      ['viewCategories', 'viewPuericultura', 'viewGrowthCurves', 'viewDevMilestones', 'viewVaccineChecklist', 'viewMeds', 'viewGuide', 'viewFormulas'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
       });
     }
 
     function handleSearch(val) {
       state.search = val;
-      document.getElementById('searchInput').value = val;
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = val;
       if (val.trim().length > 0) {
         renderTabs();
         renderMeds();
@@ -1549,25 +2251,69 @@
       }
     }
 
-    document.getElementById('inputWeight').addEventListener('input', updateAll);
-    document.getElementById('inputHeight').addEventListener('input', updateAll);
-    document.getElementById('inputAge').addEventListener('input', updateAll);
-    document.getElementById('searchInput').addEventListener('input', e => handleSearch(e.target.value));
-    document.getElementById('guideSearchInput').addEventListener('input', renderGuide);
+    onEl('inputWeight', 'input', updateAll);
+    onEl('inputHeight', 'input', updateAll);
+    onEl('inputAge', 'input', updateAll);
+    onEl('inputAgeUnit', 'change', () => {
+      const ageInput = document.getElementById('inputAge');
+      const ageUnitEl = document.getElementById('inputAgeUnit');
+      if (!ageInput || !ageUnitEl) return;
+      const prevUnit = state.ageUnit;
+      const nextUnit = ageUnitEl.value || 'years';
+      const currentVal = Math.max(0, parseFloat(ageInput.value) || 0);
 
-    document.getElementById('btnLogoHome').addEventListener('click', () => {
+      if (prevUnit === 'years' && nextUnit === 'months') {
+        ageInput.value = String(Math.round(currentVal * 12));
+      } else if (prevUnit === 'months' && nextUnit === 'years') {
+        ageInput.value = String(Number((currentVal / 12).toFixed(1)));
+      }
+      updateAll();
+    });
+    onEl('inputSex', 'change', updateAll);
+    onEl('inputHeadCirc', 'input', renderGrowthCurvesSummary);
+    onEl('searchInput', 'input', e => handleSearch(e.target.value));
+    onEl('guideSearchInput', 'input', renderGuide);
+
+    onEl('btnLogoHome', 'click', () => {
       state.search = '';
-      document.getElementById('searchInput').value = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
       showView('viewCategories');
     });
-    document.getElementById('btnBackToCategories').addEventListener('click', () => showView('viewCategories'));
-    document.getElementById('btnBackFromPuericultura').addEventListener('click', () => showView('viewCategories'));
-    document.getElementById('btnOpenGuide').addEventListener('click', () => { renderGuide(); showView('viewGuide'); });
-    document.getElementById('btnBackFromGuide').addEventListener('click', () => showView('viewCategories'));
-    document.getElementById('btnOpenFormulas').addEventListener('click', () => { renderFormulas(); showView('viewFormulas'); });
-    document.getElementById('btnBackFromFormulas').addEventListener('click', () => showView('viewCategories'));
-    document.getElementById('vaccineAgeFilter').addEventListener('change', renderVaccineChecklist);
-    document.getElementById('btnResetVaccines').addEventListener('click', () => {
+    onEl('btnBackToCategories', 'click', () => showView('viewCategories'));
+    onEl('btnBackFromPuericultura', 'click', () => showView('viewCategories'));
+    onEl('btnOpenGuide', 'click', () => { renderGuide(); showView('viewGuide'); });
+    onEl('btnBackFromGuide', 'click', () => showView('viewCategories'));
+    onEl('btnOpenFormulas', 'click', () => { renderFormulas(); showView('viewFormulas'); });
+    onEl('btnBackFromFormulas', 'click', () => showView('viewCategories'));
+
+    onEl('btnToggleGrowthCurves', 'click', () => {
+      renderGrowthCurvesSummary();
+      showView('viewGrowthCurves');
+    });
+    onEl('btnToggleDevMilestones', 'click', () => {
+      renderDevMilestonesChecklist();
+      showView('viewDevMilestones');
+    });
+    onEl('btnToggleVaccineChecklist', 'click', () => {
+      renderVaccineChecklist();
+      showView('viewVaccineChecklist');
+    });
+
+    onEl('btnBackFromGrowthToPuericultura', 'click', () => showView('viewPuericultura'));
+    onEl('btnBackFromGrowthToCategories', 'click', () => showView('viewCategories'));
+    onEl('btnBackFromDevToPuericultura', 'click', () => showView('viewPuericultura'));
+    onEl('btnBackFromDevToCategories', 'click', () => showView('viewCategories'));
+    onEl('btnBackFromVaccinesToPuericultura', 'click', () => showView('viewPuericultura'));
+    onEl('btnBackFromVaccinesToCategories', 'click', () => showView('viewCategories'));
+
+    onEl('btnResetDevMilestones', 'click', () => {
+      checkedDevMilestones.clear();
+      saveCheckedDevMilestones();
+      renderDevMilestonesChecklist();
+    });
+
+    onEl('btnResetVaccines', 'click', () => {
       checkedVaccines.clear();
       saveCheckedVaccines();
       renderVaccineChecklist();
@@ -1578,6 +2324,7 @@
     renderTabs();
     updateAll();
     renderGuide();
+    renderDevMilestonesChecklist();
     renderVaccineChecklist();
   </script>
 </body>
