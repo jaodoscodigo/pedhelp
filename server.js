@@ -1,5 +1,7 @@
 import express from 'express';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,12 +22,19 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use((_req, res) => {
-  res.sendFile(INDEX_FILE, (err) => {
-    if (err && !res.headersSent) {
-      res.status(500).send('Erro ao carregar a aplicação.');
-    }
-  });
+// Lido e comprimido uma única vez, na inicialização.
+const html = readFileSync(INDEX_FILE);
+const htmlGzip = gzipSync(html, { level: 9 });
+
+app.use((req, res) => {
+  res.type('html');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.vary('Accept-Encoding');
+  if (req.acceptsEncodings('gzip')) {
+    res.setHeader('Content-Encoding', 'gzip');
+    return res.send(htmlGzip);
+  }
+  res.send(html);
 });
 
 app.listen(PORT, HOST, () => {
