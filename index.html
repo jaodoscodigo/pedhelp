@@ -426,7 +426,7 @@
           <span class="block">Apresentação do KCl</span>
           <select id="selectKCl" class="px-3 py-2 rounded-lg bg-[#101216] border border-[#2d313c] text-white font-bold text-sm focus:outline-none focus:border-indigo-500">
             <option value="10">KCl 10% (1,34 mEq/mL)</option>
-            <option value="19.1">KCl 19,1% (2,5 mEq/mL)</option>
+            <option value="19.1">KCl 19,1% (2,56 mEq/mL)</option>
           </select>
         </label>
       </div>
@@ -2747,11 +2747,11 @@
         : '<tr><td colspan="8" class="px-3 py-8 text-center text-slate-400">Nenhum antimicrobiano encontrado.</td></tr>';
     }
 
-    // Soro isotônico: SPSP Recomendações nº 78 (2016). Eletrólitos por litro de SG 5%, como no exemplo.
+    // Soro isotônico: SPSP Recomendações nº 78 (2016). Na e K exatos por litro de bolsa final.
     const SODIUM_MEQ_L = 136;
     const POTASSIUM_MEQ_L = 25;
     const NACL20_MEQ_ML = 3.4;
-    const KCL_MEQ_ML = { '10': 1.34, '19.1': 2.5 }; // 2,5 reproduz o exemplo da SPSP (10 mL/L)
+    const KCL_MEQ_ML = { '10': 1.34, '19.1': 2.56 };
 
     function renderHolliday() {
       const box = $('hollidayResult');
@@ -2770,24 +2770,24 @@
       }
 
       const kclType = $('selectKCl').value;
-      const sg = calcHolliday(w);
-      const nacl = (SODIUM_MEQ_L * sg / 1000) / NACL20_MEQ_ML;
-      const kcl = (POTASSIUM_MEQ_L * sg / 1000) / KCL_MEQ_ML[kclType];
-      const total = sg + nacl + kcl;
+      const total = calcHolliday(w);
+      const nacl = (SODIUM_MEQ_L * total / 1000) / NACL20_MEQ_ML;
+      const kcl = (POTASSIUM_MEQ_L * total / 1000) / KCL_MEQ_ML[kclType];
+      const sg = total - nacl - kcl;
       const rate = total / 24;
       const kclLabel = `KCl ${kclType.replace('.', ',')}%`;
       const rows = [['SG 5%', sg], ['NaCl 20%', nacl], [kclLabel, kcl], ['Volume total', total]];
 
       box.innerHTML = `
         <div class="bg-[#1e2128] rounded-2xl p-4 border border-[#2b2f3a] space-y-3">
-          <p class="text-xs font-semibold text-emerald-400">Na ${SODIUM_MEQ_L} · K ${POTASSIUM_MEQ_L} mEq por litro de SG 5%</p>
+          <p class="text-xs font-semibold text-emerald-400">Na ${SODIUM_MEQ_L} mEq/L · K ${POTASSIUM_MEQ_L} mEq/L · glicose ${fmt(sg * 5 / total, 2)}%</p>
           <table class="w-full text-sm">
             <thead><tr class="text-slate-400 text-xs"><th class="text-left py-1">Componente</th><th class="text-right">24h</th><th class="text-right">Por fase (6h)</th></tr></thead>
-            <tbody>${rows.map(([name, v]) => `<tr class="border-b border-[#2b2f3a]"><td class="py-1.5 text-slate-200">${name}</td><td class="text-right font-bold text-indigo-400">${fmt(v, 1)} mL</td><td class="text-right font-bold text-indigo-400">${fmt(v / 4, 1)} mL</td></tr>`).join('')}</tbody>
+            <tbody>${rows.map(([name, v]) => `<tr class="border-b border-[#2b2f3a]"><td class="py-1.5 text-slate-200">${name}</td><td class="text-right font-bold text-indigo-400">${fmt(v, 2)} mL</td><td class="text-right font-bold text-indigo-400">${fmt(v / 4, 2)} mL</td></tr>`).join('')}</tbody>
           </table>
-          <p class="text-base font-extrabold text-white">BIC: ${fmt(rate, 1)} mL/h · ${fmt(rate / 3, 0)} gts/min</p>
+          <p class="text-base font-extrabold text-white">BIC: ${fmt(rate, 2)} mL/h · ${fmt(rate / 3, 2)} gts/min</p>
         </div>
-        ${sg > 2000 ? warn('Cota acima de 2.000 mL/dia: as referências não definem teto, revise o volume.') : ''}
+        ${total > 2000 ? warn('Cota acima de 2.000 mL/dia: as referências não definem teto, revise o volume.') : ''}
         <div class="text-xs text-slate-400 leading-relaxed mt-3 space-y-1">
           <p><strong class="text-rose-400">Contraindicado:</strong> Na &gt; 150 mEq/L, período neonatal, perda de água livre (ex.: diabetes insípido), hipertensão arterial, doença renal com restrição de sódio. Potássio: não usar se anúria.</p>
           <p>UTI com risco de SIADH: considerar 50–80% do volume. Controlar glicemia capilar; dosar eletrólitos na admissão e em 24h.</p>
