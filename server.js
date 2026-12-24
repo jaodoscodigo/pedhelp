@@ -26,6 +26,14 @@ app.get('/health', (_req, res) => {
 const html = readFileSync(INDEX_FILE);
 const htmlGzip = gzipSync(html, { level: 9 });
 
+// Arquivos do PWA (antes da rota que devolve o index.html).
+for (const file of ['sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']) {
+  app.get(`/${file}`, (_req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(path.resolve(path.dirname(INDEX_FILE), file));
+  });
+}
+
 app.use((req, res) => {
   res.type('html');
   res.setHeader('Cache-Control', 'no-cache');
