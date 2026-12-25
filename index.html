@@ -550,6 +550,69 @@
         ]
       },
       {
+        id: 'atb-cefaclor', name: 'Cefaclor', classId: 'antibioticos',
+        presentations: [
+          { label: 'Susp 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 20, max: 40, unit: 'mg', freq: 3, interval: '8/8h (ou 12/12h)', conc: 50, form: 'mL', maxDaily: 1000, notes: 'Máx 1 g/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-cefalotina', name: 'Cefalotina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g + 10mL AD (100mg/mL)', route: 'EV', basis: 'day', min: 100, max: 150, unit: 'mg', freq: 4, interval: '6/6h (ou 4/4h)', conc: 100, form: 'mL', maxDaily: 12000, notes: 'Máx 12 g/dia. Infusão até 10 mg/mL em 30–60 min. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-cefazolina', name: 'Cefazolina', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g + 10mL AD (100mg/mL)', route: 'EV', basis: 'day', min: 50, max: 100, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDose: 2000, notes: 'Máx 2 g/dose. PAC: 150 mg/kg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-ceftazidima', name: 'Ceftazidima', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 1g + 10mL AD (100mg/mL)', route: 'EV', basis: 'dose', min: 30, max: 50, unit: 'mg', freq: 3, interval: '8/8h', conc: 100, form: 'mL', maxDose: 2000, notes: 'Máx 6 g/dia. Infusão até 40 mg/mL em 15–30 min. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-linezolida', name: 'Linezolida', classId: 'antibioticos',
+        presentations: [
+          { label: 'Menor de 12 anos · bolsa 2mg/mL', route: 'EV', basis: 'dose', min: 10, max: 10, unit: 'mg', freq: 3, interval: '8/8h', conc: 2, form: 'mL', maxDose: 600, notes: 'Máx 600 mg/dose. Fonte: RFOFOS 2026.' },
+          { label: '12 anos ou mais · bolsa 2mg/mL', route: 'EV', basis: 'fixed', min: 600, max: 600, unit: 'mg', freq: 2, interval: '12/12h', conc: 2, form: 'mL', notes: 'Infundir em 30–120 min. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-micafungina', name: 'Micafungina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Candidemia · FA 50mg (10mg/mL)', route: 'EV', basis: 'custom', unit: 'mg', freq: 1, interval: '24/24h', conc: 10, form: 'mL', calc: (w) => { const d = w > 40 ? 100 : Math.min(2 * w, 150); return { min: d, max: d, qtyMin: d / 10, qtyMax: d / 10, qtySuffix: ' mL' }; }, notes: 'A partir de 4 meses. Candidíase esofágica: 3 mg/kg; profilaxia: 1 mg/kg. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-pen-cristalina', name: 'Penicilina G Cristalina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Fora do SNC · 100.000 UI/mL', route: 'EV', basis: 'day', min: 100000, max: 300000, unit: 'UI', freq: 4, interval: '6/6h (ou 4/4h)', conc: 100000, form: 'mL', maxDaily: 24000000, notes: 'Máx 24 milhões UI/dia. Fonte: RFOFOS 2026.' },
+          { label: 'SNC · 100.000 UI/mL', route: 'EV', basis: 'day', min: 300000, max: 400000, unit: 'UI', freq: 6, interval: '4/4h (ou 6/6h)', conc: 100000, form: 'mL', maxDaily: 24000000, notes: 'Máx 24 milhões UI/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-pen-benzatina', name: 'Penicilina G Benzatina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Febre reumática · FA 1.200.000 UI', route: 'IM', basis: 'custom', unit: 'UI', freq: 1, interval: 'dose única (secundária: a cada 3 semanas)', calc: (w) => { const d = w <= 27 ? 600000 : 1200000; return { min: d, max: d }; }, notes: 'Faringite em menor de 27 kg: 300.000–600.000 UI. Fonte: RFOFOS 2026.' },
+          { label: 'Sífilis · 50.000 UI/kg', route: 'IM', basis: 'custom', unit: 'UI', freq: 1, interval: 'conforme estágio', calc: (w) => { const d = Math.min(50000 * w, 2400000); return { min: d, max: d }; }, notes: 'Máx 2.400.000 UI, em 2 sítios. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-polimixina', name: 'Polimixina B', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA 500.000 UI + 10mL (50.000 UI/mL)', route: 'EV', basis: 'day', min: 15000, max: 30000, unit: 'UI', freq: 2, interval: '12/12h', conc: 50000, form: 'mL', maxDaily: 2000000, notes: 'Máx 2 milhões UI/dia. Infusão 60–120 min. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'atb-teicoplanina', name: 'Teicoplanina', classId: 'antibioticos',
+        presentations: [
+          { label: 'Manutenção (acima de 2 meses) · FA 400mg (133,3mg/mL)', route: 'EV/IM', basis: 'dose', min: 6, max: 10, unit: 'mg', freq: 1, interval: '24/24h', conc: 133.3, form: 'mL', notes: 'Ataque antes: 10 mg/kg 12/12h por 3 doses. O manual não informa teto nesta seção: revise em crianças grandes. Menor de 2 meses: esquema próprio. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
         id: 'atb-ceftriaxona', name: 'Ceftriaxona', classId: 'antibioticos',
         presentations: [
           { label: 'Infecções usuais — FA 1g (100mg/mL)', route: 'EV/IM', basis: 'day', min: 50, max: 75, unit: 'mg', freq: 1, interval: '24/24h', conc: 100, form: 'mL', maxDaily: 2000, dilution: 'Conc. máx 40 mg/mL em SF 0,9% ou SG 5%; infundir em 30 min.' },
