@@ -780,20 +780,44 @@
         id: 'an-dipirona', name: 'Dipirona', classId: 'analgesicos',
         presentations: [
           { label: 'Gotas 500mg/mL (25mg/gota)', route: 'VO', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 25, form: 'gts', maxDose: 1000, maxDaily: 4000, notes: 'RFOFOS: 0,8–1 gota/kg/dose (máx 40 gotas/dose = 1 g; máx 4 g/dia). ≥3 meses.' },
-          { label: 'Ampola 500mg/mL', route: 'EV/IM', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 500, form: 'mL', maxDose: 1000, maxDaily: 4000, dilution: 'AD, SF 0,9% ou SG; conc. máx 50 mg/mL (0,03–0,05 mL/kg, máx 2 mL/dose).' }
+          { label: 'Ampola 500mg/mL', route: 'EV/IM', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 500, form: 'mL', maxDose: 1000, maxDaily: 4000, dilution: 'AD, SF 0,9% ou SG; conc. máx 50 mg/mL (0,03–0,05 mL/kg, máx 2 mL/dose).' },
+          { label: 'Solução 50mg/mL', route: 'VO', basis: 'dose', min: 15, max: 25, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDose: 1000, notes: 'A partir de 3 meses. Máx 4 g/dia. Fonte: RFOFOS 2026.' }
         ]
       },
       {
         id: 'an-paracetamol', name: 'Paracetamol', classId: 'analgesicos',
         presentations: [
-          { label: 'Gotas 200mg/mL (10mg/gota)', route: 'VO', basis: 'dose', min: 10, max: 15, unit: 'mg', freq: 4, interval: '6/6h (máx 5x/d)', conc: 10, form: 'gts', maxDose: 750, maxDaily: 4000, notes: 'RFOFOS: 1 gota/kg (dose mín) a 1,5 gts/kg (máx habitual 40 gts/dose; máx 4 g/dia). Vigiar hepatotoxicidade.' }
+          { label: 'Gotas 200mg/mL (10mg/gota)', route: 'VO', basis: 'dose', min: 10, max: 15, unit: 'mg', freq: 4, interval: '6/6h (máx 5x/d)', conc: 10, form: 'gts', maxDose: 750, maxDaily: 4000, notes: 'RFOFOS: 1 gota/kg (dose mín) a 1,5 gts/kg (máx habitual 40 gts/dose; máx 4 g/dia). Vigiar hepatotoxicidade.' },
+          { label: 'Gotas 100mg/mL (5mg/gota)', route: 'VO', basis: 'dose', min: 10, max: 15, unit: 'mg', freq: 4, interval: '6/6h', conc: 5, form: 'gts', maxDose: 750, notes: 'Máx 4 g/dia. Fonte: RFOFOS 2026.' },
+          { label: 'Solução 160mg/5mL (32mg/mL)', route: 'VO', basis: 'dose', min: 10, max: 15, unit: 'mg', freq: 4, interval: '6/6h', conc: 32, form: 'mL', maxDose: 750, notes: 'Máx 4 g/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'an-cetoprofeno', name: 'Cetoprofeno', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 20mg/mL (1mg/gota)', route: 'VO', basis: 'dose', min: 1, max: 1, unit: 'mg', freq: 3, interval: '8/8h ou 6/6h', conc: 1, form: 'gts', maxDose: 75, notes: 'Esquema para 1–6 anos. Máx 300 mg/dia. De 7–11 anos: 25 gotas; acima: 50 gotas. Fonte: RFOFOS 2026.' },
+          { label: 'FA 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 1, unit: 'mg', freq: 3, interval: '8/8h', conc: 50, form: 'mL', maxDose: 100, notes: 'Máx 2 mL/dose. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'an-cetorolaco', name: 'Cetorolaco', classId: 'analgesicos',
+        presentations: [
+          { label: 'FA 30mg/mL', route: 'EV/IM', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 4, interval: '6/6h ou 8/8h', conc: 30, form: 'mL', maxDose: 15, notes: 'A partir de 2 anos. Máx 60 mg/dia (abaixo de 50 kg); teto aplicado de 15 mg/dose. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'an-tramadol', name: 'Tramadol', classId: 'analgesicos',
+        presentations: [
+          { label: 'Gotas 100mg/mL (2,5mg/gota)', route: 'VO', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 4, interval: '6/6h ou 4/4h', conc: 2.5, form: 'gts', maxDose: 100, notes: 'ATENÇÃO: FDA contraindica em menores de 12 anos. Máx 400 mg/dia. Fonte: RFOFOS 2026.' },
+          { label: 'Ampola 50mg/mL', route: 'EV', basis: 'dose', min: 1, max: 2, unit: 'mg', freq: 4, interval: '6/6h ou 4/4h', conc: 50, form: 'mL', maxDose: 100, notes: 'ATENÇÃO: FDA contraindica em menores de 12 anos. Máx 400 mg/dia. Fonte: RFOFOS 2026.' }
         ]
       },
       {
         id: 'an-ibuprofeno', name: 'Ibuprofeno', classId: 'analgesicos',
         presentations: [
           { label: 'Gotas 50mg/mL (5mg/gota)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '6–8h', conc: 5, form: 'gts', maxDose: 200, notes: 'Usar em >6 meses. 1–2 gotas/kg/dose (máx 40 gts/dose).' },
-          { label: 'Gotas 100mg/mL (10mg/gota)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '6–8h', conc: 10, form: 'gts', maxDose: 400, notes: 'Usar em >6 meses. 0,5–1 gota/kg/dose (máx 40 gts/dose; máx analgésico 600 mg/dose). Evitar em dengue/LRA/desidratação.' }
+          { label: 'Gotas 100mg/mL (10mg/gota)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '6–8h', conc: 10, form: 'gts', maxDose: 400, notes: 'Usar em >6 meses. 0,5–1 gota/kg/dose (máx 40 gts/dose; máx analgésico 600 mg/dose). Evitar em dengue/LRA/desidratação.' },
+          { label: 'Suspensão 100mg/5mL (20mg/mL)', route: 'VO', basis: 'dose', min: 5, max: 10, unit: 'mg', freq: 3, interval: '6–8h', conc: 20, form: 'mL', maxDose: 600, notes: 'Máx 600 mg/dose. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -829,6 +853,18 @@
         presentations: [
           { label: 'Gotas 25mg/mL (1mg/gota)', route: 'VO', basis: 'dose', min: 1, max: 1.5, unit: 'mg', freq: 4, interval: '6/6h', conc: 1, form: 'gts', maxDose: 25, notes: 'RFOFOS: VO 1–1,5 mg/kg/dose 6/6h (máx 25 mg/dose). Usar de 2 a 12 anos.' },
           { label: 'Ampola 50mg/mL (EV)', route: 'EV', basis: 'dose', min: 0.5, max: 0.5, unit: 'mg', freq: 4, interval: '6/6h', conc: 50, form: 'mL', maxDose: 25, notes: 'RFOFOS: EV 0,5 mg/kg/dose (máx 25 mg/dose). IM: 1,25 mg/kg/dose (máx 75 mg/dose).' }
+        ]
+      },
+      {
+        id: 'tgi-sucralfato', name: 'Sucralfato', classId: 'tgi',
+        presentations: [
+          { label: 'Suspensão 200mg/mL', route: 'VO', basis: 'day', min: 40, max: 80, unit: 'mg', freq: 4, interval: '6/6h', conc: 200, form: 'mL', maxDose: 1000, notes: 'Máx 1 g/dose. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'tgi-nistatina', name: 'Nistatina', classId: 'tgi',
+        presentations: [
+          { label: 'Suspensão 100.000 UI/mL', route: 'VO', basis: 'fixed', min: 400000, max: 400000, unit: 'UI', freq: 4, interval: '6/6h', conc: 100000, form: 'mL', notes: 'Até 2 dias após resolver as lesões. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -965,7 +1001,8 @@
               if (age < 12) return { min: 1, max: 1, note: '6–11 anos: 1 mg/dose (2,5 mL ou 10 gts) 4/4h ou 6/6h.' };
               return { min: 2, max: 2, note: '≥12 anos: 2 mg/dose (5 mL ou 20 gts) 4/4h ou 6/6h.' };
             }
-          }
+          },
+          { label: 'Gotas 2,8mg/mL (0,14mg/gota)', route: 'VO', basis: 'custom', unit: 'mg', freq: 4, interval: '6/6h ou 4/4h', conc: 0.14, form: 'gts', calc: (w, age) => { const d = age < 2 ? 0 : age < 6 ? 0.5 : age < 12 ? 1 : 2; return { min: d, max: d, qtyLabel: 'Gotas', qtyMin: d / 0.14, qtyMax: d / 0.14, qtySuffix: ' gts' }; }, notes: 'A partir de 2 anos. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -987,6 +1024,18 @@
               return { min: d, max: d, note: `2ª geração. Máx: 5 mg/dia (2–5a) · 10 mg/dia (≥6a). Teto aplicado: ${cap} mg/dia.` };
             }
           }
+        ]
+      },
+      {
+        id: 'al-hidroxizina', name: 'Hidroxizina', classId: 'alergia_corticoide',
+        presentations: [
+          { label: 'Xarope 10mg/5mL (2mg/mL)', route: 'VO', basis: 'day', min: 2, max: 2, unit: 'mg', freq: 3, interval: '8/8h (ou 6/6h)', conc: 2, form: 'mL', maxDose: 25, notes: 'Dose para até 40 kg. Máx 25 mg/dose. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'al-fexofenadina', name: 'Fexofenadina', classId: 'alergia_corticoide',
+        presentations: [
+          { label: 'Solução 6mg/mL', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h', conc: 6, form: 'mL', calc: (w, age) => { const d = age < 0.5 ? 0 : age < 2 ? (w < 10.5 ? 15 : 30) : age < 12 ? 30 : 60; return { min: d, max: d, qtyLabel: 'Volume', qtyMin: d / 6, qtyMax: d / 6, qtySuffix: ' mL' }; }, notes: 'A partir de 6 meses. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -1016,7 +1065,8 @@
               if (age < 12) return { min: 2.5, max: 2.5, note: '6–11 anos: 2,5 mg (5 mL) 1x/dia.' };
               return { min: 5, max: 5, note: '≥12 anos: 5 mg (10 mL ou 1 cp) 1x/dia.' };
             }
-          }
+          },
+          { label: 'Gotas 1,25mg/mL (0,0625mg/gota)', route: 'VO', basis: 'custom', unit: 'mg', freq: 1, interval: '1x/dia', conc: 0.0625, form: 'gts', calc: (w, age) => { const d = age < 0.5 ? 0 : age < 1 ? 1 : age < 6 ? 1.25 : age < 12 ? 2.5 : 5; return { min: d, max: d, qtyLabel: 'Gotas', qtyMin: d / 0.0625, qtyMax: d / 0.0625, qtySuffix: ' gts' }; }, notes: 'A partir de 6 meses. Fonte: RFOFOS 2026.' }
         ]
       },
       {
