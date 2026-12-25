@@ -1085,6 +1085,19 @@
 
       // --- RESPIRATÓRIO / ASMA / BVA ---
       {
+        id: 'resp-ipratropio', name: 'Brometo de Ipratrópio', classId: 'respiratorio',
+        presentations: [
+          { label: 'Solução NBZ 0,25mg/mL', route: 'Inalatória', basis: 'custom', unit: 'gotas', freq: 1, interval: 'na crise', calc: (w, age) => { const d = w < 10 ? [10, 10] : w <= 20 ? [20, 20] : [40, 40]; return { min: d[0], max: d[1] }; }, notes: 'Uso em emergência. Fonte: RFOFOS 2026.' },
+          { label: 'Spray 20mcg/jato', route: 'Inalatória', basis: 'custom', unit: 'jatos', freq: 1, interval: 'na crise', calc: (w, age) => { const d = [4, 8]; return { min: d[0], max: d[1] }; }, notes: 'Uso em emergência. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'resp-beclometasona', name: 'Beclometasona (Clenil HFA)', classId: 'respiratorio',
+        presentations: [
+          { label: 'Spray 50mcg/jato · dose baixa', route: 'Inalatória', basis: 'custom', unit: 'jatos', freq: 2, interval: '12/12h', calc: (w, age) => { const d = age < 6 ? [1, 1] : age <= 12 ? [1, 2] : [2, 2]; return { min: d[0], max: d[1] }; }, notes: 'Manter por 3 meses e reavaliar. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
         id: 'resp-salbutamol', name: 'Salbutamol Spray (Aerolin)', classId: 'respiratorio',
         presentations: [
           {
@@ -1180,6 +1193,54 @@
       },
 
       // --- ANTICONVULSIVANTES / DISTONIA ---
+      {
+        id: 'ac-valproato', name: 'Ácido Valproico', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Xarope 250mg/5mL (50mg/mL)', route: 'VO', basis: 'day', min: 10, max: 60, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 50, form: 'mL', maxDaily: 3000, notes: 'Máx 60 mg/kg/dia ou 3 g/dia. Risco de hepatotoxicidade e pancreatite. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-carbamazepina', name: 'Carbamazepina', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Suspensão 20mg/mL', route: 'VO', basis: 'day', min: 10, max: 20, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 20, form: 'mL', maxDaily: 2000, notes: 'Início 5–10 mg/kg/dia. Pode chegar a 35 mg/kg/dia; máx 2 g/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-clobazam', name: 'Clobazam', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Comprimido 10 ou 20mg', route: 'VO', basis: 'day', min: 0.5, max: 1, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', maxDaily: 60, notes: 'Máx 60 mg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-clonazepam', name: 'Clonazepam', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Gotas 2,5mg/mL (0,1mg/gota) · manutenção', route: 'VO', basis: 'day', min: 0.1, max: 0.2, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 0.1, form: 'gts', maxDaily: 20, notes: 'NÃO é dose inicial: começar com 0,01–0,03 mg/kg/dia e titular. Máx 20 mg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-oxcarbazepina', name: 'Oxcarbazepina', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Suspensão 60mg/mL', route: 'VO', basis: 'day', min: 8, max: 50, unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 60, form: 'mL', maxDaily: 2400, notes: 'Iniciar com 8–10 mg/kg/dia (máx 600 mg) e subir semanalmente. A faixa mostrada vai do início à meta máxima. Máx 2,4 g/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-topiramato', name: 'Topiramato', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Comprimido ou sprinkle · meta', route: 'VO', basis: 'day', min: 5, max: 9, unit: 'mg', freq: 2, interval: '12/12h', maxDaily: 600, notes: 'NÃO é dose inicial: começar com 1–3 mg/kg/dia. Máx 15 mg/kg/dia ou 600 mg. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-vigabatrina', name: 'Vigabatrina', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Comprimido 500mg', route: 'VO', basis: 'day', min: 50, max: 150, unit: 'mg', freq: 2, interval: '12/12h', notes: 'Iniciar com 50 mg/kg/dia e subir semanalmente. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'ac-gabapentina', name: 'Gabapentina', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Cápsula 300mg', route: 'VO', basis: 'day', min: 5, max: 40, unit: 'mg', freq: 3, interval: '8/8h', notes: 'Início 5 mg/kg/dia; média 15; máx 40 mg/kg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
       {
         id: 'ac-diazepam', name: 'Diazepam', classId: 'anticonvulsivantes',
         presentations: [
