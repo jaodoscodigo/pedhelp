@@ -887,6 +887,12 @@
         ]
       },
       {
+        id: 'tgi-colestiramina', name: 'Colestiramina', classId: 'tgi',
+        presentations: [
+          { label: 'Pó (resina anidra)', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', calc: (w) => { const d = Math.min(240 * w, 8000) / 2; return { min: d, max: d }; }, notes: '240 mg/kg/dia, máx 8 g/dia. Dose em resina anidra, não em peso do pó. Fonte: monografia AHFS/drugs.com (não é o RFOFOS).' }
+        ]
+      },
+      {
         id: 'tgi-domperidona', name: 'Domperidona', classId: 'tgi',
         presentations: [
           { label: 'Suspensão 1mg/mL', route: 'VO', basis: 'dose', min: 0.25, max: 0.25, unit: 'mg', freq: 3, interval: '8/8h (antes refeições)', conc: 1, form: 'mL', maxDose: 10, maxDaily: 30, notes: '<35 kg: 0,25 mg/kg/dose 8/8h (máx 1 mg/kg/dia). >35 kg: 10 mg 8/8h. Vigiar QT.' }
@@ -1126,6 +1132,12 @@
         id: 'resp-beclometasona', name: 'Beclometasona (Clenil HFA)', classId: 'respiratorio',
         presentations: [
           { label: 'Spray 50mcg/jato · dose baixa', route: 'Inalatória', basis: 'custom', unit: 'jatos', freq: 2, interval: '12/12h', calc: (w, age) => { const d = age < 6 ? [1, 1] : age <= 12 ? [1, 2] : [2, 2]; return { min: d[0], max: d[1] }; }, notes: 'Manter por 3 meses e reavaliar. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'resp-terbutalina', name: 'Terbutalina', classId: 'respiratorio',
+        presentations: [
+          { label: 'Ampola 0,5mg/mL', route: 'SC', basis: 'dose', min: 0.005, max: 0.01, unit: 'mg', freq: 1, interval: 'a cada 15–20 min, até 3 doses', conc: 0.5, form: 'mL', maxDose: 0.4, notes: 'Infusão EV (UTI, monitorizada): 1–5 mcg/kg/min. Fonte: WikEM e bula (não é o RFOFOS).' }
         ]
       },
       {
