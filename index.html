@@ -751,6 +751,12 @@
 
       // --- ANTIPARASITÁRIOS ---
       {
+        id: 'par-secnidazol', name: 'Secnidazol', classId: 'antiparasitarios',
+        presentations: [
+          { label: 'Suspensão 30mg/mL', route: 'VO', basis: 'custom', unit: 'mg', freq: 1, interval: 'dose única', conc: 30, form: 'mL', calc: (w, age) => { const d = 30 * w; return { min: d, max: d, qtyLabel: 'Volume', qtyMin: d / 30, qtyMax: d / 30, qtySuffix: ' mL' }; }, notes: 'Amebíase intestinal e giardíase. Amebíase hepática: mesma dose diária por 5–7 dias. O manual não informa teto: não exceder a dose de adulto. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
         id: 'ap-albendazol', name: 'Albendazol', classId: 'antiparasitarios',
         presentations: [
           {
@@ -865,6 +871,19 @@
         id: 'tgi-nistatina', name: 'Nistatina', classId: 'tgi',
         presentations: [
           { label: 'Suspensão 100.000 UI/mL', route: 'VO', basis: 'fixed', min: 400000, max: 400000, unit: 'UI', freq: 4, interval: '6/6h', conc: 100000, form: 'mL', notes: 'Até 2 dias após resolver as lesões. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'tgi-ursodesoxicolico', name: 'Ácido Ursodesoxicólico', classId: 'tgi',
+        presentations: [
+          { label: 'Comprimido · atresia biliar / prurido (15 mg/kg/dia)', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h', calc: (w, age) => { const d = Math.min(15 * w, 600) / 2; return { min: d, max: d }; }, notes: 'Faixa: 10–20 mg/kg/dia. Máx 600 mg/dia. CP 50, 150 e 300mg. Fonte: RFOFOS 2026.' },
+          { label: 'Comprimido · fibrose cística', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h', calc: (w, age) => { const d = Math.min(20 * w, 600) / 2; return { min: d, max: d }; }, notes: '20 mg/kg/dia (inicial). Máx 600 mg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'tgi-florax', name: 'Florax (probiótico)', classId: 'tgi',
+        presentations: [
+          { label: 'Flaconete 5mL', route: 'VO', basis: 'custom', unit: 'flaconete', freq: 2, interval: '12/12h', calc: (w, age) => { const d = 1; return { min: d, max: d }; }, notes: 'Pode ser usado na APLV. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -1036,6 +1055,18 @@
         id: 'al-fexofenadina', name: 'Fexofenadina', classId: 'alergia_corticoide',
         presentations: [
           { label: 'Solução 6mg/mL', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h', conc: 6, form: 'mL', calc: (w, age) => { const d = age < 0.5 ? 0 : age < 2 ? (w < 10.5 ? 15 : 30) : age < 12 ? 30 : 60; return { min: d, max: d, qtyLabel: 'Volume', qtyMin: d / 6, qtyMax: d / 6, qtySuffix: ' mL' }; }, notes: 'A partir de 6 meses. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'al-ebastina', name: 'Ebastina', classId: 'alergia_corticoide',
+        presentations: [
+          { label: 'Solução 1mg/mL', route: 'VO', basis: 'custom', unit: 'mg', freq: 1, interval: '1x/dia', conc: 1, form: 'mL', calc: (w, age) => { const d = age < 2 ? 0 : age < 6 ? 2.5 : age < 12 ? 5 : 10; return { min: d, max: d, qtyLabel: 'Volume', qtyMin: d / 1, qtyMax: d / 1, qtySuffix: ' mL' }; }, notes: 'Não recomendada abaixo de 2 anos. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'al-bilastina', name: 'Bilastina', classId: 'alergia_corticoide',
+        presentations: [
+          { label: 'Solução 2,5mg/mL', route: 'VO', basis: 'custom', unit: 'mg', freq: 1, interval: '1x/dia', conc: 2.5, form: 'mL', calc: (w, age) => { const d = age >= 12 ? 20 : (age >= 4 && w >= 16 ? 10 : 0); return { min: d, max: d, qtyLabel: 'Volume', qtyMin: d / 2.5, qtyMax: d / 2.5, qtySuffix: ' mL' }; }, notes: '4–11 anos com 16 kg ou mais (bula: a partir de 6 anos). Dose 0 = sem indicação. Fonte: RFOFOS 2026.' }
         ]
       },
       {
@@ -1239,6 +1270,12 @@
         id: 'ac-gabapentina', name: 'Gabapentina', classId: 'anticonvulsivantes',
         presentations: [
           { label: 'Cápsula 300mg', route: 'VO', basis: 'day', min: 5, max: 40, unit: 'mg', freq: 3, interval: '8/8h', notes: 'Início 5 mg/kg/dia; média 15; máx 40 mg/kg/dia. Fonte: RFOFOS 2026.' }
+        ]
+      },
+      {
+        id: 'sed-levomepromazina', name: 'Levomepromazina (Neozine)', classId: 'anticonvulsivantes',
+        presentations: [
+          { label: 'Gotas 40mg/mL (1mg/gota) · desmame', route: 'VO', basis: 'custom', unit: 'mg', freq: 2, interval: '12/12h (ou 8/8h)', conc: 1, form: 'gts', calc: (w, age) => { const d = Math.min(0.25 * w, age < 12 ? 40 : 1e9) / 2; return { min: d, max: d, qtyLabel: 'Gotas', qtyMin: d / 1, qtyMax: d / 1, qtySuffix: ' gts' }; }, notes: '0,25 mg/kg/dia, titular pela resposta. Fonte: RFOFOS 2026.' }
         ]
       },
       {
