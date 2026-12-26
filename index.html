@@ -613,6 +613,25 @@
         ]
       },
       {
+        id: 'atb-cefotaxima', name: 'Cefotaxima', classId: 'antibioticos',
+        presentations: [
+          { label: 'FA reconstituído (200mg/mL)', route: 'EV', basis: 'day', min: 150, max: 180, unit: 'mg', freq: 3, interval: '8/8h', conc: 200, form: 'mL', maxDaily: 8000, notes: 'Máx 8 g/dia. Rediluir a 40 mg/mL, em 30 min. Dose: referência externa (não é o RFOFOS); preparo: RFOFOS. Não vale para neonatos.' },
+          { label: 'Meningite · FA (200mg/mL)', route: 'EV', basis: 'day', min: 225, max: 300, unit: 'mg', freq: 4, interval: '6/6h (ou 8/8h)', conc: 200, form: 'mL', maxDaily: 12000, maxDose: 2000, notes: 'Máx 12 g/dia e 2 g/dose. Associar vancomicina no empírico. Referência externa (não é o RFOFOS).' }
+        ]
+      },
+      {
+        id: 'atb-pen-v', name: 'Penicilina V', classId: 'antibioticos',
+        presentations: [
+          { label: 'Suspensão 400.000 UI/5mL (80.000 UI/mL)', route: 'VO', basis: 'day', min: 50000, max: 50000, unit: 'UI', freq: 4, interval: '6/6h', conc: 80000, form: 'mL', maxDose: 500000, maxDaily: 2000000, notes: 'Máx 500.000 UI/dose. Faringite: 10 dias. Fonte: protocolo CREMAL (dose) e RFOFOS (apresentação).' }
+        ]
+      },
+      {
+        id: 'atb-pen-procaina', name: 'Penicilina G Procaína', classId: 'antibioticos',
+        presentations: [
+          { label: 'Pneumonia', route: 'IM', basis: 'day', min: 50000, max: 50000, unit: 'UI', freq: 2, interval: '12/12h', notes: 'Por 7 dias. A fonte não informa teto: não exceder a dose de adulto. Fonte: protocolo SMS Goiânia (não é o RFOFOS).' }
+        ]
+      },
+      {
         id: 'atb-ceftriaxona', name: 'Ceftriaxona', classId: 'antibioticos',
         presentations: [
           { label: 'Infecções usuais — FA 1g (100mg/mL)', route: 'EV/IM', basis: 'day', min: 50, max: 75, unit: 'mg', freq: 1, interval: '24/24h', conc: 100, form: 'mL', maxDaily: 2000, dilution: 'Conc. máx 40 mg/mL em SF 0,9% ou SG 5%; infundir em 30 min.' },
