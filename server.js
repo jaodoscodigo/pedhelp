@@ -30,7 +30,11 @@ const htmlGzip = gzipSync(html, { level: 9 });
 for (const file of ['sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']) {
   app.get(`/${file}`, (_req, res) => {
     res.setHeader('Cache-Control', 'no-cache');
-    res.sendFile(path.resolve(path.dirname(INDEX_FILE), file));
+    res.sendFile(path.resolve(path.dirname(INDEX_FILE), file), (err) => {
+      if (err && !res.headersSent) {
+        res.status(err.statusCode || 404).send('Arquivo não encontrado.');
+      }
+    });
   });
 }
 
